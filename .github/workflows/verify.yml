@@ -47,6 +47,7 @@ jobs:
       - run: npm run test:product-reviews
       - run: npm run test:review-details
       - run: npm run test:review-media
+      - run: npm run test:product-share
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

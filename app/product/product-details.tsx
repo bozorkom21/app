@@ -2,6 +2,9 @@ import Link from "next/link";
 import {Suspense} from "react";
 import {DefaultProductBack,ProductBackLink} from "./product-back-link";
 import {GalleryEntry} from "./gallery-entry";
+import {ShareSheet} from "./share-sheet";
+import {productGalleryPath} from "./gallery-context";
+import {galleryImages} from "../shared/product-gallery-model";
 import {ProductReviewsEntry} from "./product-reviews-entry";
 import {productReviewEvidence} from "./product-review-data";
 import {arrivalProducts} from "../new-arrivals/data";
@@ -17,14 +20,14 @@ import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean}){
+export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false,shareEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean;shareEnabled?:boolean}){
  const isOriginal=product.id===courtId;
  const title=productTitle(product),aggregate=productReviewEvidence(product.id).aggregate;
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
   <header className="detail-header px-4">
    <Suspense fallback={<DefaultProductBack/>}><ProductBackLink categoryIds={categoryGroups([{...product,name:productTitle(product)}]).map(c=>c.id)} brandId={product.brandId} arrivalMember={arrivalProducts.some(p=>p.id===product.id)}/></Suspense>
    <span>Detail Product</span>
-   <button type="button" className="detail-header-button" aria-label="More actions, not available yet" disabled><DetailIcon name="more"/></button>
+   {shareEnabled?<ShareSheet key={product.id} id={product.id} title={title} canonicalPath={productGalleryPath(product.id,"details",new URLSearchParams())} photo={galleryImages(product,courtId,title)[0]}/>:<button type="button" className="detail-header-button" aria-label="More actions, not available yet" disabled><DetailIcon name="more"/></button>}
   </header>
   <main className="flex-1">
    {isOriginal?<section className="detail-gallery" aria-label="One supplied product photograph">

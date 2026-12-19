@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–047 added, 048–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–048 added, 049–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -1036,7 +1036,8 @@
       "interactions": "Open only source-confirmed media link; view exact photo count, full-screen dialog, bounded zoom and conditional photo navigation; handle empty/unknown/unavailable and return with review and catalog context",
       "tokenProfile": "product",
       "acceptance": "Actual params under Suspense, unknown product notFound, no static review/media IDs, exact source ownership and dedicated published asset namespace, zero approved media today, no draft or catalog photo substitution; native keyboard/gesture controls only when photos exist",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50474680921
     },
     {
       "id": "048",
@@ -1046,12 +1047,20 @@
       "route": "/product/[id]#share",
       "kind": "sheet",
       "components": [
-        "ShareSheet"
+        "ShareModel",
+        "ShareSheet",
+        "ProductDetails",
+        "Product Model",
+        "GalleryContext",
+        "ProductBackLink",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Copy link or native share",
+      "interactions": "Open native hash sheet; copy clean product link or explicitly invoke device sharing; distinguish success/cancel/error/unsupported, manual selection fallback and safe close with context",
       "tokenProfile": "product",
-      "acceptance": "User initiates sharing; errors and cancel handled",
-      "status": "planned"
+      "acceptance": "Runtime HTTP(S) origin and canonical known product path only, no search/filter/sort/history/tracking or personal parameters, source title only, explicit actions, verified clipboard result, native dialog focus and unchanged local query",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "049",
