@@ -43,6 +43,7 @@ jobs:
       - run: npm run test:gallery
       - run: npm run test:zoom
       - run: npm run test:size-guide
+      - run: npm run test:specifications
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

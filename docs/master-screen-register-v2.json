@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–043 added, 044–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–044 added, 045–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -933,7 +933,8 @@
       "interactions": "Open read-only guide from actual product or current Add to Cart; view documented size labels, disabled source option or unknown state; read foot measurement steps and close with focus and purchase draft retained",
       "tokenProfile": "product",
       "acceptance": "Exact existing product size evidence, separate selector/cart-example/unknown states, no conversion or fit inference, no cart mutation, native dialog, fixed product hash and query preservation, safe area and reduced motion",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50468762450
     },
     {
       "id": "044",
@@ -943,12 +944,21 @@
       "route": "/product/[id]#specifications",
       "kind": "state",
       "components": [
-        "SpecificationList"
+        "SpecificationModel",
+        "SpecificationList",
+        "ProductDetails",
+        "Product Model",
+        "CategoryModel",
+        "BrandModel",
+        "CartModel",
+        "SizeGuideModel",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Expand known product data",
+      "interactions": "Open product hash disclosure; expand catalog, documented variant and technical groups; inspect known source labels and unknown/empty rows; close with focus and query context preserved",
       "tokenProfile": "product",
-      "acceptance": "Absent properties are not invented",
-      "status": "planned"
+      "acceptance": "Canonical title and brand, exact existing category membership and size guide, Courtblock selector colors only, explicit missing technical properties, no fabricated values or cart mutations, native keyboard disclosure, reduced motion",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "045",

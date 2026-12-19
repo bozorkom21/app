@@ -47,7 +47,8 @@
     "test:recently-viewed": "node --test tests/demo-recently-viewed.test.mjs",
     "test:gallery": "node --test tests/demo-product-gallery.test.mjs",
     "test:zoom": "node --test tests/demo-product-zoom.test.mjs",
-    "test:size-guide": "node --test tests/demo-size-guide.test.mjs"
+    "test:size-guide": "node --test tests/demo-size-guide.test.mjs",
+    "test:specifications": "node --test tests/demo-product-specifications.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
