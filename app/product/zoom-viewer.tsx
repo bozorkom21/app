@@ -7,7 +7,7 @@ import {clampZoom,containImage,distance,doubleTapZoom,isDoubleTap,MAX_ZOOM,MIN_Z
 
 type Gesture={kind:"pan";point:ZoomPoint;view:ZoomState}|{kind:"pinch";a:ZoomPoint;b:ZoomPoint;view:ZoomState};
 const zeroSize:ZoomSize={width:0,height:0};
-export function ZoomViewer({image,onSwipe,onPrevious,onNext}:{image:GalleryImage;onSwipe?:(dx:number,dy:number)=>void;onPrevious?:()=>void;onNext?:()=>void}){
+export function ZoomViewer({image,onSwipe,onPrevious,onNext,photoLabel="Zoomable product photograph",focusOnMount=false}:{image:GalleryImage;onSwipe?:(dx:number,dy:number)=>void;onPrevious?:()=>void;onNext?:()=>void;photoLabel?:string;focusOnMount?:boolean}){
  const viewport=useRef<HTMLDivElement>(null),current=useRef<ZoomState>(resetZoom());
  const pointers=useRef(new Map<number,ZoomPoint>()),gesture=useRef<Gesture|null>(null);
  const start=useRef<{point:ZoomPoint;multi:boolean;moved:boolean}|null>(null),lastTap=useRef<{point:ZoomPoint;time:number}|null>(null);
@@ -24,6 +24,7 @@ export function ZoomViewer({image,onSwipe,onPrevious,onNext}:{image:GalleryImage
   const observer=new ResizeObserver(measure);observer.observe(node);
   return ()=>observer.disconnect();
  },[image]);
+ useEffect(()=>{if(focusOnMount)viewport.current?.focus();},[focusOnMount]);
  function geometry(){
   const node=viewport.current;const s=node?{width:node.clientWidth,height:node.clientHeight}:size;
   return {size:s,fit:containImage(s,image)};
@@ -89,7 +90,7 @@ export function ZoomViewer({image,onSwipe,onPrevious,onNext}:{image:GalleryImage
   }
  }
  return <div className="zoom-viewer">
-  <div ref={viewport} className={"zoom-viewport"+(view.scale>1?" zoom-pannable":"")} tabIndex={0} role="group" aria-label="Zoomable product photograph" aria-describedby={hint} onKeyDown={keyboard} onPointerDown={down} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)} onErrorCapture={()=>setFailed(true)} onDragStart={e=>e.preventDefault()}>
+  <div ref={viewport} className={"zoom-viewport"+(view.scale>1?" zoom-pannable":"")} tabIndex={0} role="group" aria-label={photoLabel} aria-describedby={hint} onKeyDown={keyboard} onPointerDown={down} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)} onErrorCapture={()=>setFailed(true)} onDragStart={e=>e.preventDefault()}>
    {!failed?<div className="zoom-image-stage" style={{width:fit.width||"100%",height:fit.height||"100%",transform:"translate(-50%, -50%) translate("+view.x+"px, "+view.y+"px) scale("+view.scale+")"}}><ShopImage group={image.group} name={image.name} width={image.width} height={image.height} variants={image.variants} sizes={Math.max(1,Math.ceil((fit.width||image.width)*view.scale))+"px"} alt={image.alt} className="zoom-photo"/></div>:<div className="gallery-unavailable" role="status"><ShopIcon name="search" size={40}/><p>Photo could not be loaded</p><button type="button" onPointerDown={e=>e.stopPropagation()} onClick={()=>{setFailed(false);reset();}}>Retry photo</button></div>}
   </div>
   <div className="gallery-zoom zoom-controls"><button type="button" aria-label="Zoom out" disabled={failed||view.scale<=MIN_ZOOM} onClick={()=>step(-1)}>−</button><output aria-label="Magnification" aria-live="polite">{Math.round(view.scale*100)}%</output><button type="button" aria-label="Zoom in" disabled={failed||view.scale>=MAX_ZOOM} onClick={()=>step(1)}>+</button><button className="gallery-reset" type="button" disabled={failed||view.scale===1} onClick={reset}>Reset</button></div>

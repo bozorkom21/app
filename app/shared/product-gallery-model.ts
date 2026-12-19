@@ -1,6 +1,6 @@
 // Each existing detail photograph is a single image; responsive variants are not angles.
 import type {Product} from "../home/data";
-export type GalleryImage={id:string;group:NonNullable<Product["assetGroup"]>;name:string;width:number;height:number;variants:readonly number[];alt:string};
+export type GalleryImage={id:string;group:NonNullable<Product["assetGroup"]>|"review";name:string;width:number;height:number;variants:readonly number[];alt:string};
 export function galleryImages(product:Product,courtId:string,title:string):GalleryImage[]{
  if(product.id===courtId)return [{id:"court-hero",group:"product",name:"court-hero",width:308,height:132,variants:[308,616,924],alt:title}];
  if(!Number.isSafeInteger(product.asset)||product.asset<0)return [];

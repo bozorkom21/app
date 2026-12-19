@@ -1,6 +1,7 @@
+import type {ReactNode} from "react";
 import {ShopIcon} from "../home/components/shop-icons";
 import type {ReviewDetailState} from "../shared/review-detail-model";
-export function ReviewDetail({detail}:{detail:ReviewDetailState}){
+export function ReviewDetail({detail,mediaEntry}:{detail:ReviewDetailState;mediaEntry?:ReactNode}){
  if(detail.status!=="available")return <section className="product-review-empty review-detail-empty" aria-labelledby="review-detail-heading">
   <ShopIcon name="message" size={36}/>
   <h2 id="review-detail-heading">Review unavailable</h2>
@@ -14,5 +15,6 @@ export function ReviewDetail({detail}:{detail:ReviewDetailState}){
   <p className="product-review-text">{record.text}</p>
   <p className="product-review-note">Published text from the supplied design. Purchase verification is not supplied.</p>
   <dl className="review-detail-unknown"><div><dt>Reviewer</dt><dd>Not supplied</dd></div><div><dt>Date</dt><dd>Not supplied</dd></div></dl>
+  {mediaEntry}
  </article>;
 }

@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–046 added, 047–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–047 added, 048–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -1008,7 +1008,8 @@
       "interactions": "Open only actual source review links; validate product ownership, show known/unknown review or unavailable state, return to review list with rating filter and catalog context",
       "tokenProfile": "product",
       "acceptance": "No synthetic review IDs or static params; actual dynamic params under Suspense, unknown product notFound, invalid or unrelated review unavailable; zero published texts, no fictional author/rating/date/media or verification; source aggregate separate",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50472774186
     },
     {
       "id": "047",
@@ -1018,12 +1019,24 @@
       "route": "/product/[id]/reviews/[reviewId]/media",
       "kind": "page",
       "components": [
-        "MediaViewer"
+        "ReviewMediaModel",
+        "ReviewMediaViewer",
+        "ReviewMediaEntry",
+        "ReviewDetailModel",
+        "ProductReviewModel",
+        "ReviewDetail",
+        "ProductGalleryModel",
+        "ZoomModel",
+        "ZoomViewer",
+        "ProductBackLink",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Navigate supplied review photos",
+      "interactions": "Open only source-confirmed media link; view exact photo count, full-screen dialog, bounded zoom and conditional photo navigation; handle empty/unknown/unavailable and return with review and catalog context",
       "tokenProfile": "product",
-      "acceptance": "Only approved sample media displayed",
-      "status": "planned"
+      "acceptance": "Actual params under Suspense, unknown product notFound, no static review/media IDs, exact source ownership and dedicated published asset namespace, zero approved media today, no draft or catalog photo substitution; native keyboard/gesture controls only when photos exist",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "048",

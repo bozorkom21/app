@@ -4,6 +4,8 @@ import {notFound} from "next/navigation";
 import {courtId,getProduct,productTitle} from "../../../data";
 import {productReviewEvidence} from "../../../product-review-data";
 import {ReviewDetail} from "../../../review-detail";
+import {ReviewMediaEntry} from "../../../review-media-entry";
+import {productReviewMedia} from "../../../review-media-data";
 import {RatingSummary} from "../../../rating-summary";
 import {ProductBackLink} from "../../../product-back-link";
 import {resolveReviewDetail} from "../../../../shared/review-detail-model";
@@ -34,7 +36,7 @@ async function ReviewDetailsContent({params}:{params:Params}){
     {photo&&<ShopImage group={photo.group} name={photo.name} width={photo.width} height={photo.height} variants={photo.variants} sizes="88px" alt="" className="product-reviews-photo"/>}
     <div><p className="product-review-note">{product.brand}</p><h2>{title}</h2></div>
    </section>
-   <ReviewDetail detail={detail}/>
+   <ReviewDetail detail={detail} mediaEntry={detail.status==="available"?<ReviewMediaEntry record={detail.record} media={productReviewMedia(product.id,reviewId,detail)} ratings={ratings}/>:null}/>
    <ProductBackLink returnToReviewsId={product.id} reviewRatings={ratings} reviewTextLink/>
    <RatingSummary aggregate={evidence.aggregate} availableTextCount={evidence.records.length}/>
    <p className="product-review-note product-review-endnote">Product-level rating information is separate from individual review details.</p>
