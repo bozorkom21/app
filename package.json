@@ -4,15 +4,16 @@
   "private": true,
   "scripts": {
     "assets:onboarding": "node scripts/prepare-onboarding.mjs",
-    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store",
+    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product",
     "dev": "next dev",
-    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store",
+    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "assets:home": "node scripts/prepare-home.mjs",
     "assets:explore": "node scripts/prepare-explore.mjs",
-    "assets:store": "node scripts/prepare-store.mjs"
+    "assets:store": "node scripts/prepare-store.mjs",
+    "assets:product": "node scripts/prepare-product.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

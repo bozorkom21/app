@@ -1,0 +1,54 @@
+import Link from "next/link";
+import type {Product} from "../home/data";
+import {ShopImage} from "../home/components/shop-image";
+import {ShopIcon} from "../home/components/shop-icons";
+import {DetailIcon} from "./icons";
+import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
+import {courtId,productTitle,sampleDescription} from "./data";
+
+export function ProductDetails({product,recommendations}:{product:Product;recommendations:readonly Product[]}){
+ const isOriginal=product.id===courtId;
+ const title=productTitle(product);
+ return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
+  <header className="detail-header px-4">
+   <Link href="/explore" aria-label="Back to Explore" className="detail-header-button"><DetailIcon name="back"/></Link>
+   <span>Detail Product</span>
+   <button type="button" className="detail-header-button" aria-label="More actions, not available yet" disabled><DetailIcon name="more"/></button>
+  </header>
+  <main className="flex-1">
+   {isOriginal?<section className="detail-gallery" aria-label="One supplied product photograph">
+    <div className="detail-gallery-row">
+     <div className="detail-gallery-side" aria-hidden="true"/>
+     <div className="detail-hero">
+      <div className="detail-hero-art"><ShopImage group="product" name="court-hero" width={308} height={132} variants={[308,616,924]} sizes="(max-width:360px) 245px, 308px" alt={title} className="detail-shoe" priority/></div>
+      <div className="detail-shadow" aria-hidden="true"/><div className="detail-orbit" aria-hidden="true"/>
+      <button type="button" disabled className="detail-rotate" aria-label="360 degree viewer not supplied"><DetailIcon name="rotate" size={16}/></button>
+     </div>
+     <div className="detail-gallery-side" aria-hidden="true"/>
+    </div>
+    <div className="detail-dots" aria-hidden="true"><span/><span/><span/></div>
+    <p className="sr-only">Only the central photograph is available; additional angles and 360 degree viewing are not implemented.</p>
+   </section>:<section className="detail-gallery detail-single px-4" aria-label="Available catalog photograph"><ShopImage group={product.assetGroup} name={"product-"+product.asset} width={172} height={164} variants={[172,344,516]} sizes="(max-width:430px) calc(100vw - 32px), 398px" alt={title} className="detail-single-image" priority/></section>}
+   <section className="detail-info px-4" aria-labelledby="product-title">
+    <div className="detail-info-top"><div><p className="detail-brand">{product.brand}</p><h1 id="product-title">{title}</h1><p className="detail-price">{product.price}</p></div><DetailFavorite product={product}/></div>
+    {isOriginal&&<div className="detail-stats"><span>5 Pair Left</span><span>Sold 50</span><span className="detail-review"><span aria-hidden="true">★</span> 4.7 (69 Reviews)</span></div>}
+    <p className="detail-note">Demo product · price{isOriginal?", stock and ratings":""} from the supplied design.</p>
+   </section>
+   {isOriginal&&<section className="detail-seller mx-4" aria-label="Store card from original design">
+     <ShopImage name="brand-1" width={48} height={48} variants={[60,120,180]} sizes="48px" className="detail-store-logo"/>
+     <div className="detail-seller-copy"><h2>Nike Official Store</h2><p><span className="detail-star" aria-hidden="true">★</span> 4.9 <span className="seller-separator"/>7932 sold</p></div>
+     <button type="button" className="detail-visit" disabled aria-label="Visit store unavailable: source seller conflicts with product brand">Visit store</button>
+   </section>}
+   {product.brandId==="adidas"&&<p className="detail-source-note px-4">{isOriginal?"Original seller label conflicts with the Adidas product. ":""}<Link href="/store">Open Adidas store demo</Link></p>}
+   <section className="detail-description px-4" aria-labelledby="description-title"><h2 id="description-title">Description</h2>
+    {isOriginal?<><p className="detail-placeholder-label">Placeholder text from the original design</p><p>{sampleDescription}</p></>:<p>No detailed description or specifications were provided for this product.</p>}
+   </section>
+   {recommendations.length>0&&<section className="detail-recommendations px-4" aria-labelledby="recommendations-title"><h2 id="recommendations-title">You might like this</h2><DetailRecommendations products={recommendations}/></section>}
+  </main>
+  <footer className="detail-footer" aria-label="Purchase actions, unavailable in this prototype">
+   <button type="button" className="detail-chat" disabled aria-label="Message seller, not available yet"><ShopIcon name="message" size={20}/></button>
+   <button type="button" className="detail-add" disabled>Add to cart</button><button type="button" className="detail-checkout" disabled>Checkout</button>
+   <p>Demo only · purchasing is not connected.</p>
+  </footer>
+ </div>;
+}

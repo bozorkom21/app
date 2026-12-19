@@ -7,7 +7,7 @@ export const brands = [
   {id:"piero",label:"Piero",asset:5},
 ] as const;
 
-export type Product = { id:string;brandId:string;brand:string;name:string;price:string;asset:number;initialFavorite?:boolean;assetGroup?:"home"|"explore"|"store" };
+export type Product = { id:string;brandId:string;brand:string;name:string;price:string;asset:number;initialFavorite?:boolean;assetGroup?:"home"|"explore"|"store"|"product" };
 export const products: readonly Product[] = [
   {id:"spencer",brandId:"piero",brand:"Piero",name:"Spencer Men’s Sneakers",price:"$149,00",asset:0},
   {id:"nb-370",brandId:"new-balance",brand:"New balance",name:"New Balance 370 Grey",price:"$169,00",asset:1,initialFavorite:true},
