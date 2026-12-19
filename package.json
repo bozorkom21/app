@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "assets:onboarding": "node scripts/prepare-onboarding.mjs",
+    "predev": "npm run assets:onboarding",
     "dev": "next dev",
+    "prebuild": "npm run assets:onboarding",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

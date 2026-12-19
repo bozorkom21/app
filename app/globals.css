@@ -37,3 +37,69 @@ html, body {
   max-width: 75%;
   height: auto;
 }
+
+/* Step 02 — original 393 × 852 onboarding. Keep product art separate from UI. */
+.onboarding-screen {
+  --onboarding-muted: #6b6b6b;
+  --onboarding-policy: #a84716;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: max(env(safe-area-inset-top), clamp(28px, calc(100dvh - 772px), 80px));
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+}
+
+.shoe-mosaic {
+  height: 400px;
+}
+
+.shoe-row {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.shoe-row-1 { top: 0; margin-left: 0.5px; }
+.shoe-row-2 { top: 136px; margin-left: -5.5px; }
+.shoe-row-3 { top: 272px; margin-left: -31.5px; }
+
+.shoe-tile {
+  width: 128px;
+  height: 128px;
+  border-radius: 12px;
+  background: #f0f0f0;
+}
+
+.shoe-mosaic-fade {
+  height: 110px;
+  background: linear-gradient(to bottom, transparent, white 101.55px, white);
+}
+
+.onboarding-copy { padding-top: 2px; }
+.onboarding-description { margin-top: 12px; color: var(--onboarding-muted); }
+.onboarding-actions { margin-top: 40px; }
+.onboarding-button {
+  min-height: 50px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.onboarding-button:disabled { opacity: 1; cursor: default; }
+.onboarding-legal { margin-top: 16px; color: var(--onboarding-muted); }
+.onboarding-policy { color: var(--onboarding-policy); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 374px) {
+  .onboarding-line-break { display: none; }
+}
+@media (max-height: 730px) {
+  .onboarding-actions { margin-top: 24px; }
+  .onboarding-screen { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+}
