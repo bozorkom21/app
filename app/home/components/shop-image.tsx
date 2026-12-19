@@ -1,5 +1,5 @@
 export function ShopImage({name,width,height,variants,sizes,group="home",alt="",className,priority=false,lazy=false}: {
-  name:string;group?:"home"|"explore"|"store"|"product";width:number;height:number;variants:readonly number[];sizes:string;alt?:string;className?:string;priority?:boolean;lazy?:boolean;
+  name:string;group?:"home"|"explore"|"store"|"product"|"wishlist";width:number;height:number;variants:readonly number[];sizes:string;alt?:string;className?:string;priority?:boolean;lazy?:boolean;
 }) {
   const base="/generated/"+group+"/"+name+"-";
   // The original crops are generated as local responsive WebP files at build time.

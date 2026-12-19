@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "assets:onboarding": "node scripts/prepare-onboarding.mjs",
-    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product",
+    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist",
     "dev": "next dev",
-    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product",
+    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -14,7 +14,9 @@
     "assets:explore": "node scripts/prepare-explore.mjs",
     "assets:store": "node scripts/prepare-store.mjs",
     "assets:product": "node scripts/prepare-product.mjs",
-    "test:cart": "node --test tests/demo-cart.test.mjs"
+    "test:cart": "node --test tests/demo-cart.test.mjs",
+    "assets:wishlist": "node scripts/prepare-wishlist.mjs",
+    "test:wishlist": "node --test tests/demo-wishlist.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

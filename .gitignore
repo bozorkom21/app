@@ -50,3 +50,5 @@ next-env.d.ts
 /public/generated/store/
 
 /public/generated/product/
+
+/public/generated/wishlist/

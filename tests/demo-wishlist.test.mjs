@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {parseWishlist,toggleFavorite,createCollection,moveFavorite,deleteCollection,ungrouped} from "../app/shared/wishlist-model.ts";
+const base=()=>parseWishlist('["nb-370","spencer"]');
+test("legacy favorites migrate without losing saved IDs",()=>assert.deepEqual(base(),{favorites:["nb-370","spencer"],collections:[]}));
+test("empty legacy list remains empty",()=>assert.deepEqual(parseWishlist("[]").favorites,[]));
+test("create unique named folder",()=>{const a=createCollection(base(),"summer"," Summer sneakers ");assert.equal(a.collections[0].name,"Summer sneakers");assert.equal(createCollection(a,"other","summer sneakers"),a);});
+test("move between collections, no duplicates",()=>{let a=createCollection(createCollection(base(),"one","One"),"two","Two");a=moveFavorite(a,"spencer","one");a=moveFavorite(a,"spencer","two");a=moveFavorite(a,"spencer","two");assert.deepEqual(a.collections.map(f=>f.items),[[],["spencer"]]);assert.deepEqual(ungrouped(a),["nb-370"]);});
+test("remove favorite cleans folder membership",()=>{let a=moveFavorite(createCollection(base(),"one","One"),"spencer","one");a=toggleFavorite(a,"spencer");assert.deepEqual(a.collections[0].items,[]);assert.deepEqual(a.favorites,["nb-370"]);});
+test("delete collection retains favorites",()=>{const a=moveFavorite(createCollection(base(),"one","One"),"spencer","one");assert.deepEqual(ungrouped(deleteCollection(a,"one")),base().favorites);});
+test("unknown product and folder reject moves",()=>{const a=base();assert.equal(moveFavorite(a,"unknown",null),a);assert.equal(moveFavorite(a,"spencer","missing"),a);});
+test("normalize invalid and duplicate folder items",()=>{const a=parseWishlist(JSON.stringify({favorites:["spencer","spencer",null],collections:[{id:"one",name:"One",items:["spencer","missing"]},{id:"two",name:"Two",items:["spencer"]}]}));assert.deepEqual(a.favorites,["spencer"]);assert.deepEqual(a.collections.map(f=>f.items),[["spencer"],[]]);});
