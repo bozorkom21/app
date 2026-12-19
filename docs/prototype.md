@@ -164,3 +164,5 @@ Run #27 passed 137 tests/lint/audits but failed Turbopack build (dynamicParams i
 ## Expansion v2 — SCREEN 037 Filter Products
 
 Run #28 passed all 147 tests and production build. Shared FilterSheet on search, brand and category results; validated integer-cent price, exact brand/category IDs, documented demo sizes only, draft/reset/cancel/apply, exact preview and group count, URL state including Product Details return. Native dialog, safe area, no new dependencies or persistence, no sort. Twelve tests, 159 total authored, 103 planned. Current CI/browser QA pending.
+
+SCREEN 037 follow-up: Run #29 failed obsolete 035 FilterSheet prohibition; assertion updated to verify required integration, no SortSheet. Preview now includes q=Adidas. Filtered category empty copy corrected. Fresh CI pending.

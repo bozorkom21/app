@@ -53,7 +53,7 @@ function CategoryProductsContent({category,products,filterOptions,origin,term,di
      {visible.length?<ProductGrid products={visible} favorites={favorites} onFavorite={toggle} categoryId={category.id} origin={origin} query={term} directoryQuery={directoryQuery} filterToken={token}/>:<div className="category-empty">
       <ShopIcon name="search" size={48}/>
       <h3>{active>0&&base.length?"No products match these filters":term?"No matching products":"No confirmed products"}</h3>
-      <p>{term?"Try another product name or brand within this category.":"No confirmed catalog entries are available."}</p>
+      <p>{active>0&&base.length?"Adjust or clear your filters to see products.":term?"Try another product name or brand within this category.":"No confirmed catalog entries are available."}</p>
       {active>0&&<button type="button" onClick={()=>apply(emptyFilters())}>Clear filters</button>}
       {term&&<button type="button" onClick={clear}>Clear search</button>}
       <Link href={backHref}>Browse categories</Link>

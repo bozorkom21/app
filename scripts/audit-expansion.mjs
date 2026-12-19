@@ -54,7 +54,7 @@ for(const [i,s] of entries.entries()){
   await access("app/brands/brand-card.tsx");
   await access("app/brands/brand-grid.tsx");
  }else if(i===36){
-  if(s.route!=="/search/results#filters"||s.kind!=="sheet"||s.status!=="implemented-ci-pending")throw Error("Filter sheet registration mismatch");
+  if(s.route!=="/search/results?q=Adidas#filters"||s.kind!=="sheet"||s.status!=="implemented-ci-pending")throw Error("Filter sheet registration mismatch");
   await access("app/search/filter-sheet.tsx");
   await access("app/shared/filter-model.ts");
   for(const path of ["app/search/results/search-results-flow.tsx","app/categories/[slug]/category-products-flow.tsx"]){if(!(await readFile(path,"utf8")).includes("<FilterSheet"))throw Error("Filter integration missing "+path);}

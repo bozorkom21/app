@@ -771,7 +771,7 @@
       "title": "Filter Products",
       "module": "Search & Discovery",
       "priority": "P0",
-      "route": "/search/results#filters",
+      "route": "/search/results?q=Adidas#filters",
       "kind": "sheet",
       "components": [
         "FilterModel",
@@ -784,7 +784,9 @@
       "interactions": "Open native bottom sheet, edit price/brand/category/confirmed sizes, preview exact count, Apply or Reset draft or Cancel, clear applied groups, restore URL state and return from product details",
       "tokenProfile": "catalog",
       "acceptance": "Integer cents and validated bounds; OR within group AND across groups; exact scope intersection, unknown size excluded only with size active, no size 39; separate draft/applied state, native dialog keyboard/focus, bounded filter URL, no sort or inventory inference",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-pending",
+      "previousFailedCiRun": 50458852475,
+      "ciNote": "Run #29 stopped at obsolete SCREEN 035 source assertion forbidding FilterSheet. Updated assertion to require FilterSheet and continue rejecting SortSheet. Preview includes a known query. New CI pending."
     },
     {
       "id": "038",
