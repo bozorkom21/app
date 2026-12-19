@@ -20,12 +20,12 @@ export default function OnboardingPage() {
           Start your new journey with the best shoes from<br className="onboarding-line-break" /> Drops to feel more confident every day.
         </p>
         <div className="onboarding-actions flex flex-col gap-3">
-          <button type="button" disabled className="onboarding-button bg-drops-splash text-white">
+          <a href="/auth/sign-in" className="onboarding-button flex items-center justify-center bg-drops-splash text-white">
             I already have an account
-          </button>
-          <button type="button" disabled className="onboarding-button border border-[#f0f0f0] bg-white text-drops-splash">
+          </a>
+          <a href="/auth" className="onboarding-button flex items-center justify-center border border-[#f0f0f0] bg-white text-drops-splash">
             I don’t already have an account
-          </button>
+          </a>
         </div>
         <p className="onboarding-legal text-sm leading-[21px]">
           By proceeding to use Drops, you agree to our<br className="onboarding-line-break" />{" "}
