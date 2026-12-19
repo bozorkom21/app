@@ -32,3 +32,15 @@ export function validateResetPassword(password:string,confirmation:string):Reset
  return {password:passwordError,confirmation:confirmationError};
 }
 export function resetPasswordValid(errors:ResetPasswordErrors){return !errors.password&&!errors.confirmation;}
+
+// Local result destination and static fixture copy. No proof of identity or account state.
+export const PASSWORD_CHANGED_ROUTE="/auth/password-changed";
+export const PASSWORD_CHANGED_RESULT={
+ title:"Demo password validated",
+ description:"The local password recovery exercise is complete.",
+ note:"Demo only. No real password was changed, no account was recovered, and no authenticated session was created. Direct access to this preview does not verify a password.",
+ primary:{href:"/auth/sign-in",label:"Return to sign in"}
+} as const;
+export function resetPasswordResultRoute(errors:ResetPasswordErrors):string|null{
+ return resetPasswordValid(errors)?PASSWORD_CHANGED_ROUTE:null;
+}

@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–027 added, 028–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–028 added, 029–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -538,9 +538,10 @@
       "interactions": "Choose country, confirm masked sample contact, continue to recovery-purpose OTP, cancel or return to sign in",
       "tokenProfile": "auth",
       "acceptance": "Only masked sample contact; country changes reset confirmation; shared OTP purpose has safe return; no account lookup, SMS or actual password reset",
-      "status": "implemented-ci-pending",
+      "status": "implemented-ci-passed",
       "previousFailedCiRun": 50451303300,
-      "ciNote": "Run #17 failed lint; CountrySelector syntax and JSX apostrophe corrected; rerun pending."
+      "ciNote": "Run #17 failed lint; both fixes verified by successful Run #18.",
+      "ciRun": 50451719032
     },
     {
       "id": "027",
@@ -556,10 +557,11 @@
         "RecoveryModel",
         "OtpModel"
       ],
-      "interactions": "Continue from successful recovery OTP, enter and confirm sample password, toggle visibility independently, validate locally, clear fields",
+      "interactions": "Continue from successful recovery OTP, enter and confirm sample password, toggle visibility independently, validate locally, clear fields and open result",
       "tokenProfile": "auth",
       "acceptance": "8–128 characters, exact match, accessible inline errors, clear both fields on local success; no credential persistence or account change",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50451719032
     },
     {
       "id": "028",
@@ -569,12 +571,14 @@
       "route": "/auth/password-changed",
       "kind": "fixture",
       "components": [
-        "AuthResult"
+        "AuthResult",
+        "UiIcon",
+        "RecoveryModel"
       ],
-      "interactions": "Return to sign in",
+      "interactions": "Open after valid local reset form, inspect labeled standalone result fixture, return to sign in",
       "tokenProfile": "auth",
-      "acceptance": "Clearly labeled fixture and no real password change",
-      "status": "planned"
+      "acceptance": "Original two green paths and stroke; safe demo-only copy, fixed sign-in destination; no credential, account mutation or recovery authorization",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "029",

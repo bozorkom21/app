@@ -5,6 +5,7 @@ import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {CountrySelector} from "./country-selector";
 import {PasswordField} from "./password-field";
+import {AuthResult} from "./auth-result";
 import {RESET_PASSWORD_MIN} from "../shared/recovery-model";
 import { countries, defaultCountry, phoneError, type Country } from "./countries";
 import { AppleIcon, FacebookIcon, GoogleIcon, UiIcon } from "./icons";
@@ -148,15 +149,7 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
         </form>
       </>}
 
-      {stage === "complete" && <>
-        <section className="auth-complete flex flex-1 flex-col items-center justify-center px-4 text-center">
-          <svg aria-hidden="true" className="auth-success-icon" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="60" fill="#e9f5ee" /><path d="M89.869 45.743L60 75.504 47.847 63.351" stroke="#169953" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" /></svg>
-          <h1 ref={title} tabIndex={-1}>Your account has been<br /> successfully created.</h1>
-          <p>Your account is ready! Come on, find<br /> cool shoes that suit your style.</p>
-          <p className="auth-demo-note" role="status">Design preview — no real account was created.</p>
-        </section>
-        <footer className="auth-footer"><a className="auth-button auth-primary" href="/home" aria-label="Start shopping in demo mode">Start shopping</a><a className="auth-return" href="/onboarding">Return to onboarding</a></footer>
-      </>}
+      {stage === "complete" && <AuthResult headingRef={title} title={<>Your account has been<br /> successfully created.</>} description={<>Your account is ready! Come on, find<br /> cool shoes that suit your style.</>} note="Design preview — no real account was created." primary={{href:"/home",label:"Start shopping",ariaLabel:"Start shopping in demo mode"}} secondary={{href:"/onboarding",label:"Return to onboarding"}}/>}
 
       {stage === "details" && <CountrySelector open={sheet} candidate={candidate} triggerRef={countryTrigger} onCandidate={setCandidate} onConfirm={chooseCountry} onDismiss={closeCountry}/>}
     </main>
