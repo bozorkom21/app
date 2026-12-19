@@ -28,7 +28,7 @@ export function AuthFlow({ initial = "signup" }: { initial?: Initial }) {
   const [country, setCountry] = useState<Country>(defaultCountry);
   const [candidate, setCandidate] = useState<Country | null>(initial === "country-selected" ? countries[1] : null);
   const [sheet, setSheet] = useState(initial === "country" || initial === "country-selected");
-  const [phoneOnly, setPhoneOnly] = useState(initial === "country" || initial === "country-selected" || initial === "phone-error");
+  const phoneOnly = initial === "country" || initial === "country-selected" || initial === "phone-error";
   const [password, setPassword] = useState(initial === "password-error" ? "kusine" : "");
   const [showPassword, setShowPassword] = useState(initial === "password-error");
   const [error, setError] = useState(initial === "phone-error" ? "The number you entered is too long" : initial === "password-error" ? "Password must be at least 8 characters" : "");
@@ -168,7 +168,7 @@ export function AuthFlow({ initial = "signup" }: { initial?: Initial }) {
           <p>Your account is ready! Come on, find<br /> cool shoes that suit your style.</p>
           <p className="auth-demo-note" role="status">Design preview — no real account was created.</p>
         </section>
-        <footer className="auth-footer"><button className="auth-button auth-primary" disabled type="button">Start shopping</button><a className="auth-return" href="/onboarding">Return to onboarding</a></footer>
+        <footer className="auth-footer"><a className="auth-button auth-primary" href="/home" aria-label="Start shopping in demo mode">Start shopping</a><a className="auth-return" href="/onboarding">Return to onboarding</a></footer>
       </>}
 
       {stage === "details" && <dialog ref={dialog} className="auth-sheet" aria-labelledby="country-heading" onClose={closeCountry} onCancel={() => setSheet(false)} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) closeCountry(); } }}>

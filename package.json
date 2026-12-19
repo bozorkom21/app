@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "assets:onboarding": "node scripts/prepare-onboarding.mjs",
-    "predev": "npm run assets:onboarding",
+    "predev": "npm run assets:onboarding && npm run assets:home",
     "dev": "next dev",
-    "prebuild": "npm run assets:onboarding",
+    "prebuild": "npm run assets:onboarding && npm run assets:home",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "assets:home": "node scripts/prepare-home.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

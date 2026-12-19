@@ -42,3 +42,5 @@ next-env.d.ts
 
 # Deterministically generated from design/onboarding.svg
 /public/generated/onboarding/
+
+/public/generated/home/
