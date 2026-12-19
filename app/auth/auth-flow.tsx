@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import {useRouter} from "next/navigation";
 import { countries, defaultCountry, phoneError, type Country } from "./countries";
 import { AppleIcon, FacebookIcon, GoogleIcon, UiIcon } from "./icons";
 
@@ -20,7 +21,8 @@ function SocialButtons({ signin, onUnavailable }: { signin: boolean; onUnavailab
   )}</div></>;
 }
 
-export function AuthFlow({ initial = "signup" }: { initial?: Initial }) {
+export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: Initial; enableOtp?:boolean }) {
+  const router=useRouter();
   const signin = initial === "signin";
   const [stage, setStage] = useState<Stage>(initial === "complete" ? "complete" : initial === "password-error" ? "password" : "details");
   const [name, setName] = useState("");
@@ -74,6 +76,7 @@ export function AuthFlow({ initial = "signup" }: { initial?: Initial }) {
     setError(issue);
     if (issue) return;
     if (signin) {
+      if(enableOtp){setPhone("");setName("");router.push("/auth/otp");return;}
       setNotice("Sign-in is not connected. No verification code has been sent.");
       return;
     }
@@ -92,6 +95,7 @@ export function AuthFlow({ initial = "signup" }: { initial?: Initial }) {
     setName("");
     setPhone("");
     setError("");
+    if(enableOtp){router.push("/auth/otp");return;}
     setStage("complete");
     requestAnimationFrame(() => title.current?.focus());
   }
@@ -135,7 +139,7 @@ export function AuthFlow({ initial = "signup" }: { initial?: Initial }) {
           </form>
           <SocialButtons signin={signin} onUnavailable={provider => setNotice(provider + " authentication is not connected in this prototype.")} />
           {notice && <p className="auth-notice" role="status">{notice}</p>}
-          <p className="auth-demo-note">Prototype only. Use sample details; no account or verification code will be created.</p>
+          <p className="auth-demo-note">Prototype only. Use sample details; no account or SMS will be created.</p>
         </div>
       </>}
 

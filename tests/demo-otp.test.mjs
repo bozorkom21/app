@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DEMO_OTP,OTP_LENGTH,normalizeOtp,otpClock,validateOtp,canResetOtp,formatOtpClock} from "../app/shared/otp-model.ts";
+test("sample code is six ASCII digits and validates locally",()=>{assert.equal(DEMO_OTP.length,OTP_LENGTH);assert.equal(validateOtp(DEMO_OTP,0),"valid");});
+test("normalizes typing and pasted code without retaining non-digits",()=>{assert.equal(normalizeOtp("2 4-6x8 1 0 99"),DEMO_OTP);assert.equal(normalizeOtp("abc"),"");});
+test("rejects incomplete and nonnumeric code",()=>{for(const code of ["","24681","2468100","abcdef","24681 "])assert.equal(validateOtp(code,1),"incomplete");});
+test("rejects incorrect code and preserves leading zeros",()=>{assert.equal(validateOtp("000000",0),"incorrect");assert.equal(normalizeOtp("001234"),"001234");});
+test("resend boundary is thirty seconds",()=>{assert.equal(canResetOtp(29.999),false);assert.equal(canResetOtp(30),true);assert.equal(otpClock(30).resend,0);});
+test("expiry boundary is 120 seconds",()=>{assert.equal(validateOtp(DEMO_OTP,119.999),"valid");assert.equal(validateOtp(DEMO_OTP,120),"expired");assert.equal(otpClock(200).expires,0);});
+test("new local challenge clock and display are deterministic",()=>{assert.deepEqual(otpClock(0),{resend:30,expires:120});assert.deepEqual(otpClock(-1),otpClock(0));assert.equal(formatOtpClock(30),"0:30");assert.equal(formatOtpClock(120),"2:00");});

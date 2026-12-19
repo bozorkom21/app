@@ -27,7 +27,9 @@
     "assets:profile": "node scripts/prepare-profile.mjs",
     "test:profile": "node --test tests/demo-profile.test.mjs",
     "audit:design": "node scripts/audit-design.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:otp": "node --test tests/demo-otp.test.mjs",
+    "audit:expansion": "node scripts/audit-expansion.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

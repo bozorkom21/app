@@ -1,0 +1,2276 @@
+{
+  "version": "2.0",
+  "baselineCommit": "73ac260aaa2442ec9e6b84cfa4a00b7ced5dce6b",
+  "referenceViewport": {
+    "width": 393,
+    "height": 852
+  },
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); only 025 added now",
+  "tokens": {
+    "base": {
+      "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
+      "font": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif (existing app; original font outlines, no new font)",
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#1B1B1B",
+        "muted": "#6B6B6B",
+        "border": "#DEDEDE",
+        "divider": "#F0F0F0",
+        "surface": "#F6F6F6",
+        "success": "#169953",
+        "accent": "#F47C3E",
+        "accentText": "#A84716",
+        "selected": "#FFEFE7",
+        "error": "#C52629",
+        "errorStroke": "#FF4345"
+      },
+      "spacing": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        38,
+        40,
+        44,
+        48,
+        64
+      ],
+      "radius": [
+        8,
+        12,
+        24,
+        26
+      ],
+      "type": "12/18 caption; 14/21 body; 16/20 controls; 24/29 auth heading",
+      "control": "48px primary; at least 44px actionable target where possible; input font >=16px; 16px gutters; safe-area-insets",
+      "focus": "2px #169953 outline with offset; non-color-only state",
+      "motion": "No animation by default; honor prefers-reduced-motion",
+      "theme": "Light source default; Dark/System planned as explicit scope, not global implementation in 025"
+    },
+    "profiles": {
+      "original": "Existing per-route source tokens; preserve all SVG hashes",
+      "auth": "64px safe top; 28px heading gap; 38px content gap; 12px radius; 48px CTA; 6 OTP cells, 8px gap, 56px height",
+      "catalog": "16px gutters; 12px cards; 2-column product grid; responsive existing WebP; 48px search",
+      "product": "12px images; 16px gutter; 48px CTA; 24–26px modal radius; sample orange variants",
+      "checkout": "12px cards; 48px CTA; integer cents; divider #F0F0F0",
+      "orders": "12px cards; 16px gutter; status text + color; 48px actions",
+      "message": "48px row avatar; 16px row gap; 12px fields; readable local status",
+      "profile": "52px settings; 56px action icons; 12px gap; 36x20 switch with 44px hit area",
+      "support": "16px gutters; 14/21 body; 48px action; 12px panels",
+      "system": "Centered empty state; 16px gutters; stable geometry; 48px recovery action; semantic live status"
+    }
+  },
+  "commonAcceptance": [
+    "Compare existing source at reference size; new design has no original SVG, compare against approved tokens/spec instead.",
+    "Test 320, 360, 393, 430 CSS px and landscape/short view; no horizontal overflow; safe-area and keyboard scrolling.",
+    "Keyboard and touch actions, visible focus, semantic labels, meaningful state announcements, contrast; WCAG 2.2 AA target, not certification.",
+    "Use Server Components by default; smallest necessary client boundary; no new dependency without approval; responsive local WebP only where useful.",
+    "Use original data or explicitly labeled synthetic fixtures. No actual account, OTP, orders, payment, delivery, review, notification, message, personal-data collection or real server operations.",
+    "Keep previews isolated from live demo state; cancel must not mutate data; unknown IDs and empty/error states handled.",
+    "TypeScript, lint, regression tests, production build; browser screenshot comparison and performance measurement required separately before claiming visual acceptance."
+  ],
+  "screens": [
+    {
+      "id": "001",
+      "title": "Splash Screen",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/splash",
+      "kind": "page",
+      "components": [
+        "SplashLogo"
+      ],
+      "interactions": "Continue into onboarding",
+      "tokenProfile": "original",
+      "acceptance": "Logo and destination match the source",
+      "status": "baseline-implemented",
+      "source": "design/splashscreen.svg",
+      "sourceSha": "a188fe45437998f1e23d725b8fda042e204ae699"
+    },
+    {
+      "id": "002",
+      "title": "Onboarding",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/onboarding",
+      "kind": "page",
+      "components": [
+        "Onboarding"
+      ],
+      "interactions": "Choose sign up or sign in",
+      "tokenProfile": "original",
+      "acceptance": "Both auth entry links work and mosaic retains its crop",
+      "status": "baseline-implemented",
+      "source": "design/onboarding.svg",
+      "sourceSha": "1a5762ce8ba498a7dba8947f888a56d91b13c089"
+    },
+    {
+      "id": "003",
+      "title": "Sign Up",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/auth/preview/signup",
+      "kind": "fixture",
+      "components": [
+        "AuthFlow"
+      ],
+      "interactions": "Enter sample name and phone",
+      "tokenProfile": "original",
+      "acceptance": "Required fields and country selector work",
+      "status": "baseline-implemented",
+      "source": "design/login.svg",
+      "sourceSha": "e287bcdd94810f4f92207988f1eb0a4b7c1f39fa"
+    },
+    {
+      "id": "004",
+      "title": "Country Selector",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/auth/preview/country",
+      "kind": "sheet",
+      "components": [
+        "AuthFlow",
+        "CountrySelector"
+      ],
+      "interactions": "Choose country and dismiss",
+      "tokenProfile": "original",
+      "acceptance": "Modal focus returns and no country is committed on cancel",
+      "status": "baseline-implemented",
+      "source": "design/login-1.svg",
+      "sourceSha": "978dfb58f970185713719a859c048b1ec298c089"
+    },
+    {
+      "id": "005",
+      "title": "Country Selected",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/auth/preview/country-selected",
+      "kind": "fixture",
+      "components": [
+        "AuthFlow",
+        "CountrySelector"
+      ],
+      "interactions": "Confirm sample country",
+      "tokenProfile": "original",
+      "acceptance": "Selected dial code is applied on confirmation",
+      "status": "baseline-implemented",
+      "source": "design/login-2.svg",
+      "sourceSha": "0f1f424ec97620aa0bff4a6f5eb24a210860673e"
+    },
+    {
+      "id": "006",
+      "title": "Phone Error",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/auth/preview/phone-error",
+      "kind": "fixture",
+      "components": [
+        "AuthFlow",
+        "ErrorText"
+      ],
+      "interactions": "Correct invalid phone",
+      "tokenProfile": "original",
+      "acceptance": "Error is associated with input and clears on correction",
+      "status": "baseline-implemented",
+      "source": "design/login-3.svg",
+      "sourceSha": "656946d8b476c2e5188fdb693ac9a455301e19a1"
+    },
+    {
+      "id": "007",
+      "title": "Password Error",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/auth/preview/password-error",
+      "kind": "fixture",
+      "components": [
+        "AuthFlow",
+        "ErrorText"
+      ],
+      "interactions": "Enter sample password, toggle visibility",
+      "tokenProfile": "original",
+      "acceptance": "Short password is rejected without creating an account",
+      "status": "baseline-implemented",
+      "source": "design/login-4.svg",
+      "sourceSha": "16081ae47efbeb265c32251f0f86f06f630e250a"
+    },
+    {
+      "id": "008",
+      "title": "Registration Complete",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/auth/preview/complete",
+      "kind": "fixture",
+      "components": [
+        "AuthFlow"
+      ],
+      "interactions": "Start demo shopping",
+      "tokenProfile": "original",
+      "acceptance": "Preview is explicitly not an authenticated account",
+      "status": "baseline-implemented",
+      "source": "design/login-5.svg",
+      "sourceSha": "af9409c72bced1f0839215a387a4f080c43886d2"
+    },
+    {
+      "id": "009",
+      "title": "Home",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/home",
+      "kind": "page",
+      "components": [
+        "HomeCatalog",
+        "ProductCard",
+        "BottomNav"
+      ],
+      "interactions": "Search, brand filter, favorites, cart",
+      "tokenProfile": "original",
+      "acceptance": "Catalog filters and cart badge reflect local data",
+      "status": "baseline-implemented",
+      "source": "design/home.svg",
+      "sourceSha": "55bef43b250354317a000959ba86b7184c1f2e4a"
+    },
+    {
+      "id": "010",
+      "title": "Explore",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/explore",
+      "kind": "page",
+      "components": [
+        "ExploreCatalog",
+        "ProductCard",
+        "BottomNav"
+      ],
+      "interactions": "Browse and filter sections",
+      "tokenProfile": "original",
+      "acceptance": "Search and See All work without duplicate entries",
+      "status": "baseline-implemented",
+      "source": "design/explore.svg",
+      "sourceSha": "2e63e2cdf3669d9da682273a812e89c7ab041a33"
+    },
+    {
+      "id": "011",
+      "title": "Store",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/store",
+      "kind": "page",
+      "components": [
+        "StoreFlow",
+        "ProductCard",
+        "ShopImage"
+      ],
+      "interactions": "Browse store and open product",
+      "tokenProfile": "original",
+      "acceptance": "Source product cards and navigation remain intact",
+      "status": "baseline-implemented",
+      "source": "design/store.svg",
+      "sourceSha": "7884fff40c4ce31317c4a606a010484c19d51352"
+    },
+    {
+      "id": "012",
+      "title": "Store Share",
+      "module": "Original Design",
+      "priority": "P1",
+      "route": "/store/preview/share",
+      "kind": "sheet",
+      "components": [
+        "StoreFlow",
+        "ShareSheet"
+      ],
+      "interactions": "Copy or share sample link",
+      "tokenProfile": "original",
+      "acceptance": "Cancel closes and copy is honest about outcome",
+      "status": "baseline-implemented",
+      "source": "design/store-1.svg",
+      "sourceSha": "29619b240c00b0a1bf7fb0a6825435297164b09f"
+    },
+    {
+      "id": "013",
+      "title": "Product Details",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/product/[id]",
+      "kind": "page",
+      "components": [
+        "ProductDetails",
+        "PurchaseActions"
+      ],
+      "interactions": "Read product, favorite, choose variants",
+      "tokenProfile": "original",
+      "acceptance": "Unknown IDs reject, only supported variants are offered",
+      "status": "baseline-implemented",
+      "source": "design/product.svg",
+      "sourceSha": "a02a503b5bf51749afbbcba4081b3ba9de9b6100"
+    },
+    {
+      "id": "014",
+      "title": "Add to Cart",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/product/preview/add-cart",
+      "kind": "sheet",
+      "components": [
+        "PurchaseActions",
+        "CartModel"
+      ],
+      "interactions": "Choose source variant and quantity",
+      "tokenProfile": "original",
+      "acceptance": "Cumulative demo limit and integer-cent subtotal hold",
+      "status": "baseline-implemented",
+      "source": "design/add-cart.svg",
+      "sourceSha": "8eb810b0d249493af54556c6e88e1a82fa3e0061"
+    },
+    {
+      "id": "015",
+      "title": "Wishlist",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/wishlist/preview/initial",
+      "kind": "fixture",
+      "components": [
+        "WishlistFlow",
+        "ProductCard"
+      ],
+      "interactions": "Create collection and remove favorite",
+      "tokenProfile": "original",
+      "acceptance": "Fixture does not overwrite saved favorites",
+      "status": "baseline-implemented",
+      "source": "design/wishlist.svg",
+      "sourceSha": "7d2244ed4c74c6e4c7602bb91e6fa2f1fdc26360"
+    },
+    {
+      "id": "016",
+      "title": "Wishlist Collections",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/wishlist/preview/collections",
+      "kind": "fixture",
+      "components": [
+        "WishlistFlow"
+      ],
+      "interactions": "Open collection or move saved product",
+      "tokenProfile": "original",
+      "acceptance": "Collection membership stays consistent",
+      "status": "baseline-implemented",
+      "source": "design/wishlist-2.svg",
+      "sourceSha": "2709c0c7f5a66d8de11ec4e56b0a77713cf5bac2"
+    },
+    {
+      "id": "017",
+      "title": "Wishlist Drag",
+      "module": "Original Design",
+      "priority": "P1",
+      "route": "/wishlist/preview/drag",
+      "kind": "fixture",
+      "components": [
+        "WishlistFlow"
+      ],
+      "interactions": "Drag or use keyboard Move",
+      "tokenProfile": "original",
+      "acceptance": "Same source blob as 016; no fabricated visual difference",
+      "status": "baseline-implemented",
+      "source": "design/wishlist-drag.svg",
+      "sourceSha": "2709c0c7f5a66d8de11ec4e56b0a77713cf5bac2"
+    },
+    {
+      "id": "018",
+      "title": "Wishlist Folder",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/wishlist/preview/folder",
+      "kind": "fixture",
+      "components": [
+        "WishlistFlow",
+        "ProductCard"
+      ],
+      "interactions": "Add or move saved items",
+      "tokenProfile": "original",
+      "acceptance": "Deleting folder preserves favorites",
+      "status": "baseline-implemented",
+      "source": "design/wishlist-folder-1.svg",
+      "sourceSha": "c409dbf81be8a697a6b981fef70a3a73021d7596"
+    },
+    {
+      "id": "019",
+      "title": "Cart",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/cart/preview/initial",
+      "kind": "fixture",
+      "components": [
+        "CartFlow",
+        "CartPhoto"
+      ],
+      "interactions": "Select items, adjust quantity",
+      "tokenProfile": "original",
+      "acceptance": "Selected subtotal follows line quantities",
+      "status": "baseline-implemented",
+      "source": "design/cart.svg",
+      "sourceSha": "79389c7ad840d541a1cf4917c7b378f77babf6be"
+    },
+    {
+      "id": "020",
+      "title": "Cart Remove",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/cart/preview/remove",
+      "kind": "sheet",
+      "components": [
+        "CartFlow",
+        "CartPhoto"
+      ],
+      "interactions": "Cancel or confirm removal",
+      "tokenProfile": "original",
+      "acceptance": "Cancel is non-destructive and confirmation updates totals",
+      "status": "baseline-implemented",
+      "source": "design/cart-2.svg",
+      "sourceSha": "3088500ffab12c23fb6f80383f8c633ad3fe31b6"
+    },
+    {
+      "id": "021",
+      "title": "Checkout",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/checkout/preview",
+      "kind": "fixture",
+      "components": [
+        "CheckoutFlow",
+        "CartPhoto"
+      ],
+      "interactions": "Choose sample options and validate",
+      "tokenProfile": "original",
+      "acceptance": "Original reconciled fixture totals 20100 cents; no order",
+      "status": "baseline-implemented",
+      "source": "design/checkout.svg",
+      "sourceSha": "6dc5566e7c8afec0805650997f4192f1fdb48780"
+    },
+    {
+      "id": "022",
+      "title": "Add Review",
+      "module": "Original Design",
+      "priority": "P1",
+      "route": "/review/preview",
+      "kind": "fixture",
+      "components": [
+        "ReviewFlow",
+        "ReviewStar"
+      ],
+      "interactions": "Rate, tag, preview media",
+      "tokenProfile": "original",
+      "acceptance": "No published review and object URLs cleaned up",
+      "status": "baseline-implemented",
+      "source": "design/add-review.svg",
+      "sourceSha": "c262e4e72199bd4935e3207064e756d2df34e877"
+    },
+    {
+      "id": "023",
+      "title": "Messages",
+      "module": "Original Design",
+      "priority": "P1",
+      "route": "/message/preview",
+      "kind": "fixture",
+      "components": [
+        "MessageFlow",
+        "BottomNav"
+      ],
+      "interactions": "Search, filter, mark read",
+      "tokenProfile": "original",
+      "acceptance": "Unread count derives from sample rows",
+      "status": "baseline-implemented",
+      "source": "design/message.svg",
+      "sourceSha": "389a4d507fb74cff76e281a0752bce8acbc5a14b"
+    },
+    {
+      "id": "024",
+      "title": "Profile",
+      "module": "Original Design",
+      "priority": "P0",
+      "route": "/profile/preview",
+      "kind": "fixture",
+      "components": [
+        "ProfileFlow",
+        "BottomNav"
+      ],
+      "interactions": "Open settings and switch local preferences",
+      "tokenProfile": "original",
+      "acceptance": "Sample identity isolated, phone masked",
+      "status": "baseline-implemented",
+      "source": "design/profile.svg",
+      "sourceSha": "aa51753e36db183a3241bb9ee2ada20a685219dd"
+    },
+    {
+      "id": "025",
+      "title": "OTP Verification",
+      "module": "Authentication",
+      "priority": "P0",
+      "route": "/auth/otp",
+      "kind": "page",
+      "components": [
+        "OtpFlow",
+        "UiIcon",
+        "OtpModel"
+      ],
+      "interactions": "Enter six digits, paste, validate, reset demo code",
+      "tokenProfile": "auth",
+      "acceptance": "Incomplete, incorrect, expired and correct code states work; no SMS or account",
+      "status": "implemented-ci-pending"
+    },
+    {
+      "id": "026",
+      "title": "Forgot Password",
+      "module": "Authentication",
+      "priority": "P0",
+      "route": "/auth/forgot-password",
+      "kind": "page",
+      "components": [
+        "AuthShell",
+        "SamplePhoneField"
+      ],
+      "interactions": "Choose recovery channel and continue",
+      "tokenProfile": "auth",
+      "acceptance": "Only sample contact allowed and no account enumeration",
+      "status": "planned"
+    },
+    {
+      "id": "027",
+      "title": "Reset Password",
+      "module": "Authentication",
+      "priority": "P0",
+      "route": "/auth/reset-password",
+      "kind": "page",
+      "components": [
+        "PasswordField",
+        "AuthShell"
+      ],
+      "interactions": "Enter and confirm sample password",
+      "tokenProfile": "auth",
+      "acceptance": "Mismatch and short password rejected; no credential persisted",
+      "status": "planned"
+    },
+    {
+      "id": "028",
+      "title": "Password Changed",
+      "module": "Authentication",
+      "priority": "P1",
+      "route": "/auth/password-changed",
+      "kind": "fixture",
+      "components": [
+        "AuthResult"
+      ],
+      "interactions": "Return to sign in",
+      "tokenProfile": "auth",
+      "acceptance": "Clearly labeled fixture and no real password change",
+      "status": "planned"
+    },
+    {
+      "id": "029",
+      "title": "Social Login",
+      "module": "Authentication",
+      "priority": "P1",
+      "route": "/auth/social/[provider]",
+      "kind": "page",
+      "components": [
+        "ProviderConsent",
+        "AuthShell"
+      ],
+      "interactions": "Choose provider or cancel",
+      "tokenProfile": "auth",
+      "acceptance": "Known provider only; no OAuth request or consent claim",
+      "status": "planned"
+    },
+    {
+      "id": "030",
+      "title": "Session Expired",
+      "module": "Authentication",
+      "priority": "P1",
+      "route": "/auth/session-expired",
+      "kind": "dialog",
+      "components": [
+        "SessionNotice"
+      ],
+      "interactions": "Return to sign in or browse",
+      "tokenProfile": "auth",
+      "acceptance": "Demo state only and cart remains intact",
+      "status": "planned"
+    },
+    {
+      "id": "031",
+      "title": "Search",
+      "module": "Search & Discovery",
+      "priority": "P0",
+      "route": "/search",
+      "kind": "page",
+      "components": [
+        "SearchField",
+        "RecentQueries"
+      ],
+      "interactions": "Enter query, select suggestion, clear history",
+      "tokenProfile": "catalog",
+      "acceptance": "Keyboard submit and clear work; history stays local",
+      "status": "planned"
+    },
+    {
+      "id": "032",
+      "title": "Search Results",
+      "module": "Search & Discovery",
+      "priority": "P0",
+      "route": "/search/results",
+      "kind": "page",
+      "components": [
+        "ProductGrid",
+        "SearchField",
+        "FilterBar"
+      ],
+      "interactions": "Search, filter, sort",
+      "tokenProfile": "catalog",
+      "acceptance": "Query and filter combinations yield consistent results",
+      "status": "planned"
+    },
+    {
+      "id": "033",
+      "title": "Search Empty",
+      "module": "Search & Discovery",
+      "priority": "P1",
+      "route": "/search/results?state=empty",
+      "kind": "state",
+      "components": [
+        "EmptyState",
+        "SearchField"
+      ],
+      "interactions": "Retry or clear filters",
+      "tokenProfile": "catalog",
+      "acceptance": "No stale cards; recovery action visible",
+      "status": "planned"
+    },
+    {
+      "id": "034",
+      "title": "Categories",
+      "module": "Search & Discovery",
+      "priority": "P0",
+      "route": "/categories",
+      "kind": "page",
+      "components": [
+        "CategoryGrid"
+      ],
+      "interactions": "Browse categories",
+      "tokenProfile": "catalog",
+      "acceptance": "Only defined sample categories shown",
+      "status": "planned"
+    },
+    {
+      "id": "035",
+      "title": "Category Products",
+      "module": "Search & Discovery",
+      "priority": "P0",
+      "route": "/categories/[slug]",
+      "kind": "page",
+      "components": [
+        "ProductGrid",
+        "FilterBar"
+      ],
+      "interactions": "Browse and filter category",
+      "tokenProfile": "catalog",
+      "acceptance": "Unknown slug handled; category remains selected",
+      "status": "planned"
+    },
+    {
+      "id": "036",
+      "title": "All Brands",
+      "module": "Search & Discovery",
+      "priority": "P1",
+      "route": "/brands",
+      "kind": "page",
+      "components": [
+        "BrandGrid",
+        "ShopImage"
+      ],
+      "interactions": "Select or search brand",
+      "tokenProfile": "catalog",
+      "acceptance": "Known brand IDs link to correct catalog filter",
+      "status": "planned"
+    },
+    {
+      "id": "037",
+      "title": "Filter Products",
+      "module": "Search & Discovery",
+      "priority": "P0",
+      "route": "/search/results#filters",
+      "kind": "sheet",
+      "components": [
+        "FilterSheet"
+      ],
+      "interactions": "Select price, size, brand, reset, apply",
+      "tokenProfile": "catalog",
+      "acceptance": "Cancel leaves applied filters intact; valid ranges only",
+      "status": "planned"
+    },
+    {
+      "id": "038",
+      "title": "Sort Products",
+      "module": "Search & Discovery",
+      "priority": "P0",
+      "route": "/search/results#sort",
+      "kind": "sheet",
+      "components": [
+        "SortSheet"
+      ],
+      "interactions": "Choose sort and apply",
+      "tokenProfile": "catalog",
+      "acceptance": "Stable ordering and unchanged filter selection",
+      "status": "planned"
+    },
+    {
+      "id": "039",
+      "title": "New Arrivals",
+      "module": "Search & Discovery",
+      "priority": "P1",
+      "route": "/new-arrivals",
+      "kind": "page",
+      "components": [
+        "ProductGrid"
+      ],
+      "interactions": "Browse sample new arrivals",
+      "tokenProfile": "catalog",
+      "acceptance": "No invented release timestamps",
+      "status": "planned"
+    },
+    {
+      "id": "040",
+      "title": "Recently Viewed",
+      "module": "Search & Discovery",
+      "priority": "P2",
+      "route": "/recently-viewed",
+      "kind": "page",
+      "components": [
+        "ProductGrid",
+        "EmptyState"
+      ],
+      "interactions": "Inspect and clear history",
+      "tokenProfile": "catalog",
+      "acceptance": "Local deduplicated history and empty state",
+      "status": "planned"
+    },
+    {
+      "id": "041",
+      "title": "Product Gallery",
+      "module": "Product Experience",
+      "priority": "P0",
+      "route": "/product/[id]/gallery",
+      "kind": "page",
+      "components": [
+        "ProductGallery",
+        "ShopImage"
+      ],
+      "interactions": "Swipe, arrow keys, thumbnails",
+      "tokenProfile": "product",
+      "acceptance": "Original images only; keyboard navigation and image count",
+      "status": "planned"
+    },
+    {
+      "id": "042",
+      "title": "Product Zoom",
+      "module": "Product Experience",
+      "priority": "P1",
+      "route": "/product/[id]/gallery#zoom",
+      "kind": "state",
+      "components": [
+        "ZoomViewer"
+      ],
+      "interactions": "Zoom and reset",
+      "tokenProfile": "product",
+      "acceptance": "Controls work without pinch; no invented image detail",
+      "status": "planned"
+    },
+    {
+      "id": "043",
+      "title": "Size Guide",
+      "module": "Product Experience",
+      "priority": "P0",
+      "route": "/product/[id]#size-guide",
+      "kind": "sheet",
+      "components": [
+        "SizeGuide"
+      ],
+      "interactions": "Read size chart or close",
+      "tokenProfile": "product",
+      "acceptance": "Unknown conversions labeled unavailable; no fabricated measurements",
+      "status": "planned"
+    },
+    {
+      "id": "044",
+      "title": "Product Specifications",
+      "module": "Product Experience",
+      "priority": "P1",
+      "route": "/product/[id]#specifications",
+      "kind": "state",
+      "components": [
+        "SpecificationList"
+      ],
+      "interactions": "Expand known product data",
+      "tokenProfile": "product",
+      "acceptance": "Absent properties are not invented",
+      "status": "planned"
+    },
+    {
+      "id": "045",
+      "title": "Product Reviews",
+      "module": "Product Experience",
+      "priority": "P0",
+      "route": "/product/[id]/reviews",
+      "kind": "page",
+      "components": [
+        "ReviewList",
+        "RatingSummary"
+      ],
+      "interactions": "Filter and browse sample reviews",
+      "tokenProfile": "product",
+      "acceptance": "No verified purchase claim; sample data labeled",
+      "status": "planned"
+    },
+    {
+      "id": "046",
+      "title": "Review Details",
+      "module": "Product Experience",
+      "priority": "P1",
+      "route": "/product/[id]/reviews/[reviewId]",
+      "kind": "page",
+      "components": [
+        "ReviewDetail"
+      ],
+      "interactions": "Read selected review",
+      "tokenProfile": "product",
+      "acceptance": "Unknown review handled; no fake verified badge",
+      "status": "planned"
+    },
+    {
+      "id": "047",
+      "title": "Review Media",
+      "module": "Product Experience",
+      "priority": "P1",
+      "route": "/product/[id]/reviews/[reviewId]/media",
+      "kind": "page",
+      "components": [
+        "MediaViewer"
+      ],
+      "interactions": "Navigate supplied review photos",
+      "tokenProfile": "product",
+      "acceptance": "Only approved sample media displayed",
+      "status": "planned"
+    },
+    {
+      "id": "048",
+      "title": "Product Share",
+      "module": "Product Experience",
+      "priority": "P1",
+      "route": "/product/[id]#share",
+      "kind": "sheet",
+      "components": [
+        "ShareSheet"
+      ],
+      "interactions": "Copy link or native share",
+      "tokenProfile": "product",
+      "acceptance": "User initiates sharing; errors and cancel handled",
+      "status": "planned"
+    },
+    {
+      "id": "049",
+      "title": "Product Unavailable",
+      "module": "Product Experience",
+      "priority": "P1",
+      "route": "/product/[id]?state=unavailable",
+      "kind": "state",
+      "components": [
+        "AvailabilityNotice"
+      ],
+      "interactions": "Browse alternatives",
+      "tokenProfile": "product",
+      "acceptance": "Fixture only; purchase action disabled without stock claim",
+      "status": "planned"
+    },
+    {
+      "id": "050",
+      "title": "Product Comparison",
+      "module": "Product Experience",
+      "priority": "P2",
+      "route": "/compare",
+      "kind": "page",
+      "components": [
+        "ComparisonTable"
+      ],
+      "interactions": "Add or remove products",
+      "tokenProfile": "product",
+      "acceptance": "Only supported comparable attributes; no invented specs",
+      "status": "planned"
+    },
+    {
+      "id": "051",
+      "title": "All Stores",
+      "module": "Store",
+      "priority": "P1",
+      "route": "/stores",
+      "kind": "page",
+      "components": [
+        "StoreGrid",
+        "SearchField"
+      ],
+      "interactions": "Browse sample stores",
+      "tokenProfile": "catalog",
+      "acceptance": "No seller verification implied",
+      "status": "planned"
+    },
+    {
+      "id": "052",
+      "title": "Store Information",
+      "module": "Store",
+      "priority": "P1",
+      "route": "/stores/[id]/about",
+      "kind": "page",
+      "components": [
+        "StoreInfo"
+      ],
+      "interactions": "Read supplied details",
+      "tokenProfile": "catalog",
+      "acceptance": "Unknown address and policies explicitly absent",
+      "status": "planned"
+    },
+    {
+      "id": "053",
+      "title": "Store Reviews",
+      "module": "Store",
+      "priority": "P1",
+      "route": "/stores/[id]/reviews",
+      "kind": "page",
+      "components": [
+        "ReviewList"
+      ],
+      "interactions": "Browse labeled fixtures",
+      "tokenProfile": "catalog",
+      "acceptance": "No synthetic reputation claims",
+      "status": "planned"
+    },
+    {
+      "id": "054",
+      "title": "Store Products",
+      "module": "Store",
+      "priority": "P1",
+      "route": "/stores/[id]/products",
+      "kind": "page",
+      "components": [
+        "ProductGrid",
+        "FilterBar"
+      ],
+      "interactions": "Browse store catalog",
+      "tokenProfile": "catalog",
+      "acceptance": "Seller-product mapping must be confirmed or labeled sample",
+      "status": "planned"
+    },
+    {
+      "id": "055",
+      "title": "Followed Stores",
+      "module": "Store",
+      "priority": "P2",
+      "route": "/followed-stores",
+      "kind": "page",
+      "components": [
+        "StoreGrid",
+        "EmptyState"
+      ],
+      "interactions": "Follow or unfollow local samples",
+      "tokenProfile": "catalog",
+      "acceptance": "No subscription network calls",
+      "status": "planned"
+    },
+    {
+      "id": "056",
+      "title": "Delivery Addresses",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/addresses",
+      "kind": "page",
+      "components": [
+        "AddressList"
+      ],
+      "interactions": "Choose sample address",
+      "tokenProfile": "checkout",
+      "acceptance": "Selection is local; no real address persisted",
+      "status": "planned"
+    },
+    {
+      "id": "057",
+      "title": "Add Address",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/addresses/new",
+      "kind": "page",
+      "components": [
+        "AddressForm"
+      ],
+      "interactions": "Enter fixture or cancel",
+      "tokenProfile": "checkout",
+      "acceptance": "Demo fields validated; no real personal data requested",
+      "status": "planned"
+    },
+    {
+      "id": "058",
+      "title": "Edit Address",
+      "module": "Checkout",
+      "priority": "P1",
+      "route": "/checkout/addresses/[id]/edit",
+      "kind": "page",
+      "components": [
+        "AddressForm"
+      ],
+      "interactions": "Edit sample address",
+      "tokenProfile": "checkout",
+      "acceptance": "Cancel preserves previous sample",
+      "status": "planned"
+    },
+    {
+      "id": "059",
+      "title": "Address Confirmation",
+      "module": "Checkout",
+      "priority": "P1",
+      "route": "/checkout/addresses#confirm",
+      "kind": "dialog",
+      "components": [
+        "AddressSummary"
+      ],
+      "interactions": "Confirm or return",
+      "tokenProfile": "checkout",
+      "acceptance": "Selected sample address only",
+      "status": "planned"
+    },
+    {
+      "id": "060",
+      "title": "Shipping Method",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout#shipping",
+      "kind": "sheet",
+      "components": [
+        "ShippingOptions"
+      ],
+      "interactions": "Choose sample delivery option",
+      "tokenProfile": "checkout",
+      "acceptance": "No invented real carrier; totals derive from fixture",
+      "status": "planned"
+    },
+    {
+      "id": "061",
+      "title": "Delivery Time",
+      "module": "Checkout",
+      "priority": "P1",
+      "route": "/checkout#delivery-time",
+      "kind": "sheet",
+      "components": [
+        "DeliverySlots"
+      ],
+      "interactions": "Choose sample slot",
+      "tokenProfile": "checkout",
+      "acceptance": "No real delivery guarantee",
+      "status": "planned"
+    },
+    {
+      "id": "062",
+      "title": "Available Vouchers",
+      "module": "Checkout",
+      "priority": "P1",
+      "route": "/checkout/vouchers",
+      "kind": "page",
+      "components": [
+        "VoucherList"
+      ],
+      "interactions": "Select sample voucher",
+      "tokenProfile": "checkout",
+      "acceptance": "Eligibility and discount calculated locally",
+      "status": "planned"
+    },
+    {
+      "id": "063",
+      "title": "Apply Promo Code",
+      "module": "Checkout",
+      "priority": "P1",
+      "route": "/checkout/vouchers#code",
+      "kind": "sheet",
+      "components": [
+        "PromoField"
+      ],
+      "interactions": "Enter sample code and clear",
+      "tokenProfile": "checkout",
+      "acceptance": "Invalid code does not alter totals",
+      "status": "planned"
+    },
+    {
+      "id": "064",
+      "title": "Payment Methods",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/payment-methods",
+      "kind": "page",
+      "components": [
+        "PaymentOptions"
+      ],
+      "interactions": "Choose original sample method",
+      "tokenProfile": "checkout",
+      "acceptance": "No provider calls or collection of payment data",
+      "status": "planned"
+    },
+    {
+      "id": "065",
+      "title": "Add Payment Method",
+      "module": "Checkout",
+      "priority": "P1",
+      "route": "/checkout/payment-methods/new",
+      "kind": "page",
+      "components": [
+        "PaymentDemoNotice"
+      ],
+      "interactions": "Choose non-financial fixture",
+      "tokenProfile": "checkout",
+      "acceptance": "Never accept card numbers or financial credentials",
+      "status": "planned"
+    },
+    {
+      "id": "066",
+      "title": "Order Confirmation",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/confirm",
+      "kind": "page",
+      "components": [
+        "OrderSummary",
+        "CartPhoto"
+      ],
+      "interactions": "Review selected lines and demo fees",
+      "tokenProfile": "checkout",
+      "acceptance": "Integer-cent totals agree with cart; no order submission",
+      "status": "planned"
+    },
+    {
+      "id": "067",
+      "title": "Payment Processing",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/preview/payment-processing",
+      "kind": "fixture",
+      "components": [
+        "PaymentStatus"
+      ],
+      "interactions": "Inspect processing state",
+      "tokenProfile": "checkout",
+      "acceptance": "Static labeled fixture; no actual transaction or polling",
+      "status": "planned"
+    },
+    {
+      "id": "068",
+      "title": "Payment Success",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/preview/payment-success",
+      "kind": "fixture",
+      "components": [
+        "PaymentStatus"
+      ],
+      "interactions": "Inspect success state",
+      "tokenProfile": "checkout",
+      "acceptance": "Sample only; no fake receipt or actual payment",
+      "status": "planned"
+    },
+    {
+      "id": "069",
+      "title": "Payment Failed",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/preview/payment-failed",
+      "kind": "fixture",
+      "components": [
+        "PaymentStatus"
+      ],
+      "interactions": "Return to sample payment options",
+      "tokenProfile": "checkout",
+      "acceptance": "No real transaction failure implied",
+      "status": "planned"
+    },
+    {
+      "id": "070",
+      "title": "Order Success",
+      "module": "Checkout",
+      "priority": "P0",
+      "route": "/checkout/preview/order-success",
+      "kind": "fixture",
+      "components": [
+        "OrderStatus"
+      ],
+      "interactions": "Inspect confirmation design",
+      "tokenProfile": "checkout",
+      "acceptance": "No real order number or server order",
+      "status": "planned"
+    },
+    {
+      "id": "071",
+      "title": "My Orders",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders",
+      "kind": "page",
+      "components": [
+        "OrderList",
+        "OrderTabs"
+      ],
+      "interactions": "Browse sample status tabs",
+      "tokenProfile": "orders",
+      "acceptance": "All records visibly fictional; no checkout mutation",
+      "status": "planned"
+    },
+    {
+      "id": "072",
+      "title": "Pending Orders",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders?status=pending",
+      "kind": "state",
+      "components": [
+        "OrderList",
+        "OrderTabs"
+      ],
+      "interactions": "Filter pending fixtures",
+      "tokenProfile": "orders",
+      "acceptance": "Only matching sample records shown",
+      "status": "planned"
+    },
+    {
+      "id": "073",
+      "title": "Processing Orders",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders?status=processing",
+      "kind": "state",
+      "components": [
+        "OrderList",
+        "OrderTabs"
+      ],
+      "interactions": "Filter processing fixtures",
+      "tokenProfile": "orders",
+      "acceptance": "Status matches canonical local fixture",
+      "status": "planned"
+    },
+    {
+      "id": "074",
+      "title": "Shipping Orders",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders?status=shipping",
+      "kind": "state",
+      "components": [
+        "OrderList",
+        "OrderTabs"
+      ],
+      "interactions": "Filter shipping fixtures",
+      "tokenProfile": "orders",
+      "acceptance": "No live tracking claim",
+      "status": "planned"
+    },
+    {
+      "id": "075",
+      "title": "Completed Orders",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders?status=completed",
+      "kind": "state",
+      "components": [
+        "OrderList",
+        "OrderTabs"
+      ],
+      "interactions": "Filter completed fixtures",
+      "tokenProfile": "orders",
+      "acceptance": "Completion does not imply actual receipt",
+      "status": "planned"
+    },
+    {
+      "id": "076",
+      "title": "Cancelled Orders",
+      "module": "Orders",
+      "priority": "P1",
+      "route": "/orders?status=cancelled",
+      "kind": "state",
+      "components": [
+        "OrderList",
+        "OrderTabs"
+      ],
+      "interactions": "Filter cancelled fixtures",
+      "tokenProfile": "orders",
+      "acceptance": "No payment refund implied",
+      "status": "planned"
+    },
+    {
+      "id": "077",
+      "title": "Order Details",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders/[id]",
+      "kind": "page",
+      "components": [
+        "OrderDetail",
+        "CartPhoto"
+      ],
+      "interactions": "Inspect items and summary",
+      "tokenProfile": "orders",
+      "acceptance": "Unknown fixture ID rejected; totals consistent",
+      "status": "planned"
+    },
+    {
+      "id": "078",
+      "title": "Order Tracking",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders/[id]/tracking",
+      "kind": "page",
+      "components": [
+        "TrackingTimeline"
+      ],
+      "interactions": "Inspect sample shipment stages",
+      "tokenProfile": "orders",
+      "acceptance": "No invented live position or real tracking ID",
+      "status": "planned"
+    },
+    {
+      "id": "079",
+      "title": "Delivery Details",
+      "module": "Orders",
+      "priority": "P1",
+      "route": "/orders/[id]/delivery",
+      "kind": "page",
+      "components": [
+        "DeliverySummary"
+      ],
+      "interactions": "View sample delivery info",
+      "tokenProfile": "orders",
+      "acceptance": "No personal address or real courier claim",
+      "status": "planned"
+    },
+    {
+      "id": "080",
+      "title": "Confirm Receipt",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders/[id]#receipt",
+      "kind": "dialog",
+      "components": [
+        "ConfirmDialog"
+      ],
+      "interactions": "Confirm or cancel local action",
+      "tokenProfile": "orders",
+      "acceptance": "Confirmation changes only demo fixture",
+      "status": "planned"
+    },
+    {
+      "id": "081",
+      "title": "Cancel Order",
+      "module": "Orders",
+      "priority": "P0",
+      "route": "/orders/[id]#cancel",
+      "kind": "dialog",
+      "components": [
+        "CancelDialog"
+      ],
+      "interactions": "Start local cancellation or dismiss",
+      "tokenProfile": "orders",
+      "acceptance": "Cancel action does not change real orders",
+      "status": "planned"
+    },
+    {
+      "id": "082",
+      "title": "Cancellation Reason",
+      "module": "Orders",
+      "priority": "P1",
+      "route": "/orders/[id]/cancel",
+      "kind": "page",
+      "components": [
+        "ReasonForm"
+      ],
+      "interactions": "Choose sample reason",
+      "tokenProfile": "orders",
+      "acceptance": "Required reason and cancel behavior",
+      "status": "planned"
+    },
+    {
+      "id": "083",
+      "title": "Order Cancelled",
+      "module": "Orders",
+      "priority": "P1",
+      "route": "/orders/[id]/preview/cancelled",
+      "kind": "fixture",
+      "components": [
+        "OrderStatus"
+      ],
+      "interactions": "View sample outcome",
+      "tokenProfile": "orders",
+      "acceptance": "No real cancellation or refund claim",
+      "status": "planned"
+    },
+    {
+      "id": "084",
+      "title": "Order Receipt",
+      "module": "Orders",
+      "priority": "P1",
+      "route": "/orders/[id]/receipt",
+      "kind": "page",
+      "components": [
+        "ReceiptPreview"
+      ],
+      "interactions": "Inspect sample receipt",
+      "tokenProfile": "orders",
+      "acceptance": "Marked non-fiscal and sample-only",
+      "status": "planned"
+    },
+    {
+      "id": "085",
+      "title": "Buy Again",
+      "module": "Orders",
+      "priority": "P2",
+      "route": "/orders/[id]#buy-again",
+      "kind": "sheet",
+      "components": [
+        "ReorderPreview"
+      ],
+      "interactions": "Review supported local cart items",
+      "tokenProfile": "orders",
+      "acceptance": "Only confirmed variants admitted; cap enforced",
+      "status": "planned"
+    },
+    {
+      "id": "086",
+      "title": "Return Request",
+      "module": "Returns & Refunds",
+      "priority": "P0",
+      "route": "/returns/new",
+      "kind": "page",
+      "components": [
+        "ReturnForm",
+        "OrderItemPicker"
+      ],
+      "interactions": "Select sample item",
+      "tokenProfile": "orders",
+      "acceptance": "No actual return request; eligible fixture only",
+      "status": "planned"
+    },
+    {
+      "id": "087",
+      "title": "Return Reason",
+      "module": "Returns & Refunds",
+      "priority": "P0",
+      "route": "/returns/new#reason",
+      "kind": "state",
+      "components": [
+        "ReasonForm"
+      ],
+      "interactions": "Choose sample reason",
+      "tokenProfile": "orders",
+      "acceptance": "Reason required before local continuation",
+      "status": "planned"
+    },
+    {
+      "id": "088",
+      "title": "Return Evidence",
+      "module": "Returns & Refunds",
+      "priority": "P1",
+      "route": "/returns/new#evidence",
+      "kind": "state",
+      "components": [
+        "LocalMediaPicker"
+      ],
+      "interactions": "Add or remove local photos",
+      "tokenProfile": "orders",
+      "acceptance": "Raster validation and URL cleanup; no upload",
+      "status": "planned"
+    },
+    {
+      "id": "089",
+      "title": "Refund Method",
+      "module": "Returns & Refunds",
+      "priority": "P1",
+      "route": "/returns/new#refund",
+      "kind": "state",
+      "components": [
+        "RefundOptions"
+      ],
+      "interactions": "Choose sample method",
+      "tokenProfile": "orders",
+      "acceptance": "No bank or card information collected",
+      "status": "planned"
+    },
+    {
+      "id": "090",
+      "title": "Return Confirmation",
+      "module": "Returns & Refunds",
+      "priority": "P1",
+      "route": "/returns/confirm",
+      "kind": "page",
+      "components": [
+        "ReturnSummary"
+      ],
+      "interactions": "Review and locally validate",
+      "tokenProfile": "orders",
+      "acceptance": "No refund or submission claimed",
+      "status": "planned"
+    },
+    {
+      "id": "091",
+      "title": "Return Tracking",
+      "module": "Returns & Refunds",
+      "priority": "P1",
+      "route": "/returns/[id]",
+      "kind": "page",
+      "components": [
+        "ReturnTimeline"
+      ],
+      "interactions": "Browse sample return status",
+      "tokenProfile": "orders",
+      "acceptance": "No live carrier or refund status claimed",
+      "status": "planned"
+    },
+    {
+      "id": "092",
+      "title": "Refund Success",
+      "module": "Returns & Refunds",
+      "priority": "P1",
+      "route": "/returns/preview/refund-success",
+      "kind": "fixture",
+      "components": [
+        "RefundStatus"
+      ],
+      "interactions": "Inspect sample result",
+      "tokenProfile": "orders",
+      "acceptance": "Clearly fictional; no money movement",
+      "status": "planned"
+    },
+    {
+      "id": "093",
+      "title": "Chat Conversation",
+      "module": "Messages & Notifications",
+      "priority": "P0",
+      "route": "/message/[id]",
+      "kind": "page",
+      "components": [
+        "ChatThread",
+        "LocalDraft"
+      ],
+      "interactions": "Read supplied snippets and compose draft",
+      "tokenProfile": "message",
+      "acceptance": "No generated seller replies or send action",
+      "status": "planned"
+    },
+    {
+      "id": "094",
+      "title": "Chat Product Attachment",
+      "module": "Messages & Notifications",
+      "priority": "P1",
+      "route": "/message/[id]#product",
+      "kind": "sheet",
+      "components": [
+        "ProductPicker"
+      ],
+      "interactions": "Attach sample product to local draft",
+      "tokenProfile": "message",
+      "acceptance": "Only known catalog IDs; no send",
+      "status": "planned"
+    },
+    {
+      "id": "095",
+      "title": "Chat Media",
+      "module": "Messages & Notifications",
+      "priority": "P1",
+      "route": "/message/[id]#media",
+      "kind": "sheet",
+      "components": [
+        "LocalMediaPicker"
+      ],
+      "interactions": "Preview local files",
+      "tokenProfile": "message",
+      "acceptance": "No upload and object URLs revoked",
+      "status": "planned"
+    },
+    {
+      "id": "096",
+      "title": "Chat Information",
+      "module": "Messages & Notifications",
+      "priority": "P1",
+      "route": "/message/[id]/info",
+      "kind": "page",
+      "components": [
+        "ChatInfo"
+      ],
+      "interactions": "Read sample context",
+      "tokenProfile": "message",
+      "acceptance": "No invented contact identity",
+      "status": "planned"
+    },
+    {
+      "id": "097",
+      "title": "Notifications Center",
+      "module": "Messages & Notifications",
+      "priority": "P0",
+      "route": "/notifications",
+      "kind": "page",
+      "components": [
+        "NotificationList"
+      ],
+      "interactions": "Filter labeled sample notifications",
+      "tokenProfile": "message",
+      "acceptance": "No browser permission or fabricated live notifications",
+      "status": "planned"
+    },
+    {
+      "id": "098",
+      "title": "Notification Details",
+      "module": "Messages & Notifications",
+      "priority": "P1",
+      "route": "/notifications/[id]",
+      "kind": "page",
+      "components": [
+        "NotificationDetail"
+      ],
+      "interactions": "Inspect fixture and navigate known destination",
+      "tokenProfile": "message",
+      "acceptance": "Unknown ID handled; no fake real event",
+      "status": "planned"
+    },
+    {
+      "id": "099",
+      "title": "Notification Settings",
+      "module": "Messages & Notifications",
+      "priority": "P1",
+      "route": "/profile/notifications",
+      "kind": "page",
+      "components": [
+        "PreferenceSwitches"
+      ],
+      "interactions": "Toggle local preferences",
+      "tokenProfile": "message",
+      "acceptance": "No push subscription or permission request",
+      "status": "planned"
+    },
+    {
+      "id": "100",
+      "title": "Edit Profile",
+      "module": "Profile & Account",
+      "priority": "P0",
+      "route": "/profile/edit",
+      "kind": "page",
+      "components": [
+        "ProfileForm"
+      ],
+      "interactions": "Edit non-personal preset alias",
+      "tokenProfile": "profile",
+      "acceptance": "No real profile update or personal data collection",
+      "status": "planned"
+    },
+    {
+      "id": "101",
+      "title": "Change Avatar",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/edit#avatar",
+      "kind": "sheet",
+      "components": [
+        "LocalMediaPicker"
+      ],
+      "interactions": "Preview and clear local avatar",
+      "tokenProfile": "profile",
+      "acceptance": "No upload or persistence of photo",
+      "status": "planned"
+    },
+    {
+      "id": "102",
+      "title": "Personal Information",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/personal",
+      "kind": "page",
+      "components": [
+        "SampleIdentityForm"
+      ],
+      "interactions": "Inspect or edit fixture only",
+      "tokenProfile": "profile",
+      "acceptance": "No real identity input stored",
+      "status": "planned"
+    },
+    {
+      "id": "103",
+      "title": "Change Phone Number",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/phone",
+      "kind": "page",
+      "components": [
+        "SamplePhoneField"
+      ],
+      "interactions": "Choose masked sample contact",
+      "tokenProfile": "profile",
+      "acceptance": "No actual phone verification",
+      "status": "planned"
+    },
+    {
+      "id": "104",
+      "title": "Change Password",
+      "module": "Profile & Account",
+      "priority": "P0",
+      "route": "/profile/password",
+      "kind": "page",
+      "components": [
+        "PasswordField"
+      ],
+      "interactions": "Validate sample password and confirmation",
+      "tokenProfile": "profile",
+      "acceptance": "No real password sent or stored",
+      "status": "planned"
+    },
+    {
+      "id": "105",
+      "title": "Security Settings",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/security",
+      "kind": "page",
+      "components": [
+        "PreferenceSwitches"
+      ],
+      "interactions": "Inspect local security preferences",
+      "tokenProfile": "profile",
+      "acceptance": "No actual biometric or session controls",
+      "status": "planned"
+    },
+    {
+      "id": "106",
+      "title": "Language Selection",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/language",
+      "kind": "page",
+      "components": [
+        "LanguageList"
+      ],
+      "interactions": "Choose supported language",
+      "tokenProfile": "profile",
+      "acceptance": "No claim of complete translation for unavailable locales",
+      "status": "planned"
+    },
+    {
+      "id": "107",
+      "title": "Appearance Settings",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/appearance",
+      "kind": "page",
+      "components": [
+        "ThemeSelector"
+      ],
+      "interactions": "Choose Light, Dark, System",
+      "tokenProfile": "profile",
+      "acceptance": "Scope and actual supported theme clearly indicated",
+      "status": "planned"
+    },
+    {
+      "id": "108",
+      "title": "My Vouchers",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/vouchers",
+      "kind": "page",
+      "components": [
+        "VoucherList"
+      ],
+      "interactions": "Inspect sample offers",
+      "tokenProfile": "profile",
+      "acceptance": "No real rewards or coupons issued",
+      "status": "planned"
+    },
+    {
+      "id": "109",
+      "title": "My Reviews",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/reviews",
+      "kind": "page",
+      "components": [
+        "ReviewList"
+      ],
+      "interactions": "Inspect labeled local fixtures",
+      "tokenProfile": "profile",
+      "acceptance": "No published or verified reviews implied",
+      "status": "planned"
+    },
+    {
+      "id": "110",
+      "title": "Edit Review",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/reviews/[id]/edit",
+      "kind": "page",
+      "components": [
+        "ReviewFlow"
+      ],
+      "interactions": "Edit local sample draft",
+      "tokenProfile": "profile",
+      "acceptance": "No real review updated",
+      "status": "planned"
+    },
+    {
+      "id": "111",
+      "title": "Rewards",
+      "module": "Profile & Account",
+      "priority": "P2",
+      "route": "/profile/rewards",
+      "kind": "page",
+      "components": [
+        "RewardsEmpty"
+      ],
+      "interactions": "Inspect illustrative loyalty design",
+      "tokenProfile": "profile",
+      "acceptance": "No real balance or redeemable value",
+      "status": "planned"
+    },
+    {
+      "id": "112",
+      "title": "Account Management",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile/account",
+      "kind": "page",
+      "components": [
+        "AccountSettings"
+      ],
+      "interactions": "Inspect account options",
+      "tokenProfile": "profile",
+      "acceptance": "No real account or security claims",
+      "status": "planned"
+    },
+    {
+      "id": "113",
+      "title": "Delete Account",
+      "module": "Profile & Account",
+      "priority": "P0",
+      "route": "/profile/account#delete",
+      "kind": "dialog",
+      "components": [
+        "ConfirmDialog"
+      ],
+      "interactions": "Inspect confirmation or cancel",
+      "tokenProfile": "profile",
+      "acceptance": "No account deletion or destructive data mutation",
+      "status": "planned"
+    },
+    {
+      "id": "114",
+      "title": "Logout Confirmation",
+      "module": "Profile & Account",
+      "priority": "P1",
+      "route": "/profile#logout",
+      "kind": "dialog",
+      "components": [
+        "ConfirmDialog"
+      ],
+      "interactions": "Reset only demo preferences",
+      "tokenProfile": "profile",
+      "acceptance": "Cart and favorites remain intact",
+      "status": "planned"
+    },
+    {
+      "id": "115",
+      "title": "Help Center",
+      "module": "Help & Support",
+      "priority": "P1",
+      "route": "/help",
+      "kind": "page",
+      "components": [
+        "HelpSearch",
+        "FaqList"
+      ],
+      "interactions": "Browse local help topics",
+      "tokenProfile": "support",
+      "acceptance": "No connected support agent implied",
+      "status": "planned"
+    },
+    {
+      "id": "116",
+      "title": "FAQ Categories",
+      "module": "Help & Support",
+      "priority": "P1",
+      "route": "/help/categories",
+      "kind": "page",
+      "components": [
+        "FaqCategoryList"
+      ],
+      "interactions": "Browse prototype help topics",
+      "tokenProfile": "support",
+      "acceptance": "Known category links resolve",
+      "status": "planned"
+    },
+    {
+      "id": "117",
+      "title": "FAQ Article",
+      "module": "Help & Support",
+      "priority": "P1",
+      "route": "/help/articles/[slug]",
+      "kind": "page",
+      "components": [
+        "FaqArticle"
+      ],
+      "interactions": "Read authored help content",
+      "tokenProfile": "support",
+      "acceptance": "Unknown article handled; no invented seller policy",
+      "status": "planned"
+    },
+    {
+      "id": "118",
+      "title": "Contact Support",
+      "module": "Help & Support",
+      "priority": "P1",
+      "route": "/help/contact",
+      "kind": "page",
+      "components": [
+        "LocalDraftForm"
+      ],
+      "interactions": "Validate sample support draft",
+      "tokenProfile": "support",
+      "acceptance": "No actual ticket or email sent",
+      "status": "planned"
+    },
+    {
+      "id": "119",
+      "title": "Support Tickets",
+      "module": "Help & Support",
+      "priority": "P2",
+      "route": "/help/tickets",
+      "kind": "page",
+      "components": [
+        "TicketEmpty",
+        "TicketList"
+      ],
+      "interactions": "Inspect sample status or empty view",
+      "tokenProfile": "support",
+      "acceptance": "No fabricated live support requests",
+      "status": "planned"
+    },
+    {
+      "id": "120",
+      "title": "Terms of Service",
+      "module": "Help & Support",
+      "priority": "P0",
+      "route": "/legal/terms",
+      "kind": "page",
+      "components": [
+        "LegalPlaceholder"
+      ],
+      "interactions": "Read legal-document status",
+      "tokenProfile": "support",
+      "acceptance": "No invented enforceable terms; owner approval required",
+      "status": "planned"
+    },
+    {
+      "id": "121",
+      "title": "Privacy Policy",
+      "module": "Help & Support",
+      "priority": "P0",
+      "route": "/legal/privacy",
+      "kind": "page",
+      "components": [
+        "LegalPlaceholder"
+      ],
+      "interactions": "Read data handling and policy status",
+      "tokenProfile": "support",
+      "acceptance": "No unsupported legal or compliance claims",
+      "status": "planned"
+    },
+    {
+      "id": "122",
+      "title": "About DROPS",
+      "module": "Help & Support",
+      "priority": "P2",
+      "route": "/about",
+      "kind": "page",
+      "components": [
+        "AboutContent"
+      ],
+      "interactions": "Read prototype information",
+      "tokenProfile": "support",
+      "acceptance": "Version and scope grounded in repo",
+      "status": "planned"
+    },
+    {
+      "id": "123",
+      "title": "Empty Cart",
+      "module": "System States",
+      "priority": "P0",
+      "route": "/cart?state=empty",
+      "kind": "state",
+      "components": [
+        "EmptyState"
+      ],
+      "interactions": "Explore catalog",
+      "tokenProfile": "system",
+      "acceptance": "Fixture cannot delete live cart",
+      "status": "planned"
+    },
+    {
+      "id": "124",
+      "title": "Empty Wishlist",
+      "module": "System States",
+      "priority": "P0",
+      "route": "/wishlist?state=empty",
+      "kind": "state",
+      "components": [
+        "EmptyState"
+      ],
+      "interactions": "Browse products",
+      "tokenProfile": "system",
+      "acceptance": "Fixture cannot clear live favorites",
+      "status": "planned"
+    },
+    {
+      "id": "125",
+      "title": "Empty Messages",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/message?state=empty",
+      "kind": "state",
+      "components": [
+        "EmptyState"
+      ],
+      "interactions": "Reset filters",
+      "tokenProfile": "system",
+      "acceptance": "No live messages fabricated",
+      "status": "planned"
+    },
+    {
+      "id": "126",
+      "title": "Empty Orders",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/orders?state=empty",
+      "kind": "state",
+      "components": [
+        "EmptyState"
+      ],
+      "interactions": "Browse catalog",
+      "tokenProfile": "system",
+      "acceptance": "No order history claimed",
+      "status": "planned"
+    },
+    {
+      "id": "127",
+      "title": "Empty Notifications",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/notifications?state=empty",
+      "kind": "state",
+      "components": [
+        "EmptyState"
+      ],
+      "interactions": "Return home",
+      "tokenProfile": "system",
+      "acceptance": "No new notification generated",
+      "status": "planned"
+    },
+    {
+      "id": "128",
+      "title": "Skeleton Home",
+      "module": "System States",
+      "priority": "P0",
+      "route": "/home?state=loading",
+      "kind": "state",
+      "components": [
+        "ProductSkeleton"
+      ],
+      "interactions": "Inspect loading layout",
+      "tokenProfile": "system",
+      "acceptance": "No infinite motion with reduced motion; stable geometry",
+      "status": "planned"
+    },
+    {
+      "id": "129",
+      "title": "Skeleton Product",
+      "module": "System States",
+      "priority": "P0",
+      "route": "/product/[id]?state=loading",
+      "kind": "state",
+      "components": [
+        "ProductDetailSkeleton"
+      ],
+      "interactions": "Inspect loading layout",
+      "tokenProfile": "system",
+      "acceptance": "Reserved image geometry and aria-busy",
+      "status": "planned"
+    },
+    {
+      "id": "130",
+      "title": "Skeleton Search",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/search/results?state=loading",
+      "kind": "state",
+      "components": [
+        "ProductSkeleton"
+      ],
+      "interactions": "Inspect loading results",
+      "tokenProfile": "system",
+      "acceptance": "No fake progress percentage",
+      "status": "planned"
+    },
+    {
+      "id": "131",
+      "title": "Skeleton Orders",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/orders?state=loading",
+      "kind": "state",
+      "components": [
+        "OrderSkeleton"
+      ],
+      "interactions": "Inspect loading list",
+      "tokenProfile": "system",
+      "acceptance": "No fabricated order information",
+      "status": "planned"
+    },
+    {
+      "id": "132",
+      "title": "No Internet Connection",
+      "module": "System States",
+      "priority": "P0",
+      "route": "/preview/system/offline",
+      "kind": "fixture",
+      "components": [
+        "OfflineState"
+      ],
+      "interactions": "Retry local fixture",
+      "tokenProfile": "system",
+      "acceptance": "No false connectivity detection",
+      "status": "planned"
+    },
+    {
+      "id": "133",
+      "title": "Network Error",
+      "module": "System States",
+      "priority": "P0",
+      "route": "/preview/system/network-error",
+      "kind": "fixture",
+      "components": [
+        "ErrorState"
+      ],
+      "interactions": "Retry or return",
+      "tokenProfile": "system",
+      "acceptance": "Preserves local state; no fake request",
+      "status": "planned"
+    },
+    {
+      "id": "134",
+      "title": "Server Error",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/preview/system/server-error",
+      "kind": "fixture",
+      "components": [
+        "ErrorState"
+      ],
+      "interactions": "Retry or return",
+      "tokenProfile": "system",
+      "acceptance": "No stack trace or private data exposed",
+      "status": "planned"
+    },
+    {
+      "id": "135",
+      "title": "Page Not Found",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/preview/system/not-found",
+      "kind": "fixture",
+      "components": [
+        "NotFoundState"
+      ],
+      "interactions": "Return home",
+      "tokenProfile": "system",
+      "acceptance": "Unknown routes handled without redirect loop",
+      "status": "planned"
+    },
+    {
+      "id": "136",
+      "title": "Maintenance Mode",
+      "module": "System States",
+      "priority": "P2",
+      "route": "/preview/system/maintenance",
+      "kind": "fixture",
+      "components": [
+        "MaintenanceState"
+      ],
+      "interactions": "Return or dismiss",
+      "tokenProfile": "system",
+      "acceptance": "No fabricated maintenance schedule",
+      "status": "planned"
+    },
+    {
+      "id": "137",
+      "title": "Application Update",
+      "module": "System States",
+      "priority": "P2",
+      "route": "/preview/system/update",
+      "kind": "fixture",
+      "components": [
+        "UpdateNotice"
+      ],
+      "interactions": "Dismiss or inspect info",
+      "tokenProfile": "system",
+      "acceptance": "No unsolicited install or update",
+      "status": "planned"
+    },
+    {
+      "id": "138",
+      "title": "Permission Request",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/preview/system/permission",
+      "kind": "fixture",
+      "components": [
+        "PermissionNotice"
+      ],
+      "interactions": "Inspect rationale or cancel",
+      "tokenProfile": "system",
+      "acceptance": "No permission API invoked by fixture",
+      "status": "planned"
+    },
+    {
+      "id": "139",
+      "title": "Global Success State",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/preview/system/success",
+      "kind": "fixture",
+      "components": [
+        "StatusState"
+      ],
+      "interactions": "Dismiss or continue",
+      "tokenProfile": "system",
+      "acceptance": "Success copy identifies local demo action only",
+      "status": "planned"
+    },
+    {
+      "id": "140",
+      "title": "Global Error State",
+      "module": "System States",
+      "priority": "P1",
+      "route": "/preview/system/error",
+      "kind": "fixture",
+      "components": [
+        "ErrorState"
+      ],
+      "interactions": "Dismiss or retry",
+      "tokenProfile": "system",
+      "acceptance": "Error announced and recovery action available",
+      "status": "planned"
+    }
+  ]
+}

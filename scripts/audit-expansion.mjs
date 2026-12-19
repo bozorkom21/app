@@ -1,0 +1,18 @@
+import {readFile,access} from "node:fs/promises";
+import {createHash} from "node:crypto";
+const register=JSON.parse(await readFile("docs/master-screen-register-v2.json","utf8"));
+const entries=register.screens;
+if(entries.length!==140)throw Error("Expected 140 screen entries");
+for(const [i,s] of entries.entries()){
+ if(s.id!==String(i+1).padStart(3,"0")||!["P0","P1","P2"].includes(s.priority)||!s.route.startsWith("/")||!s.components.length||!s.interactions||!s.acceptance||!register.tokens.profiles[s.tokenProfile])throw Error("Invalid entry "+s.id);
+ if(i<24){
+  const data=await readFile(s.source);
+  const hash=createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");
+  if(hash!==s.sourceSha||s.status!=="baseline-implemented")throw Error("Original changed "+s.id);
+ }else if(i===24){
+  if(s.route!=="/auth/otp"||s.status!=="implemented-ci-pending")throw Error("OTP registration mismatch");
+  await access("app/auth/otp/page.tsx");
+ }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
+}
+if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025 route present, 115 planned entries");

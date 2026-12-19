@@ -1,0 +1,23 @@
+.otp-back{width:44px;height:44px}
+.otp-demo-card{display:grid;gap:4px;border:1px solid #f0f0f0;background:#f6f6f6;border-radius:12px;padding:12px;font-size:14px;line-height:21px}
+.otp-demo-card strong{font-weight:500}
+.otp-demo-card p{color:#6b6b6b;font-size:12px;line-height:18px}
+.otp-demo-code{font-size:24px;line-height:29px;font-weight:500;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.otp-field{margin-top:24px}
+.otp-input-wrap{position:relative;border-radius:12px}
+.otp-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.otp-cell{display:grid;place-items:center;min-width:0;height:56px;border:1px solid #dedede;border-radius:12px;background:white;color:#767676;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.otp-cell.otp-filled{color:#1b1b1b;border-color:#1b1b1b}
+.otp-input-wrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
+.otp-input-wrap:focus-within{outline:2px solid #169953;outline-offset:3px}
+.otp-invalid .otp-cell{border-color:#ff4345}
+.otp-expiry{margin-top:12px;color:#6b6b6b;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.otp-resend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:14px;line-height:21px;color:#6b6b6b}
+.otp-resend button{min-height:44px;padding:0 4px;color:#1b1b1b;text-decoration:underline;text-underline-offset:2px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.otp-resend button:disabled{color:#6b6b6b;text-decoration:none;cursor:not-allowed}
+.otp-status:empty{display:none}
+.otp-success-icon{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:#e9f5ee;color:#169953;margin-bottom:28px}
+.otp-success-icon svg{width:56px;height:56px;stroke-width:2}
+.otp-screen .auth-complete .auth-button{margin-top:16px}
+@media(max-width:360px){.otp-cells{gap:6px}.otp-cell{height:52px;font-size:22px}}
+@media(max-height:700px){.otp-field{margin-top:16px}.otp-demo-card{padding:10px}}
