@@ -14,6 +14,7 @@ import "../specifications.css";
 import "../product-reviews.css";
 import "../share.css";
 import "../availability.css";
+import "../../compare/comparison.css";
 
 export const viewport:Viewport={themeColor:"#FFFFFF"};
 export function generateStaticParams(){return catalog.map(p=>({id:p.id}));}
@@ -30,5 +31,5 @@ export default async function ProductPage({params,searchParams}:{params:Promise<
 async function ProductAvailabilityContent({product,recommendations,searchParams}:{product:Product;recommendations:readonly Product[];searchParams:Promise<AvailabilityQuery>}){
  const query=await searchParams,availability=readAvailability(query.state);
  const alternatives=availability==="unavailable"?productAlternatives(product,query):[];
- return <ProductDetails product={product} recommendations={recommendations} availability={availability} alternatives={alternatives} galleryEnabled sizeGuideEnabled specificationsEnabled reviewsEnabled shareEnabled/>;
+ return <ProductDetails product={product} recommendations={recommendations} availability={availability} alternatives={alternatives} galleryEnabled sizeGuideEnabled specificationsEnabled reviewsEnabled shareEnabled comparisonEnabled/>;
 }

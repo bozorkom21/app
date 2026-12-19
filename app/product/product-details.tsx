@@ -4,6 +4,7 @@ import {DefaultProductBack,ProductBackLink} from "./product-back-link";
 import {GalleryEntry} from "./gallery-entry";
 import {ShareSheet} from "./share-sheet";
 import {AvailabilityNotice} from "./availability-notice";
+import {ComparisonEntry} from "./comparison-entry";
 import type {AvailabilityState} from "../shared/availability-model";
 import {productGalleryPath} from "./gallery-context";
 import {galleryImages} from "../shared/product-gallery-model";
@@ -22,7 +23,7 @@ import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false,shareEnabled=false,availability="standard",alternatives=[]}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean;shareEnabled?:boolean;availability?:AvailabilityState;alternatives?:readonly Product[]}){
+export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false,shareEnabled=false,availability="standard",alternatives=[],comparisonEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean;shareEnabled?:boolean;availability?:AvailabilityState;alternatives?:readonly Product[];comparisonEnabled?:boolean}){
  const isOriginal=product.id===courtId,unavailable=availability==="unavailable";
  const title=productTitle(product),aggregate=productReviewEvidence(product.id).aggregate;
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
@@ -53,6 +54,7 @@ export function ProductDetails({product,recommendations,initialCartOpen=false,ga
     {reviewsEnabled&&!aggregate&&<Suspense fallback={<span className="product-reviews-entry">View product reviews</span>}><ProductReviewsEntry id={product.id} aggregate={null}/></Suspense>}
     <p className="detail-note">Demo product · price{isOriginal?(unavailable?", ratings":", stock and ratings"):""} from the supplied design.</p>
    </section>
+   {comparisonEnabled&&<Suspense fallback={<p className="px-4" role="status">Loading comparison…</p>}><ComparisonEntry id={product.id}/></Suspense>}
    {isOriginal&&<section className="detail-seller mx-4" aria-label="Store card from original design">
      <ShopImage name="brand-1" width={48} height={48} variants={[60,120,180]} sizes="48px" className="detail-store-logo"/>
      <div className="detail-seller-copy"><h2>Nike Official Store</h2><p><span className="detail-star" aria-hidden="true">★</span> 4.9 <span className="seller-separator"/>7932 sold</p></div>

@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–049 added, 050–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–050 added, 051–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -1089,7 +1089,8 @@
       "interactions": "Open explicit unavailable fixture; block purchase and modal confirmation; browse related canonical products or empty state; preserve same-product and catalog context",
       "tokenProfile": "product",
       "acceptance": "URL-only demo, no real inventory or reason claims; existing cart unchanged, no purchase sheet in unavailable state, documented brand/category alternatives scoped to original directory when valid, no inherited fixture on other products or share payload",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50477209306
     },
     {
       "id": "050",
@@ -1099,12 +1100,29 @@
       "route": "/compare",
       "kind": "page",
       "components": [
-        "ComparisonTable"
+        "ComparisonModel",
+        "ComparisonTable",
+        "ComparisonEntry",
+        "ProductDetails",
+        "ProductCard",
+        "SpecificationModel",
+        "SizeGuideModel",
+        "ProductReviewModel",
+        "CategoryModel",
+        "BrandModel",
+        "AvailabilityModel",
+        "GalleryContext",
+        "ProductBackLink",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon",
+        "BottomNav",
+        "Shared Demo Favorites"
       ],
-      "interactions": "Add or remove products",
+      "interactions": "Explicit add/remove/clear, up to four IDs in tab storage, catalog picker, horizontal semantic comparison table, preserve original product and directory context",
       "tokenProfile": "product",
-      "acceptance": "Only supported comparable attributes; no invented specs",
-      "status": "planned"
+      "acceptance": "Known catalog IDs only, no auto selection or eviction, storage fallback, source-backed price/specification/rating cells, unknown fields explicit, no stock inference or winner, cart and favorites independent",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "051",
