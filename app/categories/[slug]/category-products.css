@@ -1,0 +1,10 @@
+.category-context{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:12px;font-size:12px;line-height:18px;color:#6b6b6b}
+.category-context a{min-height:44px;display:inline-flex;align-items:center;color:#117a42;text-decoration:underline;text-underline-offset:2px}
+.category-context span{min-width:0;overflow-wrap:anywhere}
+.category-context svg{flex:none}
+.category-products-hint{margin-top:8px}
+.category-products-heading h2{font-size:16px;line-height:24px}
+.category-query-copy{margin-bottom:12px;overflow-wrap:anywhere}
+.category-product-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.category-products-screen .category-empty a{display:flex;align-items:center;justify-content:center;min-height:44px;color:#117a42;font-size:14px;text-decoration:underline}
+.category-products-screen .search-header h1{text-align:center;min-width:0;overflow-wrap:anywhere}

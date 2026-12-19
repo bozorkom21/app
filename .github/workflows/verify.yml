@@ -34,6 +34,7 @@ jobs:
       - run: npm run test:search-results
       - run: npm run test:search-empty
       - run: npm run test:categories
+      - run: npm run test:category-products
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {Suspense} from "react";
 import {DefaultProductBack,ProductBackLink} from "./product-back-link";
+import {categoryGroups} from "../shared/category-model";
 import type {Product} from "../home/data";
 import {ShopImage} from "../home/components/shop-image";
 import {PurchaseActions} from "./purchase-actions";
@@ -14,7 +15,7 @@ export function ProductDetails({product,recommendations,initialCartOpen=false}:{
  const title=productTitle(product);
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
   <header className="detail-header px-4">
-   <Suspense fallback={<DefaultProductBack/>}><ProductBackLink/></Suspense>
+   <Suspense fallback={<DefaultProductBack/>}><ProductBackLink categoryIds={categoryGroups([{...product,name:productTitle(product)}]).map(c=>c.id)}/></Suspense>
    <span>Detail Product</span>
    <button type="button" className="detail-header-button" aria-label="More actions, not available yet" disabled><DetailIcon name="more"/></button>
   </header>

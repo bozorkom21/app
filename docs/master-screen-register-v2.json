@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–034 added, 035–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–035 added, 036–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -707,10 +707,11 @@
         "ShopIcon",
         "BottomNav"
       ],
-      "interactions": "Open from Home or Explore; filter confirmed category names; clear empty search; navigate with keyboard; open existing equivalent Search Results or return to origin",
+      "interactions": "Open from Home or Explore; filter category names; clear empty search; keyboard navigation; open dedicated Category Products preserving directory filter",
       "tokenProfile": "catalog",
-      "acceptance": "Explicit catalog-title evidence, unique counts, original member images, overlapping categories disclosed, no unsupported kids/women or original store fixture counts; temporary Search Results links only for exact membership equivalence; no Category Products route",
-      "status": "implemented-ci-pending"
+      "acceptance": "Explicit title evidence, unique counts, representative member images, disclosed overlap, dedicated category links; no unsupported categories",
+      "status": "implemented-ci-passed",
+      "ciRun": 50456487264
     },
     {
       "id": "035",
@@ -720,13 +721,22 @@
       "route": "/categories/[slug]",
       "kind": "page",
       "components": [
+        "CategoryProductsFlow",
         "ProductGrid",
-        "FilterBar"
+        "CategoryModel",
+        "SearchField",
+        "SearchModel",
+        "ProductCard",
+        "ShopImage",
+        "ShopIcon",
+        "BottomNav",
+        "Shared Demo Favorites",
+        "ProductBackLink"
       ],
-      "interactions": "Browse and filter category",
+      "interactions": "Open confirmed category, see exact members and counts, submit search within category, clear, toggle favorites, open product and return with category/query/directory filter/origin",
       "tokenProfile": "catalog",
-      "acceptance": "Unknown slug handled; category remains selected",
-      "status": "planned"
+      "acceptance": "Only allowlisted represented slugs statically generated; unknown slug 404; exact ID membership, scoped matching and two-column responsive grid, accurate count and empty state, fixed internal context-aware links; no filter or sort sheet",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "036",

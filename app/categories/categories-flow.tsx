@@ -8,11 +8,14 @@ import {BottomNav} from "../home/components/bottom-nav";
 import {SearchField} from "../search/search-field";
 import {CategoryGrid} from "./category-grid";
 import {categoryCoverage,filterCategories,type CategoryEntry} from "../shared/category-model";
-import {normalizeSearchQuery,parseSearchOrigin,searchBackRoute} from "../shared/search-model";
+import {normalizeSearchQuery,parseSearchOrigin,readSearchQuery,searchBackRoute,type SearchOrigin} from "../shared/search-model";
 
 export function CategoriesFlow({categories,catalogSize}:{categories:readonly CategoryEntry[];catalogSize:number}){
- const origin=parseSearchOrigin(useSearchParams().get("from"));
- const [query,setQuery]=useState("");
+ const params=useSearchParams(),origin=parseSearchOrigin(params.get("from")),initial=readSearchQuery(params.get("q"));
+ return <CategoriesContent key={origin+":"+initial} categories={categories} catalogSize={catalogSize} origin={origin} initial={initial}/>;
+}
+function CategoriesContent({categories,catalogSize,origin,initial}:{categories:readonly CategoryEntry[];catalogSize:number;origin:SearchOrigin;initial:string}){
+ const [query,setQuery]=useState(initial);
  const input=useRef<HTMLInputElement>(null),grid=useRef<HTMLDivElement>(null);
  const visible=filterCategories(categories,normalizeSearchQuery(query));
  function clear(){setQuery("");input.current?.focus();}
@@ -31,7 +34,7 @@ export function CategoriesFlow({categories,catalogSize}:{categories:readonly Cat
    <section className="search-section" aria-labelledby="category-heading">
     <div className="search-section-header category-heading"><h2 id="category-heading">Browse categories</h2><span role="status" className="search-note">{visible.length} {visible.length===1?"category":"categories"}</span></div>
     <div ref={grid}>
-     {visible.length?<CategoryGrid categories={visible} origin={origin}/>:<div className="category-empty">
+     {visible.length?<CategoryGrid categories={visible} origin={origin} directoryQuery={normalizeSearchQuery(query)}/>:<div className="category-empty">
       <ShopIcon name="search" size={48}/>
       <h3>{categories.length?"No matching categories":"No categories available"}</h3>
       <p>{categories.length?"Try a different category name.":"No category labels can be confirmed from the local catalog."}</p>
@@ -40,7 +43,7 @@ export function CategoriesFlow({categories,catalogSize}:{categories:readonly Cat
     </div>
    </section>
    <p className="search-note category-note">{categoryCoverage(categories)} of {catalogSize} demo products have an explicit category word in their supplied titles. Categories may overlap. Images show representative products, not additional inventory.</p>
-   <p className="search-note category-note">Selecting an available category opens matching catalog search results. A dedicated category product view is not implemented yet.</p>
+   <p className="search-note category-note">Select a category to browse its confirmed products.</p>
   </main>
   <BottomNav active=""/>
  </div>;

@@ -1,6 +1,7 @@
 // Conservative demo taxonomy: only explicit words in known catalog titles.
 // The categories overlap; they do not imply verified size, gender fit or sport performance.
 import type {Product} from "../home/data";
+import type {SearchOrigin} from "./search-model";
 
 export const CATEGORY_DEFINITIONS=[
  {id:"lifestyle",label:"Lifestyle",query:"Lifestyle",word:"lifestyle"},
@@ -11,7 +12,7 @@ export const CATEGORY_DEFINITIONS=[
 export type CategoryId=typeof CATEGORY_DEFINITIONS[number]["id"];
 export type CategoryDefinition=typeof CATEGORY_DEFINITIONS[number];
 export type CategoryGroup=CategoryDefinition&{productIds:string[];count:number;cover:Product};
-export type CategoryEntry=CategoryGroup&{searchEquivalent:boolean};
+export type CategoryEntry=CategoryGroup;
 export function categoryGroups(catalog:readonly Product[]):CategoryGroup[]{
  const unique=[...new Map(catalog.map(p=>[p.id,p])).values()];
  return CATEGORY_DEFINITIONS.flatMap(def=>{
@@ -33,4 +34,40 @@ export function categoryCoverage(categories:readonly CategoryGroup[]){
 }
 export function parseCategoryId(value:unknown):CategoryId|null{
  return CATEGORY_DEFINITIONS.find(c=>c.id===value)?.id??null;
+}
+
+// A category is a set of known product IDs, not an approximate text search.
+export function categoryMembers(catalog:readonly Product[],slug:unknown):Product[]{
+ const group=categoryGroups(catalog).find(c=>c.id===parseCategoryId(slug));
+ if(!group)return [];
+ const members=new Map(catalog.map(p=>[p.id,p]));
+ return group.productIds.flatMap(id=>{const p=members.get(id);return p?[p]:[];});
+}
+// Query values are normalized with SearchModel at the UI boundary before being passed here.
+const originParam=(origin:unknown)=>origin==="explore"?"explore":"home";
+export function categoryDirectoryRoute(origin:SearchOrigin,filter=""){
+ const params=new URLSearchParams({from:originParam(origin)});
+ if(filter)params.set("q",filter);
+ return "/categories?"+params.toString();
+}
+export function categoryProductsRoute(slug:unknown,origin:SearchOrigin,query="",directoryQuery=""){
+ const id=parseCategoryId(slug);
+ if(!id)return categoryDirectoryRoute(origin,directoryQuery);
+ const params=new URLSearchParams({from:originParam(origin)});
+ if(query)params.set("q",query);
+ if(directoryQuery)params.set("cq",directoryQuery);
+ return "/categories/"+id+"?"+params.toString();
+}
+export function categoryProductRoute(productId:string,slug:unknown,origin:SearchOrigin,query="",directoryQuery=""){
+ const id=parseCategoryId(slug);
+ if(!id||!(/^[a-z0-9][a-z0-9-]{0,79}$/).test(productId))return categoryProductsRoute(id,origin,query,directoryQuery);
+ const params=new URLSearchParams({via:"category",category:id,from:originParam(origin)});
+ if(query)params.set("q",query);
+ if(directoryQuery)params.set("cq",directoryQuery);
+ return "/product/"+productId+"?"+params.toString();
+}
+export function productCategoryBack(view:unknown,slug:unknown,origin:SearchOrigin,query:string,directoryQuery:string,allowedCategories:readonly CategoryId[]){
+ const id=parseCategoryId(slug);
+ if(view!=="category"||!id||!allowedCategories.includes(id))return null;
+ return {href:categoryProductsRoute(id,origin,query,directoryQuery),label:"Back to category products"};
 }

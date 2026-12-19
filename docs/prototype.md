@@ -152,3 +152,7 @@ Run #24 passed 111 tests. Actual zero-match SearchEmptyState replaces basic text
 ## Expansion v2 — SCREEN 034 Categories
 
 Run #25 passed 119 tests. /categories uses title-evidenced overlapping taxonomy: Lifestyle 5, Men Footwear 4, Sneakers 3, Running 1, 10/12 distinct classified. Original Store fixture counts and unsupported Kids/Women not reused. CategoryModel, CategoryCard/Grid, existing representative product WebP, SearchField, ShopIcon and BottomNav; local name filter, empty/clear, keyboard focus and fixed origin. Home/Explore explicit entry under inline search. Category click temporarily uses existing Search Results only when IDs match exact membership. No dedicated 035 route, new dependencies or images. Nine tests, 128 total authored, 106 planned; CI and browser QA pending.
+
+## Expansion v2 — SCREEN 035 Category Products
+
+Run #26 passed 128 tests. /categories/[slug] prebuilds four confirmed groups; unknown slug 404. CategoryCard links dedicated route, membership exact ID set, scoped submitted query, exact counts, local empty/clear, shared ProductCard/WebP/favorites/BottomNav. Context includes category, origin, submitted q and directory filter cq; ProductBackLink validates current product membership, default/search paths preserved. No new storage or dependencies, no filter/sort/036. Nine tests, 137 authored, 105 planned. Browser and current CI pending.

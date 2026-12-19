@@ -39,11 +39,16 @@ for(const [i,s] of entries.entries()){
   const flow=await readFile("app/search/results/search-results-flow.tsx","utf8");
   if(!flow.includes("<SearchEmptyState")||!flow.includes("resolveSearchResultsQuery"))throw Error("Search empty integration missing");
  }else if(i===33){
-  if(s.route!=="/categories"||s.status!=="implemented-ci-pending")throw Error("Categories registration mismatch");
+  if(s.route!=="/categories"||s.status!=="implemented-ci-passed"||s.ciRun!==50456487264)throw Error("Categories registration mismatch");
   await access("app/categories/page.tsx");
   await access("app/categories/category-grid.tsx");
   await access("app/categories/category-card.tsx");
+ }else if(i===34){
+  if(s.route!=="/categories/[slug]"||s.status!=="implemented-ci-pending")throw Error("Category products registration mismatch");
+  await access("app/categories/[slug]/page.tsx");
+  await access("app/categories/[slug]/category-products-flow.tsx");
+  await access("app/categories/[slug]/product-grid.tsx");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034 route present, 106 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–035 routes present, 105 planned entries");
