@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import Link from "next/link";
 import type {Product} from "../home/data";
 import {ShopImage} from "../home/components/shop-image";
 import {ShopIcon} from "../home/components/shop-icons";
@@ -28,7 +29,7 @@ export function PurchaseActions({product,initialOpen=false}:{product:Product;ini
    <button type="button" className="detail-chat" disabled aria-label="Message seller, not available yet"><ShopIcon name="message" size={20}/></button>
    <button ref={trigger} type="button" className="detail-add" disabled={!supported} aria-haspopup={supported?"dialog":undefined} onClick={open}>Add to cart</button>
    <button type="button" className="detail-checkout" disabled>Checkout</button>
-   <p role="status">{notice||(supported?"Demo cart · "+count+" items · no real purchase.":"No variant data supplied for this product. Purchasing is disabled.")}</p>
+   <p role="status">{notice||(supported?"Demo cart · "+count+" items · no real purchase.":"No variant data supplied for this product. Purchasing is disabled.")} {count>0&&<Link href="/cart" className="underline">View cart</Link>}</p>
   </footer>
   {supported&&<dialog ref={sheet} className="add-cart-sheet" aria-labelledby="add-cart-heading" aria-describedby="add-cart-note" onClose={()=>trigger.current?.focus()} onClick={e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)close();}}>
    <div className="add-cart-scroll">
@@ -43,7 +44,7 @@ export function PurchaseActions({product,initialOpen=false}:{product:Product;ini
      <output aria-live="polite" aria-label="Selected quantity">{quantity}</output>
      <button type="button" aria-label="Increase quantity" disabled={quantity>=remaining} onClick={()=>setRequested(quantity+1)}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M3 9H15M9 3V15"/></svg></button>
     </div></section>
-    <p className="add-cart-note" id="add-cart-note">Demo only. Stock and choices are sample data. Limit {DEMO_QUANTITY_LIMIT} items in this demo cart. Other color photos are not supplied.</p>
+    <p className="add-cart-note" id="add-cart-note">Demo only. Stock and choices are sample data. Limit {DEMO_QUANTITY_LIMIT} pairs of this product in the demo cart. Other color photos are not supplied.</p>
     {remaining===0&&<p className="add-cart-note" role="status">Demo cart limit reached.</p>}{error&&<p className="add-cart-error" role="alert">{error}</p>}
    </div>
    <footer className="add-cart-submit"><button type="button" disabled={quantity===0} onClick={confirm}>Add to cart ({formatCartTotal(quantity)})</button></footer>
