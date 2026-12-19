@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useDemoFavorites } from "./use-demo-favorites";
 import { brands, products } from "../data";
 import { ProductCard } from "./product-card";
 import { ShopIcon } from "./shop-icons";
@@ -8,10 +9,9 @@ import { ShopImage } from "./shop-image";
 export function HomeCatalog() {
   const [query,setQuery]=useState("");
   const [brand,setBrand]=useState<string|null>(null);
-  const [favorites,setFavorites]=useState<string[]>(products.filter(p=>p.initialFavorite).map(p=>p.id));
+  const {favorites,toggle}=useDemoFavorites();
   const filtered=products.filter(p=>(!brand||p.brandId===brand)&& (p.name+" "+p.brand).toLowerCase().includes(query.trim().toLowerCase()));
   function reset(){setQuery("");setBrand(null);}
-  function toggle(id:string){setFavorites(old=>old.includes(id)?old.filter(v=>v!==id):[...old,id]);}
   return <>
     <div className="home-search mx-4">
       <ShopIcon name="search" size={20}/>

@@ -1,0 +1,21 @@
+.explore-screen .shop-main { padding-top:16px; }
+.explore-brands { margin:24px 16px 0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:12px; row-gap:24px; justify-items:start; width:calc(100% - 45px); }
+.explore-brand { width:100%; min-width:0; min-height:92px; }
+.explore-brand .home-brand-image { width:100%; max-width:60px; height:auto; aspect-ratio:1; }
+.explore-brand span { overflow-wrap:anywhere; }
+.explore-sections { margin-top:16px; }
+.explore-section + .explore-section { margin-top:24px; }
+.explore-section-header { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:32px; margin-bottom:8px; }
+.explore-title { display:flex; align-items:center; gap:8px; min-width:0; }
+.explore-title h2 { font-size:16px; line-height:24px; font-weight:500; }
+.explore-timer { display:inline-flex; align-items:center; min-height:22px; padding:2px 6px; background:#ffe6e6; color:#b42326; border-radius:4px; font-size:12px; font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.explore-section-header .arrival-see-all { flex:none; min-height:44px; }
+.explore-products { display:flex; gap:12px; padding:0 16px 2px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-inline:16px; }
+.explore-products::-webkit-scrollbar { display:none; }
+.explore-products > .product-card { width:172px; flex:0 0 172px; scroll-snap-align:start; }
+.explore-products .product-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.explore-products:focus-visible { outline:2px solid #169953; outline-offset:-2px; }
+.explore-products.explore-expanded { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; overflow:visible; }
+.explore-products.explore-expanded > .product-card { width:auto; min-width:0; }
+.explore-screen .product-card .product-brand { min-height:18px; }
+@media(max-width:360px){ .explore-brands { width:calc(100% - 32px); column-gap:6px; } .explore-title { gap:4px; } .explore-title h2 { font-size:15px; } .explore-brand { font-size:11px; } }
