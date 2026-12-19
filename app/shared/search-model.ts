@@ -7,7 +7,7 @@ export const SEARCH_HISTORY_KEY="drops-demo-search-history-v1";
 export type SearchOrigin="home"|"explore";
 export function parseSearchOrigin(value:unknown):SearchOrigin{return value==="explore"?"explore":"home";}
 export function searchBackRoute(origin:SearchOrigin){return parseSearchOrigin(origin)==="explore"?"/explore":"/home";}
-export function normalizeSearchQuery(value:string){return value.replace(/[\u0000-\u001f\u007f]/g," ").trim().replace(/\s+/g," ").slice(0,SEARCH_QUERY_LIMIT).trim();}
+export function normalizeSearchQuery(value:string){return Array.from(value,char=>{const code=char.charCodeAt(0);return code<32||code===127?" ":char;}).join("").trim().replace(/\s+/g," ").slice(0,SEARCH_QUERY_LIMIT).trim();}
 const key=(value:string)=>normalizeSearchQuery(value).toLowerCase();
 export function catalogMatches(catalog:readonly Product[],query:string):Product[]{
  const q=key(query);if(!q)return [];

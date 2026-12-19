@@ -60,7 +60,7 @@
 
 /* Shared SearchField; existing inline filters retain their own state. */
 .search-field{gap:8px}
-.search-field input::-webkit-search-cancel-button{display:none}
+.search-screen .search-field input::-webkit-search-cancel-button{display:none}
 .search-field:focus-within{outline:2px solid #169953;outline-offset:2px}
 .search-field-open,.search-field-submit,.search-field-clear{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:none}
 .search-field-open,.search-field-submit{font-size:12px;font-weight:500;color:#117a42;text-decoration:underline;text-underline-offset:2px;padding:0 3px;white-space:nowrap}
