@@ -45,6 +45,7 @@ jobs:
       - run: npm run test:size-guide
       - run: npm run test:specifications
       - run: npm run test:product-reviews
+      - run: npm run test:review-details
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

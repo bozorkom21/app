@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–045 added, 046–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–046 added, 047–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -983,7 +983,8 @@
       "interactions": "Open product reviews from actual Product Details; read original aggregate or unknown state separately from available texts; filter only documented text ratings; return with validated product context",
       "tokenProfile": "product",
       "acceptance": "Static known catalog IDs and unknown-ID notFound, Courtblock 4.7/69 source aggregate only, zero supplied published texts, other aggregate unknown; fictional Add Review draft excluded, no invented review distribution, identity, dates, media or purchase verification",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50472255571
     },
     {
       "id": "046",
@@ -993,12 +994,21 @@
       "route": "/product/[id]/reviews/[reviewId]",
       "kind": "page",
       "components": [
-        "ReviewDetail"
+        "ReviewDetailModel",
+        "ReviewDetail",
+        "ProductReviewModel",
+        "ReviewModel",
+        "ReviewList",
+        "RatingSummary",
+        "ProductBackLink",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Read selected review",
+      "interactions": "Open only actual source review links; validate product ownership, show known/unknown review or unavailable state, return to review list with rating filter and catalog context",
       "tokenProfile": "product",
-      "acceptance": "Unknown review handled; no fake verified badge",
-      "status": "planned"
+      "acceptance": "No synthetic review IDs or static params; actual dynamic params under Suspense, unknown product notFound, invalid or unrelated review unavailable; zero published texts, no fictional author/rating/date/media or verification; source aggregate separate",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "047",

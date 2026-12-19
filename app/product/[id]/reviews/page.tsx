@@ -11,6 +11,7 @@ import {ShopImage} from "../../../home/components/shop-image";
 import "../../../home/home.css";
 import "../../product.css";
 import "../../product-reviews.css";
+import "../../review-detail.css";
 
 export const viewport:Viewport={themeColor:"#FFFFFF"};
 export function generateStaticParams(){return catalog.map(p=>({id:p.id}));}
@@ -28,8 +29,8 @@ export default async function ProductReviewsPage({params}:{params:Promise<{id:st
     {photo&&<ShopImage group={photo.group} name={photo.name} width={photo.width} height={photo.height} variants={photo.variants} sizes="88px" alt="" className="product-reviews-photo"/>}
     <div><p className="product-review-note">{product.brand}</p><h2>{title}</h2></div>
    </section>
-   <RatingSummary aggregate={evidence.aggregate}/>
-   <ReviewList key={product.id} records={evidence.records}/>
+   <RatingSummary aggregate={evidence.aggregate} availableTextCount={evidence.records.length}/>
+   <Suspense fallback={<p role="status">Loading review texts…</p>}><ReviewList key={product.id} records={evidence.records} productId={product.id}/></Suspense>
    <p className="product-review-note product-review-endnote">The displayed aggregate and available text count are separate. Local Add Review drafts are never published or included here.</p>
   </main>
  </div>;

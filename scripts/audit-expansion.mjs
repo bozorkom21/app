@@ -94,11 +94,16 @@ for(const [i,s] of entries.entries()){
   for(const path of ["app/shared/specification-model.ts","app/product/specification-data.ts","app/product/specification-list.tsx"])await access(path);
   if(!(await readFile("app/product/product-details.tsx","utf8")).includes("<SpecificationList"))throw Error("Specification integration missing");
  }else if(i===44){
-  if(s.route!=="/product/[id]/reviews"||s.kind!=="page"||s.status!=="implemented-ci-pending")throw Error("Product reviews registration mismatch");
+  if(s.route!=="/product/[id]/reviews"||s.kind!=="page"||s.status!=="implemented-ci-passed"||s.ciRun!==50472255571)throw Error("Product reviews registration mismatch");
   for(const path of ["app/product/[id]/reviews/page.tsx","app/shared/product-review-model.ts","app/product/rating-summary.tsx","app/product/review-list.tsx","app/product/product-reviews-entry.tsx"])await access(path);
   const detail=await readFile("app/product/product-details.tsx","utf8");
   if(!detail.includes("<ProductReviewsEntry"))throw Error("Product review integration missing");
+ }else if(i===45){
+  if(s.route!=="/product/[id]/reviews/[reviewId]"||s.kind!=="page"||s.status!=="implemented-ci-pending")throw Error("Review detail registration mismatch");
+  for(const path of ["app/product/[id]/reviews/[reviewId]/page.tsx","app/shared/review-detail-model.ts","app/product/review-detail.tsx"])await access(path);
+  const page=await readFile("app/product/[id]/reviews/[reviewId]/page.tsx","utf8");
+  if(!page.includes("resolveReviewDetail")||page.includes("generateStaticParams"))throw Error("Review detail source integrity mismatch");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039–041 routes and 042 state, 043 sheet and 044 state and 045 route present, 95 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039–041 routes and 042 state, 043 sheet and 044 state and 045–046 routes present, 94 planned entries");
