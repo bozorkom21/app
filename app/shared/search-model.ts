@@ -70,3 +70,32 @@ export function searchResultSummary(catalog:readonly Product[],query:string){
  const term=readSearchQuery(query),products=catalogMatches(catalog,term);
  return {term,products,count:products.length};
 }
+
+// Alternatives are existing brand searches, never guessed corrections or popularity.
+export type SearchBrand={id:string;label:string;asset:number};
+export type SearchAlternative=SearchBrand&{query:string;count:number};
+export const SEARCH_ALTERNATIVE_LIMIT=4;
+export const SEARCH_EMPTY_PREVIEW_QUERY="unknown";
+export function searchEmptyAlternatives(catalog:readonly Product[],brands:readonly SearchBrand[],query:string):SearchAlternative[]{
+ const term=readSearchQuery(query);
+ if(!term||catalogMatches(catalog,term).length)return [];
+ const tokens=key(term).split(" ").filter(token=>token.length>=2);
+ const seen=new Set<string>(),ids=new Set<string>();
+ return brands.flatMap((brand,index)=>{
+  const q=readSearchQuery(brand.label),id=key(q);
+  if(!q||seen.has(id)||ids.has(brand.id)||!catalog.some(p=>p.brandId===brand.id))return [];
+  const matches=catalogMatches(catalog,q);
+  if(!matches.length)return [];
+  seen.add(id);ids.add(brand.id);
+  const text=brand.label.toLowerCase()+" "+catalog.filter(p=>p.brandId===brand.id).map(p=>p.name.toLowerCase()).join(" ");
+  const relevance=tokens.filter(token=>text.includes(token)).length;
+  return [{alternative:{...brand,query:q,count:matches.length},relevance,index}];
+ }).sort((a,b)=>b.relevance-a.relevance||a.index-b.index).slice(0,SEARCH_ALTERNATIVE_LIMIT).map(row=>row.alternative);
+}
+// The legacy state=empty preview is only a default query, never a forced result state.
+export function resolveSearchResultsQuery(query:string|null,state:string|null){
+ return readSearchQuery(query===null&&state==="empty"?SEARCH_EMPTY_PREVIEW_QUERY:query);
+}
+export function searchEmptyActions(term:string,origin:SearchOrigin){
+ return {edit:searchRoute(origin,term),clear:searchRoute(origin),browse:searchBackRoute(origin)};
+}

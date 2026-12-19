@@ -31,9 +31,14 @@ for(const [i,s] of entries.entries()){
   if(s.route!=="/search"||s.status!=="implemented-ci-passed"||s.ciRun!==50454109025)throw Error("Search registration mismatch");
   await access("app/search/page.tsx");
  }else if(i===31){
-  if(s.route!=="/search/results"||s.status!=="implemented-ci-pending")throw Error("Search results registration mismatch");
+  if(s.route!=="/search/results"||s.status!=="implemented-ci-passed"||s.ciRun!==50454694401)throw Error("Search results registration mismatch");
   await access("app/search/results/page.tsx");
+ }else if(i===32){
+  if(s.route!=="/search/results?state=empty"||s.kind!=="state"||s.status!=="implemented-ci-pending")throw Error("Search empty registration mismatch");
+  await access("app/search/search-empty-state.tsx");
+  const flow=await readFile("app/search/results/search-results-flow.tsx","utf8");
+  if(!flow.includes("<SearchEmptyState")||!flow.includes("resolveSearchResultsQuery"))throw Error("Search empty integration missing");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes present, 108 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes and 033 state present, 107 planned entries");

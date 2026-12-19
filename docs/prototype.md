@@ -144,3 +144,7 @@ Run #21 passed 92 tests; Authentication 025–030 all CI-confirmed. /search uses
 ## Expansion v2 — SCREEN 032 Search Results
 
 Run #23 passed all 102 tests. /search/results uses shared existing search catalog and full unique matching results, exact count, two-column ProductCard grid with shared favorites. Search submit navigates to results; local history unchanged (matching-only), query and origin bounded and URL-encoded. Search and Product Details return preserve query; default detail back to Explore retained. Query appears in browser URL, no personal input requested. Editing is draft until submit; blank submit returns Search. Basic no-match text only; no separate 033, filter/sort or new dependencies. Nine new tests, 111 total authored, 108 remaining planned. New CI and browser QA pending.
+
+## Expansion v2 — SCREEN 033 Search Empty
+
+Run #24 passed 111 tests. Actual zero-match SearchEmptyState replaces basic text; no extra page. Preview state=empty defaults to unknown only without q; never hides real matches. Original normalized query and 0 count preserved. New minimal inline SVG, Edit search focuses/selects draft, Clear search preserves history/favorites and origin, Back to browsing fixed. Up to four catalog-backed brand alternatives with exact counts and existing responsive logos, token relevance then source order, normal submit/history integration. Blank query distinct. Eight new tests and updated regression/audit, 119 total authored, 107 planned. No new dependencies or raster assets. New CI and browser QA pending; 034 not created.

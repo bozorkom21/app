@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–032 added, 033–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–033 added, 034–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -664,8 +664,9 @@
       ],
       "interactions": "Submit query from Search, see all matches and exact count, edit and resubmit, clear input and reuse recent queries, toggle shared favorites, open details and return to same query",
       "tokenProfile": "catalog",
-      "acceptance": "Full unique catalog matches, two-column responsive grid, exact count, bounded query and allowlisted origin/view, matching-only history, basic zero-match text, no filters/sort or separate empty fixture",
-      "status": "implemented-ci-pending"
+      "acceptance": "Full unique catalog matches, two-column responsive grid, exact count, bounded query and allowlisted origin/view, matching-only history; shared SearchEmptyState for real zero matches; no filters/sort",
+      "status": "implemented-ci-passed",
+      "ciRun": 50454694401
     },
     {
       "id": "033",
@@ -675,13 +676,18 @@
       "route": "/search/results?state=empty",
       "kind": "state",
       "components": [
-        "EmptyState",
-        "SearchField"
+        "SearchEmptyState",
+        "SearchResultsFlow",
+        "SearchField",
+        "SearchModel",
+        "RecentQueries",
+        "ShopIcon",
+        "ShopImage"
       ],
-      "interactions": "Retry or clear filters",
+      "interactions": "Show actual zero results and original normalized query; Edit search selects existing input; Clear search returns to clean Search; choose existing brand alternative; back to origin",
       "tokenProfile": "catalog",
-      "acceptance": "No stale cards; recovery action visible",
-      "status": "planned"
+      "acceptance": "No stale product cards or forced empty state, actual catalog-derived alternative counts, max four alternatives, accessible native controls and fixed internal routes; preview uses default nonmatching query only when q absent",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "034",
