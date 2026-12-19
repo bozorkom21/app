@@ -15,5 +15,5 @@ export async function generateMetadata({params}:{params:Promise<{id:string}>}):P
 export default async function ProductPage({params}:{params:Promise<{id:string}>}){
  const {id}=await params;const product=getProduct(id);if(!product)notFound();
  const recommendations=recommendedIds.flatMap(key=>{const p=getProduct(key);return p&&p.id!==id?[p]:[];});
- return <><ProductViewRecorder key={product.id} id={product.id}/><ProductDetails product={product} recommendations={recommendations}/></>;
+ return <><ProductViewRecorder key={product.id} id={product.id}/><ProductDetails product={product} recommendations={recommendations} galleryEnabled/></>;
 }

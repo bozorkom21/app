@@ -40,6 +40,7 @@ jobs:
       - run: npm run test:sort
       - run: npm run test:new-arrivals
       - run: npm run test:recently-viewed
+      - run: npm run test:gallery
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

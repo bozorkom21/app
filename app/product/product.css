@@ -90,3 +90,6 @@ html:has(.add-cart-sheet[open]){overflow:hidden}
 @media(max-height:700px){.add-cart-photo{height:160px}.add-cart-handle{margin-bottom:20px}.add-cart-submit{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 
 .detail-footer a.detail-chat{min-height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #f0f0f0}
+
+.detail-gallery-entry{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:12px;border:1px solid #dedede;border-radius:12px;font-size:14px;color:#1b1b1b;font-weight:500}
+.detail-gallery-entry:focus-visible{outline:2px solid #169953;outline-offset:2px}

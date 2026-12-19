@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–040 added, 041–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–041 added, 042–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -876,13 +876,19 @@
       "route": "/product/[id]/gallery",
       "kind": "page",
       "components": [
+        "ProductGalleryModel",
         "ProductGallery",
-        "ShopImage"
+        "GalleryEntry",
+        "GalleryContext",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon",
+        "ProductBackLink"
       ],
-      "interactions": "Swipe, arrow keys, thumbnails",
+      "interactions": "Open original photo gallery from actual Product Details; exact counter, native full-screen dialog, bounded inline magnification/reset, conditional thumbnails/swipe/keyboard navigation, context-preserving back",
       "tokenProfile": "product",
-      "acceptance": "Original images only; keyboard navigation and image count",
-      "status": "planned"
+      "acceptance": "Known product IDs only, one confirmed image per current catalog product, no fake angles or 360; zoom enlarges original pixels, navigation only when multiple images, native dialog and reduced motion; preserve validated search/filter/sort/collection context",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "042",

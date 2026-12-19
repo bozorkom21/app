@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {Suspense} from "react";
 import {DefaultProductBack,ProductBackLink} from "./product-back-link";
+import {GalleryEntry} from "./gallery-entry";
 import {arrivalProducts} from "../new-arrivals/data";
 import {categoryGroups} from "../shared/category-model";
 import type {Product} from "../home/data";
@@ -11,7 +12,7 @@ import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations,initialCartOpen=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean}){
+export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean}){
  const isOriginal=product.id===courtId;
  const title=productTitle(product);
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
@@ -34,6 +35,7 @@ export function ProductDetails({product,recommendations,initialCartOpen=false}:{
     <div className="detail-dots" aria-hidden="true"><span/><span/><span/></div>
     <p className="sr-only">Only the central photograph is available; additional angles and 360 degree viewing are not implemented.</p>
    </section>:<section className="detail-gallery detail-single px-4" aria-label="Available catalog photograph"><ShopImage group={product.assetGroup} name={"product-"+product.asset} width={172} height={164} variants={[172,344,516]} sizes="(max-width:430px) calc(100vw - 32px), 398px" alt={title} className="detail-single-image" priority/></section>}
+   {galleryEnabled&&<div className="px-4"><Suspense fallback={<span className="detail-gallery-entry">View photo gallery</span>}><GalleryEntry id={product.id}/></Suspense></div>}
    <section className="detail-info px-4" aria-labelledby="product-title">
     <div className="detail-info-top"><div><p className="detail-brand">{product.brand}</p><h1 id="product-title">{title}</h1><p className="detail-price">{product.price}</p></div><DetailFavorite product={product}/></div>
     {isOriginal&&<div className="detail-stats"><span>5 Pair Left</span><span>Sold 50</span><span className="detail-review"><span aria-hidden="true">★</span> 4.7 (69 Reviews)</span></div>}
