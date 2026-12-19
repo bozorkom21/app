@@ -35,7 +35,8 @@
     "test:password-changed": "node --test tests/demo-password-changed.test.mjs",
     "test:social-login": "node --test tests/demo-social-login.test.mjs",
     "test:session-notice": "node --test tests/demo-session-notice.test.mjs",
-    "test:search": "node --test tests/demo-search.test.mjs"
+    "test:search": "node --test tests/demo-search.test.mjs",
+    "test:search-results": "node --test tests/demo-search-results.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

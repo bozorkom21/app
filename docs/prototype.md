@@ -140,3 +140,7 @@ Run #20 passed 85 tests and build. /auth/session-expired is an opt-in standalone
 ## Expansion v2 — SCREEN 031 Search
 
 Run #21 passed 92 tests; Authentication 025–030 all CI-confirmed. /search uses existing canonical catalog, product and brand WebP, shared SearchField integrated in Home/Explore without removing inline filters. Local deterministic match and six product suggestions, tab-scoped recent queries max ten (matching queries only, 80 chars), defensive parsing, memory fallback, removal and Clear all; fixed return routes, native keyboard focus and direct product links. No search API, AI, popularity, results route or new dependencies. Ten tests and register audit. 109 planned entries, 032 not created. New CI and browser QA pending.
+
+## Expansion v2 — SCREEN 032 Search Results
+
+Run #23 passed all 102 tests. /search/results uses shared existing search catalog and full unique matching results, exact count, two-column ProductCard grid with shared favorites. Search submit navigates to results; local history unchanged (matching-only), query and origin bounded and URL-encoded. Search and Product Details return preserve query; default detail back to Explore retained. Query appears in browser URL, no personal input requested. Editing is draft until submit; blank submit returns Search. Basic no-match text only; no separate 033, filter/sort or new dependencies. Nine new tests, 111 total authored, 108 remaining planned. New CI and browser QA pending.

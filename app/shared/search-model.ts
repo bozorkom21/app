@@ -41,3 +41,32 @@ export function rememberSearch(history:readonly string[],query:string,catalog:re
  return [q,...history.filter(value=>key(value)!==key(q))].slice(0,RECENT_QUERY_LIMIT);
 }
 export function removeRecentQuery(history:readonly string[],query:string){return history.filter(value=>key(value)!==key(query));}
+
+// Bounded internal navigation only. Queries are not credentials; do not enter personal data.
+export type SearchView="search"|"results";
+export function parseSearchView(value:unknown):SearchView|null{return value==="search"||value==="results"?value:null;}
+export function readSearchQuery(value:unknown){return typeof value==="string"?normalizeSearchQuery(value):"";}
+export function searchRoute(origin:SearchOrigin,query=""){
+ const params=new URLSearchParams({from:parseSearchOrigin(origin)});
+ const q=readSearchQuery(query);if(q)params.set("q",q);
+ return "/search?"+params.toString();
+}
+export function searchResultsRoute(query:string,origin:SearchOrigin){
+ const q=readSearchQuery(query);
+ if(!q)return searchRoute(origin);
+ return "/search/results?"+new URLSearchParams({q,from:parseSearchOrigin(origin)}).toString();
+}
+export function searchProductRoute(id:string,query:string,origin:SearchOrigin,view:SearchView){
+ if(!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id))return searchRoute(origin);
+ const q=readSearchQuery(query);
+ return "/product/"+id+(q?"?"+new URLSearchParams({via:view,q,from:parseSearchOrigin(origin)}).toString():"");
+}
+export function productSearchBack(view:unknown,query:unknown,origin:unknown):{href:string;label:string}|null{
+ const via=parseSearchView(view),q=readSearchQuery(query),from=parseSearchOrigin(origin);
+ if(!via||!q)return null;
+ return via==="results"?{href:searchResultsRoute(q,from),label:"Back to search results"}:{href:searchRoute(from,q),label:"Back to search"};
+}
+export function searchResultSummary(catalog:readonly Product[],query:string){
+ const term=readSearchQuery(query),products=catalogMatches(catalog,term);
+ return {term,products,count:products.length};
+}

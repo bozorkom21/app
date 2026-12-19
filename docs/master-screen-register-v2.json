@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–031 added, 032–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–032 added, 033–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -638,10 +638,11 @@
         "ShopImage",
         "Product Model"
       ],
-      "interactions": "Open from Home or Explore Search all; type and clear query; choose catalog brand or recent query; submit matching query, remove one or clear history; keyboard navigate product suggestions and open existing Product Details",
+      "interactions": "Open from Home or Explore; type and clear query; choose brand or recent query; submit to Search Results; remove or clear history; keyboard navigate suggestions and open Product Details",
       "tokenProfile": "catalog",
-      "acceptance": "Case-insensitive token match against catalog, deterministic rank, max six suggestions and ten deduplicated matching submitted queries, tab-scoped sessionStorage with memory fallback; no external service, popularity or results route",
-      "status": "implemented-ci-pending"
+      "acceptance": "Case-insensitive catalog matching, six suggestions and ten deduplicated matching submitted queries per tab, memory fallback, fixed internal results route; no external search or popularity",
+      "status": "implemented-ci-passed",
+      "ciRun": 50454109025
     },
     {
       "id": "032",
@@ -651,14 +652,20 @@
       "route": "/search/results",
       "kind": "page",
       "components": [
-        "ProductGrid",
+        "SearchResultsFlow",
         "SearchField",
-        "FilterBar"
+        "SearchModel",
+        "RecentQueries",
+        "ProductCard",
+        "ShopImage",
+        "ShopIcon",
+        "Shared Demo Favorites",
+        "ProductBackLink"
       ],
-      "interactions": "Search, filter, sort",
+      "interactions": "Submit query from Search, see all matches and exact count, edit and resubmit, clear input and reuse recent queries, toggle shared favorites, open details and return to same query",
       "tokenProfile": "catalog",
-      "acceptance": "Query and filter combinations yield consistent results",
-      "status": "planned"
+      "acceptance": "Full unique catalog matches, two-column responsive grid, exact count, bounded query and allowlisted origin/view, matching-only history, basic zero-match text, no filters/sort or separate empty fixture",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "033",
