@@ -75,10 +75,16 @@ for(const [i,s] of entries.entries()){
   for(const component of ["<CatalogProductGrid","<FilterSheet","<SortSheet","useRecentlyViewed()"])if(!flow.includes(component))throw Error("Recently viewed integration missing "+component);
   if(!(await readFile("app/product/[id]/page.tsx","utf8")).includes("<ProductViewRecorder"))throw Error("Product recorder missing");
  }else if(i===40){
-  if(s.route!=="/product/[id]/gallery"||s.status!=="implemented-ci-pending")throw Error("Product gallery registration mismatch");
+  if(s.route!=="/product/[id]/gallery"||s.status!=="implemented-ci-passed"||s.ciRun!==50462526725)throw Error("Product gallery registration mismatch");
   for(const path of ["app/product/[id]/gallery/page.tsx","app/product/product-gallery.tsx","app/shared/product-gallery-model.ts","app/product/gallery-entry.tsx"])await access(path);
   if(!(await readFile("app/product/[id]/page.tsx","utf8")).includes("galleryEnabled"))throw Error("Gallery entry missing");
+ }else if(i===41){
+  if(s.route!=="/product/[id]/gallery#zoom"||s.kind!=="state"||s.status!=="implemented-ci-pending")throw Error("Product zoom registration mismatch");
+  await access("app/shared/zoom-model.ts");
+  await access("app/product/zoom-viewer.tsx");
+  const gallery=await readFile("app/product/product-gallery.tsx","utf8");
+  if(!gallery.includes("<ZoomViewer")||!gallery.includes("zoomGalleryHref"))throw Error("Zoom integration missing");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039–041 routes present, 99 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039–041 routes and 042 state present, 98 planned entries");

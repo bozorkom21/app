@@ -45,7 +45,8 @@
     "test:sort": "node --test tests/demo-sort.test.mjs",
     "test:new-arrivals": "node --test tests/demo-new-arrivals.test.mjs",
     "test:recently-viewed": "node --test tests/demo-recently-viewed.test.mjs",
-    "test:gallery": "node --test tests/demo-product-gallery.test.mjs"
+    "test:gallery": "node --test tests/demo-product-gallery.test.mjs",
+    "test:zoom": "node --test tests/demo-product-zoom.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

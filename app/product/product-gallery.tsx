@@ -1,5 +1,5 @@
 "use client";
-import {useRef,useState,type KeyboardEvent,type TouchEvent} from "react";
+import {useEffect,useRef,useState,type KeyboardEvent,type TouchEvent} from "react";
 import Link from "next/link";
 import {useSearchParams} from "next/navigation";
 import {ShopImage} from "../home/components/shop-image";
@@ -7,9 +7,12 @@ import {ShopIcon} from "../home/components/shop-icons";
 import {DetailIcon} from "./icons";
 import {galleryIndex,gallerySwipe,stepGalleryZoom,type GalleryImage,type GalleryZoom} from "../shared/product-gallery-model";
 import {productGalleryPath} from "./gallery-context";
+import {ZoomViewer} from "./zoom-viewer";
+import {isZoomHash,zoomGalleryHref} from "../shared/zoom-model";
 
 export function ProductGallery({id,title,images}:{id:string;title:string;images:readonly GalleryImage[]}){
- const params=useSearchParams(),backHref=productGalleryPath(id,"details",params);
+ const params=useSearchParams(),backHref=productGalleryPath(id,"details",params),galleryHref=productGalleryPath(id,"gallery",params);
+ const [zoomSession,setZoomSession]=useState(0);
  const [index,setIndex]=useState(0),[zoom,setZoom]=useState<GalleryZoom>(1),[failed,setFailed]=useState<string[]>([]);
  const modal=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),touch=useRef<{x:number;y:number}|null>(null);
  const count=images.length,position=galleryIndex(index,count),image=images[position],multiple=count>1;
@@ -30,8 +33,18 @@ export function ProductGallery({id,title,images}:{id:string;title:string;images:
   if(!start||!e.changedTouches.length)return;
   select(gallerySwipe(position,count,e.changedTouches[0].clientX-start.x,e.changedTouches[0].clientY-start.y,zoom));
  }
- function open(){if(!modal.current?.open)modal.current?.showModal();}
+ // Hash is a UI state of the existing gallery, not a new page or tracking parameter.
+ useEffect(()=>{
+  function sync(){const node=modal.current;if(!node)return;if(isZoomHash(window.location.hash)&&count>0){if(!node.open)node.showModal();}else if(node.open)node.close();}
+  sync();window.addEventListener("hashchange",sync);window.addEventListener("popstate",sync);
+  return ()=>{window.removeEventListener("hashchange",sync);window.removeEventListener("popstate",sync);};
+ },[count]);
+ function open(){if(!modal.current?.open){window.history.replaceState(window.history.state,"",zoomGalleryHref(galleryHref,true));modal.current?.showModal();}}
  function close(){modal.current?.close();}
+ function closed(){
+  if(isZoomHash(window.location.hash))window.history.replaceState(window.history.state,"",zoomGalleryHref(galleryHref,false));
+  setZoomSession(s=>s+1);trigger.current?.focus();
+ }
  function viewport(full:boolean){
   return <div className={"gallery-viewport"+(multiple&&zoom===1?" gallery-swipe":"")} tabIndex={0} aria-label={zoom>1?"Zoomed photograph, scroll to inspect":"Product photograph"} onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={()=>{touch.current=null;}} onErrorCapture={()=>{if(image)setFailed(old=>old.includes(image.id)?old:[...old,image.id]);}}>
    {image&&!failed.includes(image.id)?<div className="gallery-image-stage" style={{width:zoom*100+"%"}}>
@@ -53,13 +66,13 @@ export function ProductGallery({id,title,images}:{id:string;title:string;images:
    {viewport(false)}
    {navigation()}
    {tools()}
-   {image&&<button ref={trigger} type="button" className="gallery-full-button" onClick={open} aria-haspopup="dialog">Full screen</button>}
+   {image&&<button ref={trigger} type="button" className="gallery-full-button" onClick={open} aria-haspopup="dialog">Full screen / Zoom</button>}
    <p className="gallery-note">{count===1?"One original photograph is available. No other angles or 360° view were supplied.":count===0?"No original photographs are available for this product.":"Only confirmed original photographs are shown. Swipe or use the arrow controls to change photo."} Magnification enlarges the existing image; it does not add detail.</p>
   </main>
-  <dialog ref={modal} className="gallery-full-dialog" aria-label={"Full screen photo of "+title} onClose={()=>trigger.current?.focus()}>
+  <dialog ref={modal} className="gallery-full-dialog" aria-label={"Full screen photo of "+title} onClose={closed}>
    <div className="gallery-full-layout">
     <header className="gallery-full-header"><span role="status">{counter}</span><button type="button" className="gallery-icon-button" aria-label="Close full screen" onClick={close}>×</button></header>
-    <div className="gallery-full-body">{viewport(true)}{navigation()}{tools()}</div>
+    <div className="gallery-full-body">{image&&<ZoomViewer key={image.id+":"+zoomSession} image={image} onSwipe={multiple?(dx,dy)=>select(gallerySwipe(position,count,dx,dy,1)):undefined} onPrevious={multiple?()=>select(position-1):undefined} onNext={multiple?()=>select(position+1):undefined}/>}{navigation()}</div>
    </div>
   </dialog>
  </div>;

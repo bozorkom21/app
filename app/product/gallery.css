@@ -35,3 +35,17 @@
 html:has(.gallery-full-dialog[open]){overflow:hidden}
 .gallery-screen :is(a,button,div[tabindex]):focus-visible{outline:2px solid #169953;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.gallery-screen *,.gallery-full-dialog *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* SCREEN 042: full-screen zoom with measured contain geometry and bounded transforms. */
+.zoom-viewer{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;min-width:0}
+.zoom-viewport{position:relative;flex:1;min-height:80px;overflow:hidden;touch-action:none;overscroll-behavior:contain;background:#f0f0f0;border-radius:12px;user-select:none;-webkit-user-select:none;cursor:zoom-in}
+.zoom-viewport.zoom-pannable{cursor:grab}
+.zoom-viewport.zoom-pannable:active{cursor:grabbing}
+.zoom-image-stage{position:absolute;left:50%;top:50%;transform-origin:center;display:block;pointer-events:none}
+.zoom-photo{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.zoom-controls{flex:none}
+.zoom-hint{flex:none;text-align:center}
+.zoom-viewport .gallery-unavailable{position:absolute;inset:0;min-height:0}
+.zoom-viewport:focus-visible{outline:2px solid #169953;outline-offset:2px}
+@media(max-height:440px){.zoom-viewer{gap:6px}.zoom-hint{font-size:11px;line-height:15px}.gallery-full-body{gap:6px}}
+@media(prefers-reduced-motion:reduce){.zoom-image-stage{transition:none!important;animation:none!important}}

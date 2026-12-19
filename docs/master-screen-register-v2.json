@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–041 added, 042–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–042 added, 043–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -888,7 +888,8 @@
       "interactions": "Open original photo gallery from actual Product Details; exact counter, native full-screen dialog, bounded inline magnification/reset, conditional thumbnails/swipe/keyboard navigation, context-preserving back",
       "tokenProfile": "product",
       "acceptance": "Known product IDs only, one confirmed image per current catalog product, no fake angles or 360; zoom enlarges original pixels, navigation only when multiple images, native dialog and reduced motion; preserve validated search/filter/sort/collection context",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50462526725
     },
     {
       "id": "042",
@@ -898,12 +899,18 @@
       "route": "/product/[id]/gallery#zoom",
       "kind": "state",
       "components": [
-        "ZoomViewer"
+        "ZoomModel",
+        "ZoomViewer",
+        "ProductGallery",
+        "GalleryContext",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Zoom and reset",
+      "interactions": "Open full-screen #zoom; continuous pinch, double tap 1x/2x, bounded drag, keyboard arrows and +/-/0, button steps and Reset; Escape/close return with context",
       "tokenProfile": "product",
-      "acceptance": "Controls work without pinch; no invented image detail",
-      "status": "planned"
+      "acceptance": "Contained original aspect ratio, 1–3x finite clamp, per-axis pan limits, anchored pinch, pointer cancellation, accessible non-gesture alternatives, hash state and fixed validated context, no inferred image details",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "043",
