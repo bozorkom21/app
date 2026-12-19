@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); only 025 added now",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–026 added, 027–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -518,7 +518,8 @@
       "interactions": "Enter six digits, paste, validate, reset demo code",
       "tokenProfile": "auth",
       "acceptance": "Incomplete, incorrect, expired and correct code states work; no SMS or account",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50450688981
     },
     {
       "id": "026",
@@ -528,13 +529,16 @@
       "route": "/auth/forgot-password",
       "kind": "page",
       "components": [
-        "AuthShell",
-        "SamplePhoneField"
+        "ForgotPasswordFlow",
+        "CountrySelector",
+        "UiIcon",
+        "RecoveryModel",
+        "OtpModel"
       ],
-      "interactions": "Choose recovery channel and continue",
+      "interactions": "Choose country, confirm masked sample contact, continue to recovery-purpose OTP, cancel or return to sign in",
       "tokenProfile": "auth",
-      "acceptance": "Only sample contact allowed and no account enumeration",
-      "status": "planned"
+      "acceptance": "Only masked sample contact; country changes reset confirmation; shared OTP purpose has safe return; no account lookup, SMS or password reset",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "027",

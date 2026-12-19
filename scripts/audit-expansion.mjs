@@ -10,9 +10,12 @@ for(const [i,s] of entries.entries()){
   const hash=createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");
   if(hash!==s.sourceSha||s.status!=="baseline-implemented")throw Error("Original changed "+s.id);
  }else if(i===24){
-  if(s.route!=="/auth/otp"||s.status!=="implemented-ci-pending")throw Error("OTP registration mismatch");
+  if(s.route!=="/auth/otp"||s.status!=="implemented-ci-passed"||s.ciRun!==50450688981)throw Error("OTP registration mismatch");
   await access("app/auth/otp/page.tsx");
+ }else if(i===25){
+  if(s.route!=="/auth/forgot-password"||s.status!=="implemented-ci-pending")throw Error("Recovery registration mismatch");
+  await access("app/auth/forgot-password/page.tsx");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025 route present, 115 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–026 routes present, 114 planned entries");

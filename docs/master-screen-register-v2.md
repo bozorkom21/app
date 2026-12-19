@@ -1,6 +1,6 @@
 # DROPS — MASTER SCREEN REGISTER 2027 v2.0
 
-Baseline: `73ac260aaa2442ec9e6b84cfa4a00b7ced5dce6b`. 140 entries; 24 preserved original SVGs (23 unique), 116 expansion entries. Screen IDs remain stable. Routes for planned entries are proposals, not active endpoints. Hash/route fragments identify states, sheets and fixtures rather than separate pages. P0 critical / P1 important / P2 optional. Status baseline-implemented = source-mapped implementation, not browser-certified; implemented-ci-pending = code added, CI/visual QA not yet confirmed; planned = not built.
+Baseline: `73ac260aaa2442ec9e6b84cfa4a00b7ced5dce6b`. 140 entries; 24 preserved original SVGs (23 unique), 116 expansion entries. Screen IDs remain stable. Routes for planned entries are proposals, not active endpoints. Hash/route fragments identify states, sheets and fixtures rather than separate pages. P0 critical / P1 important / P2 optional. Status baseline-implemented = source-mapped implementation, not browser-certified; implemented-ci-passed = implementation passed CI (visual QA separate); implemented-ci-pending = code added, CI/visual QA not yet confirmed; planned = not built.
 
 ## Design tokens
 
@@ -109,8 +109,8 @@ Baseline: `73ac260aaa2442ec9e6b84cfa4a00b7ced5dce6b`. 140 entries; 24 preserved 
 
 | ID | Screen / state | P | Route | Kind | Components | Interaction | Token profile | Screen acceptance | Status | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 025 | OTP Verification | P0 | `/auth/otp` | page | OtpFlow, UiIcon, OtpModel | Enter six digits, paste, validate, reset demo code | auth | Incomplete, incorrect, expired and correct code states work; no SMS or account | implemented-ci-pending | New design |
-| 026 | Forgot Password | P0 | `/auth/forgot-password` | page | AuthShell, SamplePhoneField | Choose recovery channel and continue | auth | Only sample contact allowed and no account enumeration | planned | New design |
+| 025 | OTP Verification | P0 | `/auth/otp` | page | OtpFlow, UiIcon, OtpModel | Enter six digits, paste, validate, reset demo code | auth | Incomplete, incorrect, expired and correct code states work; no SMS or account | implemented-ci-passed | New design |
+| 026 | Forgot Password | P0 | `/auth/forgot-password` | page | ForgotPasswordFlow, CountrySelector, UiIcon, RecoveryModel, OtpModel | Choose country, confirm masked sample contact, continue to recovery-purpose OTP, cancel or return to sign in | auth | Only masked sample contact; country changes reset confirmation; shared OTP purpose has safe return; no account lookup, SMS or password reset | implemented-ci-pending | New design |
 | 027 | Reset Password | P0 | `/auth/reset-password` | page | PasswordField, AuthShell | Enter and confirm sample password | auth | Mismatch and short password rejected; no credential persisted | planned | New design |
 | 028 | Password Changed | P1 | `/auth/password-changed` | fixture | AuthResult | Return to sign in | auth | Clearly labeled fixture and no real password change | planned | New design |
 | 029 | Social Login | P1 | `/auth/social/[provider]` | page | ProviderConsent, AuthShell | Choose provider or cancel | auth | Known provider only; no OAuth request or consent claim | planned | New design |
@@ -278,4 +278,8 @@ Baseline: `73ac260aaa2442ec9e6b84cfa4a00b7ced5dce6b`. 140 entries; 24 preserved 
 
 ## SCREEN 025 design contract
 
-New design derived from existing auth CSS and login SVGs; no original OTP SVG exists. Header back control, heading and description, explicit fixed demo code, six 56px cells, 8px gap, one semantic native numeric text input, 48px Verify code CTA, local countdown (30s resend cooldown / 120s expiry), error and local validation success, return to sign-in or browse as guest. No actual phone displayed, no autofill of real SMS codes, no network or account state. Existing six auth previews unchanged. New visual baseline requires browser acceptance. Next screen 026 remains planned.
+New design derived from existing auth CSS and login SVGs; no original OTP SVG exists. Header back control, heading and description, explicit fixed demo code, six 56px cells, 8px gap, one semantic native numeric text input, 48px Verify code CTA, local countdown (30s resend cooldown / 120s expiry), error and local validation success, return to sign-in or browse as guest. No actual phone displayed, no autofill of real SMS codes, no network or account state. Existing six auth previews unchanged. New visual baseline requires browser acceptance. CI Run #16 passed. Screen 026 now adds a recovery-purpose entry into this existing OTP component.
+
+## SCREEN 026 design contract
+
+New derived design, no source SVG: 393 px reference, 361 px content, Auth heading 24/29, native shared country sheet, masked non-editable contact, 44px checkbox target, 48px CTA. Country change invalidates previous confirmation. Continue routes only to /auth/otp?purpose=recovery (no contact, credentials or account data in URL). OTP success in recovery mode returns to sign-in, explicitly no password reset. No account lookup, SMS, credential storage or reset page. Cancel country selection does not apply candidate. Existing Auth previews preserve source copy. 027–140 remain planned. Visual/browser QA and new CI pending.

@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {useRouter} from "next/navigation";
+import Link from "next/link";
+import {CountrySelector} from "./country-selector";
 import { countries, defaultCountry, phoneError, type Country } from "./countries";
 import { AppleIcon, FacebookIcon, GoogleIcon, UiIcon } from "./icons";
 
@@ -35,27 +37,13 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
   const [showPassword, setShowPassword] = useState(initial === "password-error");
   const [error, setError] = useState(initial === "phone-error" ? "The number you entered is too long" : initial === "password-error" ? "Password must be at least 8 characters" : "");
   const [notice, setNotice] = useState("");
-  const dialog = useRef<HTMLDialogElement>(null);
   const countryTrigger = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const hasOpened = useRef(false);
   const showName = !signin && !phoneOnly && !sheet;
   const formValid = phone.trim().length > 0 && (!showName || name.trim().length > 0);
 
-  useEffect(() => {
-    const el = dialog.current;
-    if (!el) return;
-    if (sheet && !el.open) {
-      el.showModal();
-      hasOpened.current = true;
-    } else if (!sheet && el.open) {
-      el.close();
-    }
-  }, [sheet]);
-
   function closeCountry() {
     setSheet(false);
-    if (hasOpened.current) countryTrigger.current?.focus();
   }
 
   function chooseCountry() {
@@ -137,6 +125,7 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
             </div>
             <button className="auth-button auth-primary auth-submit" type="submit" disabled={!formValid}>{signin ? "Sign in" : "Sign up"}</button>
           </form>
+          {signin && enableOtp && <Link href="/auth/forgot-password" className="auth-forgot-link">Forgot password?</Link>}
           <SocialButtons signin={signin} onUnavailable={provider => setNotice(provider + " authentication is not connected in this prototype.")} />
           {notice && <p className="auth-notice" role="status">{notice}</p>}
           <p className="auth-demo-note">Prototype only. Use sample details; no account or SMS will be created.</p>
@@ -175,24 +164,7 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
         <footer className="auth-footer"><a className="auth-button auth-primary" href="/home" aria-label="Start shopping in demo mode">Start shopping</a><a className="auth-return" href="/onboarding">Return to onboarding</a></footer>
       </>}
 
-      {stage === "details" && <dialog ref={dialog} className="auth-sheet" aria-labelledby="country-heading" onClose={closeCountry} onCancel={() => setSheet(false)} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) closeCountry(); } }}>
-        <div className="auth-sheet-body">
-          <div className="auth-sheet-handle" />
-          <button className="auth-sheet-close auth-icon-button" aria-label="Close country selector" type="button" onClick={closeCountry}>×</button>
-          <header className="auth-sheet-heading">
-            <h2 id="country-heading">Select your country number</h2>
-            <p>Select your country code so we can send you verification quickly.</p>
-          </header>
-          <fieldset className="auth-country-list">
-            <legend className="sr-only">Country code</legend>
-            {countries.map(item => <label key={item.id} className={"auth-country-row" + (candidate?.id === item.id ? " auth-country-selected" : "")}>
-              <input className="sr-only" type="radio" name="country" checked={candidate?.id === item.id} onChange={() => setCandidate(item)} />
-              <span className="auth-flag" aria-hidden="true">{item.flag}</span><span className="flex-1">{item.name}</span><span>+{item.code}</span>
-            </label>)}
-          </fieldset>
-          <footer className="auth-sheet-footer"><button type="button" className="auth-button auth-primary" disabled={!candidate} onClick={chooseCountry}>Checkout</button></footer>
-        </div>
-      </dialog>}
+      {stage === "details" && <CountrySelector open={sheet} candidate={candidate} triggerRef={countryTrigger} onCandidate={setCandidate} onConfirm={chooseCountry} onDismiss={closeCountry}/>}
     </main>
   );
 }

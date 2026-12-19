@@ -55,3 +55,5 @@
 .auth-sheet-footer { border-top:1px solid #f0f0f0; padding:16px 16px max(44px,env(safe-area-inset-bottom)); }
 @media(max-height:700px) { .auth-screen { padding-top:max(24px,env(safe-area-inset-top)); } .auth-heading { margin-top:20px; } .auth-content { margin-top:24px; } .auth-footer,.auth-sheet-footer { padding-bottom:max(16px,env(safe-area-inset-bottom)); } .auth-country-list { margin-top:20px; } }
 @media(max-width:360px) { .auth-heading h1,.auth-sheet-heading h2,.auth-complete h1 { font-size:22px; } }
+
+.auth-forgot-link{display:flex;align-items:center;justify-content:flex-end;min-height:44px;color:#1b1b1b;font-size:14px;text-decoration:underline;text-underline-offset:2px;margin-top:4px}

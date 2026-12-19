@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {countries,defaultCountry} from "../app/auth/countries.ts";
+import {RECOVERY_SAMPLE_MASK,initialRecoverySelection,chooseRecoveryCountry,selectRecoverySample,validateRecoverySelection} from "../app/shared/recovery-model.ts";
+import {RECOVERY_OTP_ROUTE,parseOtpPurpose,otpBackRoute,DEMO_OTP,validateOtp} from "../app/shared/otp-model.ts";
+const ids=countries.map(c=>c.id);
+test("default recovery selection has no personal data and is unconfirmed",()=>{const s=initialRecoverySelection(defaultCountry.id);assert.deepEqual(Object.keys(s).sort(),["countryId","sampleSelected"]);assert.equal(s.sampleSelected,false);assert.equal(/\d/.test(RECOVERY_SAMPLE_MASK),false);});
+test("all source countries accept the same sample-only recovery rule",()=>{for(const id of ids){const s=initialRecoverySelection(id);assert.ok(validateRecoverySelection(s,ids));assert.equal(validateRecoverySelection(selectRecoverySample(s,true),ids),null);}});
+test("unknown country rejected and unsupported changes ignored",()=>{const s=initialRecoverySelection(defaultCountry.id);assert.ok(validateRecoverySelection({countryId:"missing",sampleSelected:true},ids));assert.equal(chooseRecoveryCountry(s,"missing",ids),s);});
+test("country changes clear sample confirmation without mutating previous state",()=>{const s=selectRecoverySample(initialRecoverySelection("US"),true);const next=chooseRecoveryCountry(s,"UZ",ids);assert.deepEqual(next,{countryId:"UZ",sampleSelected:false});assert.equal(s.sampleSelected,true);assert.equal(chooseRecoveryCountry(s,"US",ids),s);});
+test("cancel and uncheck preserve or clear local confirmation only",()=>{const s=selectRecoverySample(initialRecoverySelection("US"),true);assert.equal(s.sampleSelected,true);const next=selectRecoverySample(s,false);assert.ok(validateRecoverySelection(next,ids));assert.equal(s.sampleSelected,true);assert.ok(validateRecoverySelection({countryId:"US",sampleSelected:"true"},ids));});
+test("OTP purpose permits only recovery or default auth, with safe fixed back routes",()=>{assert.equal(parseOtpPurpose("recovery"),"recovery");for(const v of [null,"auth","https://example.com","reset","RECOVERY"])assert.equal(parseOtpPurpose(v),"auth");assert.equal(otpBackRoute("recovery"),"/auth/forgot-password");assert.equal(otpBackRoute("auth"),"/auth/sign-in");assert.equal(RECOVERY_OTP_ROUTE,"/auth/otp?purpose=recovery");});
+test("recovery reuses the same demo OTP validation and expiry",()=>{assert.equal(validateOtp(DEMO_OTP,0),"valid");assert.equal(validateOtp(DEMO_OTP,120),"expired");assert.equal(validateOtp("000000",0),"incorrect");});
