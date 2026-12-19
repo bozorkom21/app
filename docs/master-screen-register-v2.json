@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–033 added, 034–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–034 added, 035–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -687,7 +687,8 @@
       "interactions": "Show actual zero results and original normalized query; Edit search selects existing input; Clear search returns to clean Search; choose existing brand alternative; back to origin",
       "tokenProfile": "catalog",
       "acceptance": "No stale product cards or forced empty state, actual catalog-derived alternative counts, max four alternatives, accessible native controls and fixed internal routes; preview uses default nonmatching query only when q absent",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50455893987
     },
     {
       "id": "034",
@@ -697,12 +698,19 @@
       "route": "/categories",
       "kind": "page",
       "components": [
-        "CategoryGrid"
+        "CategoriesFlow",
+        "CategoryModel",
+        "CategoryCard",
+        "CategoryGrid",
+        "SearchField",
+        "ShopImage",
+        "ShopIcon",
+        "BottomNav"
       ],
-      "interactions": "Browse categories",
+      "interactions": "Open from Home or Explore; filter confirmed category names; clear empty search; navigate with keyboard; open existing equivalent Search Results or return to origin",
       "tokenProfile": "catalog",
-      "acceptance": "Only defined sample categories shown",
-      "status": "planned"
+      "acceptance": "Explicit catalog-title evidence, unique counts, original member images, overlapping categories disclosed, no unsupported kids/women or original store fixture counts; temporary Search Results links only for exact membership equivalence; no Category Products route",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "035",

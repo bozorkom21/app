@@ -16,6 +16,7 @@ export function HomeCatalog() {
   function reset(){setQuery("");setBrand(null);}
   return <>
     <SearchField id="home-query" className="mx-4" value={query} onChange={setQuery} openHref="/search?from=home" maxLength={512}/>
+    <div className="category-entry-row px-4"><Link href="/categories?from=home" className="category-entry-link">Browse categories<ShopIcon name="chevron" size={10}/></Link></div>
     <section aria-label="Brands" className="home-brands">
       {brands.map(item=>item.id==="adidas"?<Link key={item.id} href="/store" className="home-brand" aria-label="Open Adidas store demo">
         <ShopImage name={"brand-"+item.asset} width={60} height={60} variants={[60,120,180]} sizes="60px" className="home-brand-image"/>

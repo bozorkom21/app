@@ -67,3 +67,6 @@
 .search-field-clear{width:44px;font-size:22px;color:#6b6b6b}
 .search-field :is(a,button):focus-visible{outline:2px solid #169953;outline-offset:-2px}
 @media(max-width:360px){.search-field{gap:4px;padding-inline:8px}.search-field-clear{width:44px}}
+
+.category-entry-row{display:flex;justify-content:flex-end}
+.category-entry-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#117a42;font-size:12px;font-weight:500}

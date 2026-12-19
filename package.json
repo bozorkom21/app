@@ -37,7 +37,8 @@
     "test:session-notice": "node --test tests/demo-session-notice.test.mjs",
     "test:search": "node --test tests/demo-search.test.mjs",
     "test:search-results": "node --test tests/demo-search-results.test.mjs",
-    "test:search-empty": "node --test tests/demo-search-empty.test.mjs"
+    "test:search-empty": "node --test tests/demo-search-empty.test.mjs",
+    "test:categories": "node --test tests/demo-categories.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

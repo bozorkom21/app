@@ -148,3 +148,7 @@ Run #23 passed all 102 tests. /search/results uses shared existing search catalo
 ## Expansion v2 — SCREEN 033 Search Empty
 
 Run #24 passed 111 tests. Actual zero-match SearchEmptyState replaces basic text; no extra page. Preview state=empty defaults to unknown only without q; never hides real matches. Original normalized query and 0 count preserved. New minimal inline SVG, Edit search focuses/selects draft, Clear search preserves history/favorites and origin, Back to browsing fixed. Up to four catalog-backed brand alternatives with exact counts and existing responsive logos, token relevance then source order, normal submit/history integration. Blank query distinct. Eight new tests and updated regression/audit, 119 total authored, 107 planned. No new dependencies or raster assets. New CI and browser QA pending; 034 not created.
+
+## Expansion v2 — SCREEN 034 Categories
+
+Run #25 passed 119 tests. /categories uses title-evidenced overlapping taxonomy: Lifestyle 5, Men Footwear 4, Sneakers 3, Running 1, 10/12 distinct classified. Original Store fixture counts and unsupported Kids/Women not reused. CategoryModel, CategoryCard/Grid, existing representative product WebP, SearchField, ShopIcon and BottomNav; local name filter, empty/clear, keyboard focus and fixed origin. Home/Explore explicit entry under inline search. Category click temporarily uses existing Search Results only when IDs match exact membership. No dedicated 035 route, new dependencies or images. Nine tests, 128 total authored, 106 planned; CI and browser QA pending.
