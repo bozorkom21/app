@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import Link from "next/link";
 import {UiIcon} from "../icons";
-import {DEMO_OTP,OTP_LENGTH,OTP_EXPIRY_SECONDS,OTP_RESEND_SECONDS,normalizeOtp,otpClock,validateOtp,canResetOtp,formatOtpClock,otpBackRoute,type OtpPurpose,type OtpResult} from "../../shared/otp-model";
+import {DEMO_OTP,OTP_LENGTH,OTP_EXPIRY_SECONDS,OTP_RESEND_SECONDS,normalizeOtp,otpClock,validateOtp,canResetOtp,formatOtpClock,otpBackRoute,otpRecoveryNextRoute,type OtpPurpose,type OtpResult} from "../../shared/otp-model";
 
 const errors:Record<Exclude<OtpResult,"valid">,string>={
  incomplete:"Enter all six digits of the demo code.",
@@ -48,8 +48,8 @@ export function OtpFlow({purpose="auth"}:{purpose?:OtpPurpose}){
   {verified?<section className="auth-complete flex flex-1 flex-col items-center justify-center px-4 text-center">
    <span className="otp-success-icon"><UiIcon name="check"/></span>
    <h1 ref={result} tabIndex={-1}>Demo code verified</h1><p>{recovery?"The local recovery-code exercise is complete.":"The local verification exercise is complete."}</p>
-   <p className="auth-demo-note">{recovery?"No account was checked or recovered, no password changed, and no SMS was sent. Password reset is not implemented yet.":"No SMS, phone verification, account or authenticated session was created."}</p>
-   {recovery?<Link className="auth-button auth-primary" href="/auth/sign-in">Return to sign in</Link>:<><Link className="auth-button auth-primary" href="/home">Browse as guest</Link><Link className="auth-return" href="/auth/sign-in">Return to sign in</Link></>}
+   <p className="auth-demo-note">{recovery?"No account was checked or recovered, and no SMS was sent. Continue to the local password exercise only.":"No SMS, phone verification, account or authenticated session was created."}</p>
+   {recovery?<><Link className="auth-button auth-primary" href={otpRecoveryNextRoute(purpose,"valid")!}>Continue to reset password</Link><Link className="auth-return" href="/auth/sign-in">Return to sign in</Link></>:<><Link className="auth-button auth-primary" href="/home">Browse as guest</Link><Link className="auth-return" href="/auth/sign-in">Return to sign in</Link></>}
   </section>:<>
    <header className="auth-heading px-4"><h1>{recovery?"Verify your recovery code":"Verify your phone number"}</h1><p>{recovery?"Enter the 6-digit sample code to try local recovery verification.":"Enter the 6-digit sample code to continue the local verification demo."}</p></header>
    <form className="flex flex-1 flex-col" onSubmit={verify} noValidate>

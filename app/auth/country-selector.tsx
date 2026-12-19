@@ -22,7 +22,7 @@ export function CountrySelector({open,candidate,triggerRef,onCandidate,onConfirm
  },[open]);
  return <dialog ref={dialog} className="auth-sheet" aria-labelledby="country-heading"
   onClose={()=>{if(dialog.current?.open)return;onDismiss();triggerRef.current?.focus();}}
-  onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)onDismiss();}}>
+  onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)onDismiss();}}}>
   <div className="auth-sheet-body">
    <div className="auth-sheet-handle"/>
    <button className="auth-sheet-close auth-icon-button" aria-label="Close country selector" type="button" onClick={onDismiss}>×</button>

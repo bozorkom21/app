@@ -4,6 +4,8 @@ import { useRef, useState, type FormEvent } from "react";
 import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {CountrySelector} from "./country-selector";
+import {PasswordField} from "./password-field";
+import {RESET_PASSWORD_MIN} from "../shared/recovery-model";
 import { countries, defaultCountry, phoneError, type Country } from "./countries";
 import { AppleIcon, FacebookIcon, GoogleIcon, UiIcon } from "./icons";
 
@@ -75,7 +77,7 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
 
   function submitPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (password.length < 8) {
+    if (password.length < RESET_PASSWORD_MIN) {
       setError("Password must be at least 8 characters");
       return;
     }
@@ -139,15 +141,7 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
         </header>
         <form className="auth-password-form flex flex-1 flex-col" onSubmit={submitPassword} noValidate>
           <div className="auth-content px-4">
-            <div className="auth-field">
-              <label htmlFor="auth-password">Password</label>
-              <div className={"auth-input" + (error ? " auth-invalid" : "")}>
-                <UiIcon name="lock" />
-                <input id="auth-password" type={showPassword ? "text" : "password"} autoComplete="off" placeholder="Password" value={password} onChange={e => { setPassword(e.target.value); if (error) setError(""); }} required aria-invalid={!!error} aria-describedby={error ? "auth-password-error" : undefined} />
-                <button className="auth-icon-button" type="button" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword(v => !v)}><UiIcon name={showPassword ? "eye-off" : "eye"} /></button>
-              </div>
-              {error && <ErrorText id="auth-password-error">{error}</ErrorText>}
-            </div>
+            <PasswordField id="auth-password" label="Password" value={password} visible={showPassword} onChange={value=>{setPassword(value);if(error)setError("");}} onToggle={()=>setShowPassword(v=>!v)} error={error}/>
             <p className="auth-demo-note">Use a sample password only. It stays in this screen and is never sent to a server.</p>
           </div>
           <footer className="auth-footer"><button className="auth-button auth-primary" type="submit">Continue</button></footer>

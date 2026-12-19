@@ -22,3 +22,8 @@ export type OtpPurpose="auth"|"recovery";
 export const RECOVERY_OTP_ROUTE="/auth/otp?purpose=recovery";
 export function parseOtpPurpose(value:unknown):OtpPurpose{return value==="recovery"?"recovery":"auth";}
 export function otpBackRoute(purpose:OtpPurpose){return purpose==="recovery"?"/auth/forgot-password":"/auth/sign-in";}
+
+// A UI destination, not an authorization decision.
+export function otpRecoveryNextRoute(purpose:OtpPurpose,result:OtpResult):string|null{
+ return purpose==="recovery"&&result==="valid"?"/auth/reset-password":null;
+}

@@ -50,7 +50,7 @@ export function ForgotPasswordFlow(){
      {error&&<p id="forgot-error" className="auth-error" role="alert"><UiIcon name="error"/>{error}</p>}
     </fieldset>
     <section className="forgot-info" id="forgot-demo-note"><UiIcon name="lock"/><div><h2>Demo recovery only</h2><p>Continue to the existing {OTP_LENGTH}-digit sample code. No SMS will be sent, no account will be checked, and no password will be changed.</p></div></section>
-    <p className="auth-demo-note">The contact is masked and cannot be edited. Only the country code and sample selection exist in this page's memory.</p>
+    <p className="auth-demo-note">The contact is masked and cannot be edited. Only the country code and sample selection exist in this page&apos;s memory.</p>
    </div>
    <footer className="auth-footer">
     <button type="submit" className="auth-button auth-primary" disabled={!selection.sampleSelected||leaving}>{leaving?"Opening demo…":"Continue"}</button>

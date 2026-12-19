@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–026 added, 027–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–027 added, 028–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -537,8 +537,10 @@
       ],
       "interactions": "Choose country, confirm masked sample contact, continue to recovery-purpose OTP, cancel or return to sign in",
       "tokenProfile": "auth",
-      "acceptance": "Only masked sample contact; country changes reset confirmation; shared OTP purpose has safe return; no account lookup, SMS or password reset",
-      "status": "implemented-ci-pending"
+      "acceptance": "Only masked sample contact; country changes reset confirmation; shared OTP purpose has safe return; no account lookup, SMS or actual password reset",
+      "status": "implemented-ci-pending",
+      "previousFailedCiRun": 50451303300,
+      "ciNote": "Run #17 failed lint; CountrySelector syntax and JSX apostrophe corrected; rerun pending."
     },
     {
       "id": "027",
@@ -548,13 +550,16 @@
       "route": "/auth/reset-password",
       "kind": "page",
       "components": [
+        "ResetPasswordFlow",
         "PasswordField",
-        "AuthShell"
+        "UiIcon",
+        "RecoveryModel",
+        "OtpModel"
       ],
-      "interactions": "Enter and confirm sample password",
+      "interactions": "Continue from successful recovery OTP, enter and confirm sample password, toggle visibility independently, validate locally, clear fields",
       "tokenProfile": "auth",
-      "acceptance": "Mismatch and short password rejected; no credential persisted",
-      "status": "planned"
+      "acceptance": "8–128 characters, exact match, accessible inline errors, clear both fields on local success; no credential persistence or account change",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "028",

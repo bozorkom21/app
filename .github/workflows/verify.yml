@@ -26,6 +26,7 @@ jobs:
       - run: npm run test:profile
       - run: npm run test:otp
       - run: npm run test:recovery
+      - run: npm run test:reset-password
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build
