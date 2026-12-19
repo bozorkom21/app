@@ -25,9 +25,12 @@ for(const [i,s] of entries.entries()){
   if(s.route!=="/auth/social/[provider]"||s.status!=="implemented-ci-passed"||s.ciRun!==50452540013)throw Error("Social login registration mismatch");
   await access("app/auth/social/[provider]/page.tsx");
  }else if(i===29){
-  if(s.route!=="/auth/session-expired"||s.status!=="implemented-ci-pending")throw Error("Session notice registration mismatch");
+  if(s.route!=="/auth/session-expired"||s.status!=="implemented-ci-passed"||s.ciRun!==50453015004)throw Error("Session notice registration mismatch");
   await access("app/auth/session-expired/page.tsx");
+ }else if(i===30){
+  if(s.route!=="/search"||s.status!=="implemented-ci-pending")throw Error("Search registration mismatch");
+  await access("app/search/page.tsx");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–030 routes present, 110 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–031 routes present, 109 planned entries");

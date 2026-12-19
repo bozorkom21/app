@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–030 added, 031–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–031 added, 032–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -619,7 +619,8 @@
       "interactions": "Open explicit local fixture from live Profile My account or direct route; return to sign in or continue as guest; read current cart quantity and favorites count",
       "tokenProfile": "auth",
       "acceptance": "Clearly labeled non-authenticated fixture; fixed internal links with keyboard focus; read-only cart/favorites summary; no session expiry, logout, token, middleware or mutation",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50453015004
     },
     {
       "id": "031",
@@ -629,13 +630,18 @@
       "route": "/search",
       "kind": "page",
       "components": [
+        "SearchFlow",
         "SearchField",
-        "RecentQueries"
+        "RecentQueries",
+        "SearchModel",
+        "ShopIcon",
+        "ShopImage",
+        "Product Model"
       ],
-      "interactions": "Enter query, select suggestion, clear history",
+      "interactions": "Open from Home or Explore Search all; type and clear query; choose catalog brand or recent query; submit matching query, remove one or clear history; keyboard navigate product suggestions and open existing Product Details",
       "tokenProfile": "catalog",
-      "acceptance": "Keyboard submit and clear work; history stays local",
-      "status": "planned"
+      "acceptance": "Case-insensitive token match against catalog, deterministic rank, max six suggestions and ten deduplicated matching submitted queries, tab-scoped sessionStorage with memory fallback; no external service, popularity or results route",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "032",

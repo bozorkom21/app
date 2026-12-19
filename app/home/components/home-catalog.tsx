@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import {SearchField} from "../../search/search-field";
 import { useDemoFavorites } from "./use-demo-favorites";
 import { brands, products } from "../data";
 import { ProductCard } from "./product-card";
@@ -14,11 +15,7 @@ export function HomeCatalog() {
   const filtered=products.filter(p=>(!brand||p.brandId===brand)&& (p.name+" "+p.brand).toLowerCase().includes(query.trim().toLowerCase()));
   function reset(){setQuery("");setBrand(null);}
   return <>
-    <div className="home-search mx-4">
-      <ShopIcon name="search" size={20}/>
-      <label htmlFor="home-query" className="sr-only">Search shoes</label>
-      <input type="search" id="home-query" placeholder="What are you looking for?" value={query} onChange={e=>setQuery(e.target.value)} autoComplete="off"/>
-    </div>
+    <SearchField id="home-query" className="mx-4" value={query} onChange={setQuery} openHref="/search?from=home" maxLength={512}/>
     <section aria-label="Brands" className="home-brands">
       {brands.map(item=>item.id==="adidas"?<Link key={item.id} href="/store" className="home-brand" aria-label="Open Adidas store demo">
         <ShopImage name={"brand-"+item.asset} width={60} height={60} variants={[60,120,180]} sizes="60px" className="home-brand-image"/>

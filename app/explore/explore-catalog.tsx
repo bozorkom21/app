@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import {SearchField} from "../search/search-field";
 import { ProductCard } from "../home/components/product-card";
 import { ShopImage } from "../home/components/shop-image";
 import { ShopIcon } from "../home/components/shop-icons";
@@ -17,11 +18,7 @@ export function ExploreCatalog(){
   const count=new Set(visible.flatMap(s=>s.items.map(p=>p.id))).size;
   function reset(){setQuery("");setBrand(null);}
   return <>
-    <div className="home-search mx-4">
-      <ShopIcon name="search" size={20}/>
-      <label htmlFor="explore-query" className="sr-only">Search shoes</label>
-      <input id="explore-query" type="search" placeholder="What are you looking for?" value={query} onChange={e=>setQuery(e.target.value)} autoComplete="off"/>
-    </div>
+    <SearchField id="explore-query" className="mx-4" value={query} onChange={setQuery} openHref="/search?from=explore" maxLength={512}/>
     <section className="explore-brands" aria-label="Brands">
       {exploreBrands.map(item=>item.id==="adidas"?<Link key={item.id} href="/store" className="home-brand explore-brand" aria-label="Open Adidas store demo">
         <ShopImage group={item.assetGroup} name={"brand-"+item.asset} width={60} height={60} variants={[60,120,180]} sizes="60px" className="home-brand-image"/>

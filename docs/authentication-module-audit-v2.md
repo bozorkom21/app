@@ -20,3 +20,7 @@ Scope: SCREEN 025–030, shared Auth components, baseline preview compatibility.
 
 ## Evidence boundaries
 85 tests confirmed by #20; 7 new tests authored for 030 (92 total; 42 tests across six expansion screens, 35 previously passed). Tests include pure-state checks and source assertions, not browser end-to-end proof. New lint, audits and production build await CI. Browser QA remains pending: verify 320/360/393/430 px, short-height/landscape, native focus and screen-reader output, touch and keyboard navigation, full auth regression and actual cart/favorites persistence after both links, original SVG comparisons, Lighthouse and Core Web Vitals. Existing sign-up inputs are demo-only; no claim of production security, accessibility certification or pixel-perfect comparison. New designs 025–030 have no standalone original SVG. 030 deliberately uses neutral lock rather than green success illustration, with shared layout. 031 Search and subsequent entries remain planned.
+
+## CI confirmation after SCREEN 030
+
+Run #21 (50453015004) completed successfully: all 92 tests passed, including 42/42 expansion Authentication tests, lint, both audits and production build. All 6 screens 025–030 now CI-confirmed; browser QA remains pending.

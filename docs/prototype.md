@@ -136,3 +136,7 @@ Run #19 passed 78 tests and build. Three source providers Google/Facebook/Apple 
 ## Expansion v2 — SCREEN 030 Session Expired / Authentication finale
 
 Run #20 passed 85 tests and build. /auth/session-expired is an opt-in standalone local fixture, linked from live Profile My account. Reuses AuthResult with optional illustration/details (default success preserved), UiIcon, Auth CSS, read-only useDemoCart and useDemoFavorites. Fixed Return to sign in and Continue as guest links; no writes, expiry timer, logout, token, middleware or actual account. Seven tests and register audit; 110 planned entries. See [Authentication module audit](authentication-module-audit-v2.md). New CI and browser QA pending, 031 not implemented.
+
+## Expansion v2 — SCREEN 031 Search
+
+Run #21 passed 92 tests; Authentication 025–030 all CI-confirmed. /search uses existing canonical catalog, product and brand WebP, shared SearchField integrated in Home/Explore without removing inline filters. Local deterministic match and six product suggestions, tab-scoped recent queries max ten (matching queries only, 80 chars), defensive parsing, memory fallback, removal and Clear all; fixed return routes, native keyboard focus and direct product links. No search API, AI, popularity, results route or new dependencies. Ten tests and register audit. 109 planned entries, 032 not created. New CI and browser QA pending.
