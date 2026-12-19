@@ -864,7 +864,9 @@
       "interactions": "Record valid actually opened visible Product Details, inspect local history, scoped search/filter/sort, remove single entries, clear all, favorite, return with URL context",
       "tokenProfile": "catalog",
       "acceptance": "Empty initial history, known IDs only, deduplication and 20-entry cap, isolated sessionStorage key and memory fallback, no timestamps or analytics, exact counts and empty states, no prefetch/preview writes",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50461703467,
+      "ciNote": "Run #33 passed all 191 tests, lint, structural audits and production build."
     },
     {
       "id": "041",

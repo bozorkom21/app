@@ -69,7 +69,7 @@ for(const [i,s] of entries.entries()){
   const flow=await readFile("app/new-arrivals/new-arrivals-flow.tsx","utf8");
   for(const component of ["<CatalogProductGrid","<FilterSheet","<SortSheet"])if(!flow.includes(component))throw Error("New arrivals integration missing "+component);
  }else if(i===39){
-  if(s.route!=="/recently-viewed"||s.status!=="implemented-ci-pending")throw Error("Recently viewed registration mismatch");
+  if(s.route!=="/recently-viewed"||s.status!=="implemented-ci-passed"||s.ciRun!==50461703467)throw Error("Recently viewed registration mismatch");
   for(const path of ["app/recently-viewed/page.tsx","app/shared/recently-viewed-model.ts","app/shared/use-recently-viewed.ts","app/product/product-view-recorder.tsx"])await access(path);
   const flow=await readFile("app/recently-viewed/recently-viewed-flow.tsx","utf8");
   for(const component of ["<CatalogProductGrid","<FilterSheet","<SortSheet","useRecentlyViewed()"])if(!flow.includes(component))throw Error("Recently viewed integration missing "+component);
