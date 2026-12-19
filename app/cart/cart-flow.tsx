@@ -4,7 +4,7 @@ import Link from "next/link";
 import type {Product} from "../home/data";
 import {CartPhoto} from "./cart-photo";
 import {ShopIcon} from "../home/components/shop-icons";
-import {lineKey,isSelected,remainingQuantity,cartQuantity,lineTotalCents,selectedTotalCents,formatMoney,setCartQuantity,setCartSelected,selectAllCart,removeCartLine,type CartState,type CartLine} from "../shared/cart-model";
+import {lineKey,isSelected,remainingQuantity,cartQuantity,lineTotalCents,selectedTotalCents,formatMoney,setCartQuantity,setCartSelected,selectAllCart,removeCartLine,type CartState} from "../shared/cart-model";
 import {useDemoCart,changeDemoQuantity,changeDemoSelection,changeDemoSelectAll,deleteDemoCartLine} from "../shared/use-demo-cart";
 
 export type CartPreview="initial"|"remove";

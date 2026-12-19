@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "assets:onboarding": "node scripts/prepare-onboarding.mjs",
-    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout && npm run assets:review && npm run assets:message",
+    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout && npm run assets:review && npm run assets:message && npm run assets:profile",
     "dev": "next dev",
-    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout && npm run assets:review && npm run assets:message",
+    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout && npm run assets:review && npm run assets:message && npm run assets:profile",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -23,7 +23,11 @@
     "assets:review": "node scripts/prepare-review.mjs",
     "test:review": "node --test tests/demo-review.test.mjs",
     "test:message": "node --test tests/demo-message.test.mjs",
-    "assets:message": "node scripts/verify-message.mjs"
+    "assets:message": "node scripts/verify-message.mjs",
+    "assets:profile": "node scripts/prepare-profile.mjs",
+    "test:profile": "node --test tests/demo-profile.test.mjs",
+    "audit:design": "node scripts/audit-design.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

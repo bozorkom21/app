@@ -58,3 +58,5 @@ next-env.d.ts
 /public/generated/checkout/
 
 /public/generated/review/
+
+/public/generated/profile/

@@ -3,7 +3,6 @@ import {useEffect,useRef,useState,type ChangeEvent,type FormEvent} from "react";
 import Link from "next/link";
 import type {Product} from "../home/data";
 import {ShopImage} from "../home/components/shop-image";
-import {ShopIcon} from "../home/components/shop-icons";
 import {ReviewStar} from "./icons";
 import {REVIEW_TAGS,REVIEW_TEXT_LIMIT,REVIEW_MEDIA_LIMIT,ORIGINAL_REVIEW,toggleReviewTag,validateReview,validateReviewMedia,matchesReviewMediaSignature,type ReviewRating,type ReviewTag} from "../shared/review-model";
 
