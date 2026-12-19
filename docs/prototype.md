@@ -166,3 +166,7 @@ Run #27 passed 137 tests/lint/audits but failed Turbopack build (dynamicParams i
 Run #28 passed all 147 tests and production build. Shared FilterSheet on search, brand and category results; validated integer-cent price, exact brand/category IDs, documented demo sizes only, draft/reset/cancel/apply, exact preview and group count, URL state including Product Details return. Native dialog, safe area, no new dependencies or persistence, no sort. Twelve tests, 159 total authored, 103 planned. Current CI/browser QA pending.
 
 SCREEN 037 follow-up: Run #29 failed obsolete 035 FilterSheet prohibition; assertion updated to verify required integration, no SortSheet. Preview now includes q=Adidas. Filtered category empty copy corrected. Fresh CI pending.
+
+## Expansion v2 — SCREEN 038 Sort Products
+
+Run #30 passed 159 tests, lint, audits and build. Shared SortSheet with five allowlisted stable modes after FilterModel, integer-cent price reuse, unknown prices last, native radio dialog, draft/reset/cancel/apply and safe-area footer. URL sort preserves filters and scope on query/filter changes and Product Details return; default omitted. No new dependencies, persistence, invented ranking or SCREEN 039. Eleven new tests, 170 authored, 102 planned; current CI and browser QA pending.

@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–037 added, 038–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–038 added, 039–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -783,25 +783,33 @@
       ],
       "interactions": "Open native bottom sheet, edit price/brand/category/confirmed sizes, preview exact count, Apply or Reset draft or Cancel, clear applied groups, restore URL state and return from product details",
       "tokenProfile": "catalog",
-      "acceptance": "Integer cents and validated bounds; OR within group AND across groups; exact scope intersection, unknown size excluded only with size active, no size 39; separate draft/applied state, native dialog keyboard/focus, bounded filter URL, no sort or inventory inference",
-      "status": "implemented-ci-pending",
+      "acceptance": "Integer cents and validated bounds; OR within group AND across groups; exact scope intersection, unknown size excluded only with size active, no size 39; separate draft/applied state, native dialog keyboard/focus, bounded filter URL, no inventory inference; sorting preserves filter selection",
+      "status": "implemented-ci-passed",
       "previousFailedCiRun": 50458852475,
-      "ciNote": "Run #29 stopped at obsolete SCREEN 035 source assertion forbidding FilterSheet. Updated assertion to require FilterSheet and continue rejecting SortSheet. Preview includes a known query. New CI pending."
+      "ciNote": "Run #30 passed 159 tests, lint, audits and production build; prior regression corrected.",
+      "ciRun": 50458969104
     },
     {
       "id": "038",
       "title": "Sort Products",
       "module": "Search & Discovery",
       "priority": "P0",
-      "route": "/search/results#sort",
+      "route": "/search/results?q=Adidas#sort",
       "kind": "sheet",
       "components": [
-        "SortSheet"
+        "SortModel",
+        "SortSheet",
+        "FilterModel",
+        "FilterSheet",
+        "SearchResultsFlow",
+        "CategoryProductsFlow",
+        "ProductCard",
+        "ShopIcon"
       ],
-      "interactions": "Choose sort and apply",
+      "interactions": "Open native bottom sheet, choose one of five modes, Apply/Reset draft/Cancel, maintain filters and product navigation context",
       "tokenProfile": "catalog",
-      "acceptance": "Stable ordering and unchanged filter selection",
-      "status": "planned"
+      "acceptance": "Stable ordering after exact scope/search/filter, default relevance preserved, unknown price last, no input mutation, allowlisted URL mode, native keyboard/focus, no fabricated popularity, ratings, sales or dates",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "039",

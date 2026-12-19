@@ -1,0 +1,14 @@
+.catalog-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.catalog-controls .filter-toolbar{margin-top:0;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.sort-trigger{max-width:100%;min-width:0}
+.sort-trigger svg{flex:none}
+.sort-trigger .sort-trigger-label{display:inline;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:inherit;font-size:14px;overflow-wrap:anywhere}
+.sort-sheet .sort-options{padding:4px 0;border-bottom:0}
+.sort-option{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.sort-option:last-child{border-bottom:0}
+.sort-option input{width:20px;height:20px;flex:none;accent-color:#117a42}
+.sort-option-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.sort-option-copy strong{font-size:14px;line-height:20px;font-weight:500}
+.sort-option-copy>span{font-size:12px;line-height:18px;color:#6b6b6b}
+.sort-sheet .filter-preview{overflow-wrap:anywhere}
+.sort-trigger:focus-visible{outline:2px solid #169953;outline-offset:2px}

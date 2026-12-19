@@ -10,6 +10,7 @@ import "../../search/results/results.css";
 import "../categories.css";
 import "./category-products.css";
 import "../../search/filter.css";
+import "../../search/sort.css";
 
 export const viewport:Viewport={themeColor:"#FFFFFF"};
 export function generateStaticParams(){return categoryEntries.map(c=>({slug:c.id}));}

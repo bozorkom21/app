@@ -8,6 +8,7 @@ import "../../home/home.css";
 import "../search.css";
 import "./results.css";
 import "../filter.css";
+import "../sort.css";
 
 export const metadata:Metadata={title:"Search results | DROPS"};
 export const viewport:Viewport={themeColor:"#FFFFFF"};

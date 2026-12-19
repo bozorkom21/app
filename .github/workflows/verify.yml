@@ -37,6 +37,7 @@ jobs:
       - run: npm run test:category-products
       - run: npm run test:brands
       - run: npm run test:filters
+      - run: npm run test:sort
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

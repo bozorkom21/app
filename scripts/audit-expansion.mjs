@@ -54,11 +54,16 @@ for(const [i,s] of entries.entries()){
   await access("app/brands/brand-card.tsx");
   await access("app/brands/brand-grid.tsx");
  }else if(i===36){
-  if(s.route!=="/search/results?q=Adidas#filters"||s.kind!=="sheet"||s.status!=="implemented-ci-pending")throw Error("Filter sheet registration mismatch");
+  if(s.route!=="/search/results?q=Adidas#filters"||s.kind!=="sheet"||s.status!=="implemented-ci-passed"||s.ciRun!==50458969104)throw Error("Filter sheet registration mismatch");
   await access("app/search/filter-sheet.tsx");
   await access("app/shared/filter-model.ts");
   for(const path of ["app/search/results/search-results-flow.tsx","app/categories/[slug]/category-products-flow.tsx"]){if(!(await readFile(path,"utf8")).includes("<FilterSheet"))throw Error("Filter integration missing "+path);}
+ }else if(i===37){
+  if(s.route!=="/search/results?q=Adidas#sort"||s.kind!=="sheet"||s.status!=="implemented-ci-pending")throw Error("Sort sheet registration mismatch");
+  await access("app/search/sort-sheet.tsx");
+  await access("app/shared/sort-model.ts");
+  for(const path of ["app/search/results/search-results-flow.tsx","app/categories/[slug]/category-products-flow.tsx"]){if(!(await readFile(path,"utf8")).includes("<SortSheet"))throw Error("Sort integration missing "+path);}
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037 sheet present, 103 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets present, 102 planned entries");
