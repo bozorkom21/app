@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {MESSAGE_FIXTURE,filterThreads,markThreads,unreadCount,validateMessageDraft,MESSAGE_DRAFT_LIMIT} from "../app/shared/message-model.ts";
+test("source dots yield three unread and two read",()=>{assert.equal(unreadCount(MESSAGE_FIXTURE),3);assert.equal(filterThreads(MESSAGE_FIXTURE,"Read","").length,2);assert.equal(filterThreads(MESSAGE_FIXTURE,"Unread","").length,3);});
+test("store search trims and ignores case",()=>{assert.deepEqual(filterThreads(MESSAGE_FIXTURE,"All","  NEW balance ").map(t=>t.id),["new-balance"]);assert.deepEqual(filterThreads(MESSAGE_FIXTURE,"All","missing"),[]);});
+test("search combines with read filter",()=>{assert.equal(filterThreads(MESSAGE_FIXTURE,"Read","Adidas").length,0);assert.equal(filterThreads(MESSAGE_FIXTURE,"Unread","Adidas").length,1);});
+test("mark read updates count without mutating fixture",()=>{const next=markThreads(MESSAGE_FIXTURE,["adidas"],false);assert.equal(unreadCount(next),2);assert.equal(unreadCount(MESSAGE_FIXTURE),3);});
+test("bulk read/unread preserves order and ignores unknown IDs",()=>{const next=markThreads(MESSAGE_FIXTURE,["adidas","piero","vans","missing","adidas"],false);assert.equal(unreadCount(next),0);const again=markThreads(next,["piero"],true);assert.equal(unreadCount(again),1);assert.deepEqual(again.map(t=>t.id),MESSAGE_FIXTURE.map(t=>t.id));});
+test("empty selection and repeated marking preserve values",()=>{assert.deepEqual(markThreads(MESSAGE_FIXTURE,[],false),MESSAGE_FIXTURE);assert.deepEqual(markThreads(MESSAGE_FIXTURE,["adidas"],true),MESSAGE_FIXTURE);});
+test("draft validation is local, rejects blank and oversized text",()=>{assert.ok(validateMessageDraft("  "));assert.ok(validateMessageDraft("x".repeat(MESSAGE_DRAFT_LIMIT+1)));assert.equal(validateMessageDraft("x".repeat(MESSAGE_DRAFT_LIMIT)),null);});

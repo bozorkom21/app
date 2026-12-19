@@ -61,3 +61,5 @@
 .share-status { font-size:12px;line-height:18px;text-align:center;color:#6b6b6b;margin-top:12px; }
 .store-share-sheet :is(button,input):focus-visible { outline:2px solid #169953;outline-offset:2px; }
 @media(max-width:360px){.store-profile-actions button{width:36px}.store-profile h1{font-size:13px}.share-socials button{font-size:10px}.share-link{padding:0 8px}}
+
+.store-profile-actions a{width:44px;height:44px;position:relative;display:grid;place-items:center;isolation:isolate}.store-profile-actions a::before{content:"";position:absolute;width:32px;height:32px;border:1px solid #f0f0f0;border-radius:50%;z-index:-1}

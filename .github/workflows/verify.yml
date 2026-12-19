@@ -22,4 +22,5 @@ jobs:
       - run: npm run test:wishlist
       - run: npm run test:checkout
       - run: npm run test:review
+      - run: npm run test:message
       - run: npm run build

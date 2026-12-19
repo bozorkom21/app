@@ -60,7 +60,7 @@ export function StoreFlow({originalShare=false}:{originalShare?:boolean}){
     <section className="store-profile px-4" aria-label="Demo store">
       <ShopImage name="brand-0" width={48} height={48} variants={[60,120,180]} sizes="48px" className="store-logo"/>
       <div className="store-profile-copy"><h1>Adidas Official Store</h1><StoreRating/></div>
-      <div className="store-profile-actions"><button ref={trigger} type="button" aria-label="Share store" aria-haspopup="dialog" onClick={openShare}><StoreIcon name="share" size={16}/></button><button type="button" aria-label="Message store, not connected" disabled><ShopIcon name="message" size={16}/></button></div>
+      <div className="store-profile-actions"><button ref={trigger} type="button" aria-label="Share store" aria-haspopup="dialog" onClick={openShare}><StoreIcon name="share" size={16}/></button><Link href="/message/context/store/adidas" aria-label="Open Adidas message demo"><ShopIcon name="message" size={16}/></Link></div>
     </section>
     <nav className="store-tabs px-4" aria-label="Store sections">{tabs.map(t=><button key={t} type="button" aria-pressed={t===tab} onClick={()=>selectTab(t)}>{t}</button>)}</nav>
     <div className="store-body">

@@ -26,7 +26,7 @@ export function PurchaseActions({product,initialOpen=false}:{product:Product;ini
  }
  return <>
   <footer className="detail-footer" aria-label="Demo purchase actions">
-   <button type="button" className="detail-chat" disabled aria-label="Message seller, not available yet"><ShopIcon name="message" size={20}/></button>
+   <Link href={"/message/context/product/"+product.id} className="detail-chat" aria-label="Open product message demo, seller not verified"><ShopIcon name="message" size={20}/></Link>
    <button ref={trigger} type="button" className="detail-add" disabled={!supported} aria-haspopup={supported?"dialog":undefined} onClick={open}>Add to cart</button>
    <button type="button" className="detail-checkout" disabled>Checkout</button>
    <p role="status">{notice||(supported?"Demo cart · "+count+" items · no real purchase.":"No variant data supplied for this product. Purchasing is disabled.")} {count>0&&<Link href="/cart" className="underline">View cart</Link>}</p>
