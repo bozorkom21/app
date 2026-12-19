@@ -78,7 +78,7 @@ export function ZoomViewer({image,onSwipe,onPrevious,onNext}:{image:GalleryImage
  function step(direction:-1|1){const g=geometry();commit(stepZoom(current.current,direction,g.size,g.fit));}
  function reset(){commit(resetZoom());lastTap.current=null;}
  function keyboard(e:KeyboardEvent<HTMLDivElement>){
-  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target!==e.currentTarget)return;
+  if(failed||e.altKey||e.ctrlKey||e.metaKey||(e.shiftKey&&e.key!=="+")||e.target!==e.currentTarget)return;
   if(e.key==="+"||e.key==="="){e.preventDefault();e.stopPropagation();step(1);return;}
   if(e.key==="-"){e.preventDefault();e.stopPropagation();step(-1);return;}
   if(e.key==="0"||e.key==="Home"){e.preventDefault();e.stopPropagation();reset();return;}

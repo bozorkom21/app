@@ -53,7 +53,7 @@ export function isDoubleTap(previous:{point:ZoomPoint;time:number}|null,point:Zo
 export function isZoomHash(hash:unknown){return hash==="#zoom";}
 export function zoomGalleryHref(galleryHref:string,open:boolean){
  // The gallery path comes from GalleryContext. No external redirects or zoom telemetry.
- if(!/^\/product\/[a-z0-9][a-z0-9-]{0,79}\/gallery(?:\?|$)/.test(galleryHref))return "/explore";
  const base=galleryHref.split("#")[0];
+ if(!/^\/product\/[a-z0-9][a-z0-9-]{0,79}\/gallery(?:\?|$)/.test(base))return "/explore";
  return base+(open?"#zoom":"");
 }
