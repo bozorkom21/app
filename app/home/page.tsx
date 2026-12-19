@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { HomeCatalog } from "./components/home-catalog";
 import { BottomNav } from "./components/bottom-nav";
 import { ShopIcon } from "./components/shop-icons";
+import {DemoCartBadge} from "./components/demo-cart-badge";
 import "./home.css";
 
 export const metadata: Metadata={title:"Home | DROPS"};
@@ -16,7 +17,7 @@ export default function HomePage(){
       </div>
       <div className="shop-header-actions">
         <button type="button" disabled aria-label="Notifications — not available yet"><ShopIcon name="bell" size={20}/></button>
-        <button type="button" disabled aria-label="Cart — 9 sample items, not available yet"><ShopIcon name="bag" size={20}/><span className="bag-count" aria-hidden="true">9</span></button>
+        <DemoCartBadge/>
       </div>
     </header>
     <main className="shop-main flex-1"><HomeCatalog/></main>

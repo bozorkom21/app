@@ -48,3 +48,43 @@
 .detail-footer p{grid-column:1/-1;text-align:center;font-size:11px;color:#6b6b6b;}
 .detail-screen button:disabled{cursor:not-allowed;}
 @media(max-width:360px){.detail-info h1{font-size:22px;}.detail-stats{gap:6px;font-size:12px;}.detail-stats>span+span{padding-left:6px;}.detail-footer button{font-size:14px;}}
+
+/* Step 08: native modal, original 393 x 852 sheet, accessible controls. */
+.add-cart-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,430px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:26px 26px 0 0;background:#fff;color:#1b1b1b;overflow:hidden;color-scheme:light}
+.add-cart-sheet[open]{display:flex;flex-direction:column}
+.add-cart-sheet::backdrop{background:rgb(0 0 0 / 20%)}
+html:has(.add-cart-sheet[open]){overflow:hidden}
+.add-cart-scroll{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.add-cart-handle{height:4px;width:32px;border-radius:2px;background:#f0f0f0;margin:0 auto 32px}
+.add-cart-close{position:absolute;right:6px;top:3px;width:44px;height:44px;font-size:24px;color:#6b6b6b}
+.add-cart-photo{height:200px;display:grid;place-items:center;background:#f0f0f0;border-radius:12px;overflow:hidden}
+.add-cart-image{width:min(308px,calc(100% - 32px));height:auto;display:block}
+.add-cart-price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 14px;border-bottom:1px solid #f0f0f0;font-size:16px;line-height:22px}
+.add-cart-price-row strong{color:#a84716;font-weight:500}
+.add-cart-price-row span{color:#6b6b6b}
+.add-cart-field{margin:12px 0 0;padding:0;border:0;min-width:0}
+.add-cart-field legend,.add-cart-field h3{padding:0;font-size:16px;font-weight:500;line-height:24px}
+.add-cart-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.add-cart-option{position:relative;display:grid;place-items:center;min-height:44px;min-width:57px;cursor:pointer}
+.add-cart-option input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.add-cart-option span{display:grid;place-items:center;min-height:34px;width:100%;border:1px solid #dedede;border-radius:17px;padding:0 10px;font-size:12px;line-height:18px;pointer-events:none}
+.add-cart-option input:checked+span{background:#ffefe7;border-color:#fbd3bf;color:#a84716;font-weight:500}
+.add-cart-option input:disabled+span{color:#888;background:#fafafa}
+.add-cart-option:has(input:disabled){cursor:not-allowed}
+.add-cart-option input:focus-visible+span{outline:2px solid #169953;outline-offset:2px}
+.add-cart-sizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.add-cart-sizes .add-cart-option{min-width:0}
+.add-cart-sizes .add-cart-option span{padding:0 2px}
+.add-cart-stepper{display:flex;align-items:center;gap:8px;margin-top:2px}
+.add-cart-stepper button{width:44px;height:44px;display:grid;place-items:center;position:relative;isolation:isolate}
+.add-cart-stepper button::before{content:"";position:absolute;inset:5px 0;border:1px solid #dedede;border-radius:17px;z-index:-1}
+.add-cart-stepper button:disabled{color:#888}
+.add-cart-stepper output{width:48px;text-align:center;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.add-cart-note,.add-cart-error{font-size:11px;line-height:15px;color:#6b6b6b;margin-top:6px}
+.add-cart-error{color:#c52629}
+.add-cart-submit{flex:none;border-top:1px solid #f0f0f0;padding:16px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#fff}
+.add-cart-submit button{display:block;width:100%;min-height:48px;padding:8px;border-radius:12px;background:#1b1b1b;color:#fff;font-size:16px;font-weight:500}
+.add-cart-submit button:disabled{background:#f6f6f6;color:#6b6b6b}
+.add-cart-sheet button:focus-visible{outline:2px solid #169953;outline-offset:-2px}
+@media(max-width:360px){.add-cart-sizes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:700px){.add-cart-photo{height:160px}.add-cart-handle{margin-bottom:20px}.add-cart-submit{padding-bottom:max(16px,env(safe-area-inset-bottom))}}

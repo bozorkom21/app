@@ -40,3 +40,15 @@ for(const item of items){
  }
 }
 console.log("Product: "+count+" new WebP variants, "+total+" total bytes; 5 shared PNG/crop references verified; SHA256 "+createHash("sha256").update(sources[0]).digest("hex"));
+
+const cartSource=await readFile(path.join(root,"design/add-cart.svg"),"utf8");
+const cartParsed=parse(cartSource);
+if(cartParsed.images.size!==2||cartParsed.patterns.size!==3)throw Error("Unexpected add-cart source structure");
+for(const [cartId,productId] of [[0,0],[1,1],[2,0]]){
+ const use=cartParsed.patterns.get("pattern"+cartId+"_21_3706")?.match(/<use\b[^>]*xlink:href="#([^"]+)"[^>]*transform="([^"]+)"[^>]*\/>/);
+ const image=use&&cartParsed.images.get(use[1]);
+ const payload=image?.match(/xlink:href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/)?.[1];
+ const previous=asset(0,productId);
+ if(!use||!payload||payload!==previous.payload||use[2]!==previous.transform)throw Error("Add to cart shared asset mismatch "+cartId);
+}
+console.log("Add to cart: 3 shared PNG/crop references verified; 0 new WebP variants");

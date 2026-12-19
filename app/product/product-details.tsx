@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type {Product} from "../home/data";
 import {ShopImage} from "../home/components/shop-image";
-import {ShopIcon} from "../home/components/shop-icons";
+import {PurchaseActions} from "./purchase-actions";
 import {DetailIcon} from "./icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations}:{product:Product;recommendations:readonly Product[]}){
+export function ProductDetails({product,recommendations,initialCartOpen=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean}){
  const isOriginal=product.id===courtId;
  const title=productTitle(product);
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
@@ -45,10 +45,6 @@ export function ProductDetails({product,recommendations}:{product:Product;recomm
    </section>
    {recommendations.length>0&&<section className="detail-recommendations px-4" aria-labelledby="recommendations-title"><h2 id="recommendations-title">You might like this</h2><DetailRecommendations products={recommendations}/></section>}
   </main>
-  <footer className="detail-footer" aria-label="Purchase actions, unavailable in this prototype">
-   <button type="button" className="detail-chat" disabled aria-label="Message seller, not available yet"><ShopIcon name="message" size={20}/></button>
-   <button type="button" className="detail-add" disabled>Add to cart</button><button type="button" className="detail-checkout" disabled>Checkout</button>
-   <p>Demo only · purchasing is not connected.</p>
-  </footer>
+  <PurchaseActions key={product.id} product={product} initialOpen={initialCartOpen}/>
  </div>;
 }

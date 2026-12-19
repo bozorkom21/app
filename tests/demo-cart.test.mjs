@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {CART_PRODUCT_ID,addCartLine,parseCart,cartQuantity,cartTotalCents,remainingQuantity,formatCartTotal} from "../app/shared/cart-model.ts";
+const line=(quantity=1,color="Black",size=42)=>({productId:CART_PRODUCT_ID,color,size,quantity});
+test("3 x $149",()=>{const cart=addCartLine([],line(3));assert.equal(cartQuantity(cart),3);assert.equal(cartTotalCents(cart),44700);assert.equal(formatCartTotal(3),"$447");});
+test("merge same variant, keep distinct variant",()=>{let cart=addCartLine([],line(1));cart=addCartLine(cart,line(2));cart=addCartLine(cart,line(2,"White",43));assert.equal(cart.length,2);assert.equal(cart[0].quantity,3);assert.equal(cartQuantity(cart),5);assert.equal(remainingQuantity(cart),0);});
+test("reject cumulative limit",()=>{const cart=addCartLine([],line(4));assert.equal(addCartLine(cart,line(2,"Green",44)),null);assert.equal(cartQuantity(cart),4);});
+test("reject invalid ID, color, size and quantity",()=>{for(const input of [{...line(),productId:"other"},line(1,"Red"),line(1,"Black",39),line(1,"Black",46),line(0),line(-1),line(1.5),line(6)])assert.equal(addCartLine([],input),null);});
+test("corrupt storage",()=>{assert.deepEqual(parseCart("{"),[]);assert.deepEqual(parseCart("{}"),[]);assert.deepEqual(parseCart("[null,42,{}]"),[]);});
+test("normalize duplicates, reject excess and strip unknown fields",()=>{const cart=parseCart(JSON.stringify([{...line(2),private:"discard"},line(2),line(2,"White"),line(1,"Green",45)]));assert.equal(cartQuantity(cart),5);assert.equal(cart.length,2);assert.equal(cart[0].quantity,4);assert.equal("private" in cart[0],false);});

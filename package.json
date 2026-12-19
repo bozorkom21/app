@@ -13,7 +13,8 @@
     "assets:home": "node scripts/prepare-home.mjs",
     "assets:explore": "node scripts/prepare-explore.mjs",
     "assets:store": "node scripts/prepare-store.mjs",
-    "assets:product": "node scripts/prepare-product.mjs"
+    "assets:product": "node scripts/prepare-product.mjs",
+    "test:cart": "node --test tests/demo-cart.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
