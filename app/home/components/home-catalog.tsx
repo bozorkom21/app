@@ -20,7 +20,7 @@ export function HomeCatalog() {
       <input type="search" id="home-query" placeholder="What are you looking for?" value={query} onChange={e=>setQuery(e.target.value)} autoComplete="off"/>
     </div>
     <section aria-label="Brands" className="home-brands">
-      {brands.map(item=>item.id==="adidas"?<Link key={item.id} href="/store" className="home-brand" aria-label="Open Adidas store demo">setBrand(old=>old===item.id?null:item.id)} className="home-brand">
+      {brands.map(item=>item.id==="adidas"?<Link key={item.id} href="/store" className="home-brand" aria-label="Open Adidas store demo">
         <ShopImage name={"brand-"+item.asset} width={60} height={60} variants={[60,120,180]} sizes="60px" className="home-brand-image"/>
         <span>{item.label}</span>
       </Link>:<button type="button" key={item.id} aria-pressed={brand===item.id} onClick={()=>setBrand(old=>old===item.id?null:item.id)} className="home-brand">
