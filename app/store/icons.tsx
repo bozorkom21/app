@@ -1,0 +1,8 @@
+export function StoreIcon({name,size=20}:{name:"back"|"share"|"clock"|"copy";size?:number}) {
+  switch(name){
+    case "back":return <svg aria-hidden="true" width={size} height={size} viewBox="28 76 24 24" fill="none"><path d="M41.6667 84.667L38.3333 88.0003L41.6667 91.3337" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>;
+    case "share":return <svg aria-hidden="true" width={size} height={size} viewBox="311 150 20 20" fill="none"><path d="M324.339 154.665L326.336 156.664L324.335 158.667" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/><path d="M326.336 156.665H323.001C321.527 156.665 320.333 157.859 320.333 159.333V159.666" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/><path d="M327.002 160.001V162.668C327.002 164.51 325.509 166.003 323.668 166.003H318.332C316.491 166.003 314.997 164.51 314.997 162.668V157.333C314.997 155.491 316.491 153.998 318.332 153.998H321" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>;
+    case "clock":return <svg aria-hidden="true" width={size} height={size} viewBox="28 332 16 16" fill="none"><circle cx="36" cy="340.501" r="6.0025" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/><path d="M38.3036 341.267L36 340.5V336.498" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>;
+    case "copy":return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>;
+  }
+}
