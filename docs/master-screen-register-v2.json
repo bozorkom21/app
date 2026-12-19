@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–035 added, 036–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–036 added, 037–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -736,7 +736,9 @@
       "interactions": "Open confirmed category, see exact members and counts, submit search within category, clear, toggle favorites, open product and return with category/query/directory filter/origin",
       "tokenProfile": "catalog",
       "acceptance": "Only allowlisted represented slugs statically generated; unknown slug 404; exact ID membership, scoped matching and two-column responsive grid, accurate count and empty state, fixed internal context-aware links; no filter or sort sheet",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-pending",
+      "previousFailedCiRun": 50457619943,
+      "ciNote": "Run #27: 137 tests, lint and audits passed; Turbopack rejected dynamicParams with cacheComponents. Removed incompatible config; notFound and static params retained. New CI pending."
     },
     {
       "id": "036",
@@ -746,13 +748,21 @@
       "route": "/brands",
       "kind": "page",
       "components": [
+        "BrandsFlow",
+        "BrandModel",
+        "BrandCard",
         "BrandGrid",
-        "ShopImage"
+        "SearchField",
+        "ShopImage",
+        "ShopIcon",
+        "BottomNav",
+        "SearchResultsFlow",
+        "ProductBackLink"
       ],
-      "interactions": "Select or search brand",
+      "interactions": "Open from Home or Explore, filter brand names, A–Z groups, inspect confirmed and logo-only counts, open exact brand-scoped Search Results, return with directory query",
       "tokenProfile": "catalog",
-      "acceptance": "Known brand IDs link to correct catalog filter",
-      "status": "planned"
+      "acceptance": "Ten source logos, exact unique Brand ID product counts, noninteractive logo-only entries, native keyboard navigation, empty state, safe fixed routes and exact brand scope; no popularity, official store or invented inventory",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "037",

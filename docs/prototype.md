@@ -156,3 +156,7 @@ Run #25 passed 119 tests. /categories uses title-evidenced overlapping taxonomy:
 ## Expansion v2 — SCREEN 035 Category Products
 
 Run #26 passed 128 tests. /categories/[slug] prebuilds four confirmed groups; unknown slug 404. CategoryCard links dedicated route, membership exact ID set, scoped submitted query, exact counts, local empty/clear, shared ProductCard/WebP/favorites/BottomNav. Context includes category, origin, submitted q and directory filter cq; ProductBackLink validates current product membership, default/search paths preserved. No new storage or dependencies, no filter/sort/036. Nine tests, 137 authored, 105 planned. Browser and current CI pending.
+
+## Expansion v2 — SCREEN 036 All Brands
+
+Run #27 passed 137 tests/lint/audits but failed Turbopack build (dynamicParams incompatible with cacheComponents). Removed segment export, retained static params/notFound and adjusted test. /brands uses ten original logos, five with confirmed products and five logo-only, exact Brand ID counts, alphabetical grouping, local name filter/empty/clear, native keyboard controls, shared components and BottomNav. Home/Explore link to directory. Known brand scope in existing Search Results, no new brand product page; preserves context via ProductBackLink, validates current brand, no general history writes from scoped queries. Ten new tests; 147 authored, 104 planned. Both 035/036 CI pending; no 037 or new dependency/assets. Browser QA pending.

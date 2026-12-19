@@ -10,7 +10,6 @@ import "../categories.css";
 import "./category-products.css";
 
 export const viewport:Viewport={themeColor:"#FFFFFF"};
-export const dynamicParams=false;
 export function generateStaticParams(){return categoryEntries.map(c=>({slug:c.id}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const category=getCategory((await params).slug);

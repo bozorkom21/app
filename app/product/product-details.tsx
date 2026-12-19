@@ -15,7 +15,7 @@ export function ProductDetails({product,recommendations,initialCartOpen=false}:{
  const title=productTitle(product);
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
   <header className="detail-header px-4">
-   <Suspense fallback={<DefaultProductBack/>}><ProductBackLink categoryIds={categoryGroups([{...product,name:productTitle(product)}]).map(c=>c.id)}/></Suspense>
+   <Suspense fallback={<DefaultProductBack/>}><ProductBackLink categoryIds={categoryGroups([{...product,name:productTitle(product)}]).map(c=>c.id)} brandId={product.brandId}/></Suspense>
    <span>Detail Product</span>
    <button type="button" className="detail-header-button" aria-label="More actions, not available yet" disabled><DetailIcon name="more"/></button>
   </header>

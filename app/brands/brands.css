@@ -1,0 +1,22 @@
+.brands-screen{padding-bottom:0}
+.brands-content{padding-bottom:24px}
+.brands-summary{margin-bottom:12px}
+.brand-sections{display:grid;gap:16px}
+.brand-letter{font-size:14px;line-height:20px;color:#6b6b6b;font-weight:500;margin-bottom:8px}
+.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brand-card{min-width:0}
+.brand-card-inner{height:100%;min-height:148px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px;border:1px solid #f0f0f0;border-radius:12px;position:relative}
+.brand-card-logo{width:60px;height:60px;display:block;object-fit:contain;border-radius:8px;background:#f0f0f0}
+.brand-card-copy{min-width:0;width:100%;overflow-wrap:anywhere;padding-right:12px}
+.brand-card-copy h3{font-size:14px;line-height:20px;font-weight:500}
+.brand-card-copy p,.brand-card-copy span{font-size:12px;line-height:18px;color:#6b6b6b}
+.brand-card-copy p{margin-top:4px}
+.brand-card-inner>svg{position:absolute;right:12px;bottom:16px;color:#6b6b6b}
+.brand-card-inner:focus-visible{outline:2px solid #169953;outline-offset:2px}
+.brands-empty{padding:40px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;color:#6b6b6b}
+.brands-empty h3{font-size:16px;line-height:24px;color:#1b1b1b;font-weight:500}
+.brands-empty p{font-size:14px;line-height:21px}
+.brands-empty button{min-height:44px;padding:0 16px;color:#117a42;text-decoration:underline;font-size:14px}
+.brands-note{margin-top:24px}
+.brands-screen :is(a,button,input){scroll-margin-bottom:100px}
+@media(max-width:360px){.brand-grid{gap:10px}.brand-card-inner{padding:10px}}

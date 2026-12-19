@@ -70,3 +70,5 @@
 
 .category-entry-row{display:flex;justify-content:flex-end}
 .category-entry-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#117a42;font-size:12px;font-weight:500}
+
+.category-entry-row{gap:16px;flex-wrap:wrap}
