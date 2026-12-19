@@ -128,3 +128,7 @@ SCREEN 026 CI #17 failed on two ESLint errors (country-selector missing brace, u
 ## Expansion v2 — SCREEN 028 Password Changed
 
 Run #18 passed all 71 tests, lint, audits and production build; 026–027 confirmed. Shared AuthResult reused by Registration Complete and static /auth/password-changed. UiIcon success restores two exact original green paths from login-5.svg (7px stroke), replacing approximation without modifying design. Registration copy and destinations retained. Reset validates, clears fields and visibility, then router.replace to fixed result route. Result is explicitly a standalone demo; no proof of actual password verification, account access or change. Return to sign in only. Seven new tests and register audit; 112 remaining planned, 029 not implemented. Existing peer warnings unchanged. New CI and visual acceptance pending.
+
+## Expansion v2 — SCREEN 029 Social Login
+
+Run #19 passed 78 tests and build. Three source providers Google/Facebook/Apple linked from live Sign In and Sign Up. /auth/social/[provider] with validated mode, generic unsupported state, ProviderConsent, original logos, UiIcon, Auth CSS, local Continue demo state and shared AuthResult. Cancel/back fixed to original auth mode; guest link explicit. No provider login page, OAuth, credential collection, permission, account, token or persistence. Original auth preview behavior retained. Seven tests and audit update; 111 planned entries. No new dependencies or images. Current CI and browser visual QA pending; 030 not implemented.

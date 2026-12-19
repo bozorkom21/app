@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–028 added, 029–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–029 added, 030–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -578,7 +578,8 @@
       "interactions": "Open after valid local reset form, inspect labeled standalone result fixture, return to sign in",
       "tokenProfile": "auth",
       "acceptance": "Original two green paths and stroke; safe demo-only copy, fixed sign-in destination; no credential, account mutation or recovery authorization",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50452144533
     },
     {
       "id": "029",
@@ -589,12 +590,15 @@
       "kind": "page",
       "components": [
         "ProviderConsent",
-        "AuthShell"
+        "SocialEntry",
+        "AuthResult",
+        "UiIcon",
+        "SocialLoginModel"
       ],
-      "interactions": "Choose provider or cancel",
+      "interactions": "Open provider from live Sign In or Sign Up, continue local demo or cancel, unsupported provider fallback, return to original auth mode or browse as guest",
       "tokenProfile": "auth",
-      "acceptance": "Known provider only; no OAuth request or consent claim",
-      "status": "planned"
+      "acceptance": "Strict three-provider allowlist; fixed internal return routes, no raw unsupported ID displayed, no provider requests, credentials, consent grant, token or account; local result only",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "030",

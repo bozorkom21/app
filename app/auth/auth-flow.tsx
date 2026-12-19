@@ -7,6 +7,7 @@ import {CountrySelector} from "./country-selector";
 import {PasswordField} from "./password-field";
 import {AuthResult} from "./auth-result";
 import {RESET_PASSWORD_MIN} from "../shared/recovery-model";
+import {SOCIAL_PROVIDER_NAMES,socialProviderRoute,type SocialProvider} from "../shared/social-login-model";
 import { countries, defaultCountry, phoneError, type Country } from "./countries";
 import { AppleIcon, FacebookIcon, GoogleIcon, UiIcon } from "./icons";
 
@@ -19,11 +20,13 @@ function ErrorText({ id, children }: { id: string; children: string }) {
   return <p id={id} className="auth-error" role="alert"><UiIcon name="error" />{children}</p>;
 }
 
-function SocialButtons({ signin, onUnavailable }: { signin: boolean; onUnavailable: (provider: string) => void }) {
-  const providers = [{ name: "Google", Icon: GoogleIcon }, { name: "Facebook", Icon: FacebookIcon }, { name: "Apple", Icon: AppleIcon }];
-  return <><div className="auth-divider"><span>OR</span></div><div className="flex flex-col gap-2">{providers.map(({ name, Icon }) =>
-    <button key={name} type="button" className="auth-button auth-social" onClick={() => onUnavailable(name)}><Icon />{signin ? "Sign in" : "Sign up"} with {name}</button>
-  )}</div></>;
+function SocialButtons({signin,enabled,onUnavailable}:{signin:boolean;enabled:boolean;onUnavailable:(provider:string)=>void}){
+ const providers:{id:SocialProvider;Icon:typeof GoogleIcon}[]=[{id:"google",Icon:GoogleIcon},{id:"facebook",Icon:FacebookIcon},{id:"apple",Icon:AppleIcon}];
+ return <><div className="auth-divider"><span>OR</span></div><div className="flex flex-col gap-2">{providers.map(({id,Icon})=>{
+  const name=SOCIAL_PROVIDER_NAMES[id],href=socialProviderRoute(id,signin?"signin":"signup");
+  const label=(signin?"Sign in":"Sign up")+" with "+name;
+  return enabled&&href?<Link key={id} href={href} className="auth-button auth-social"><Icon/>{label}</Link>:<button key={id} type="button" className="auth-button auth-social" onClick={()=>onUnavailable(name)}><Icon/>{label}</button>;
+ })}</div></>;
 }
 
 export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: Initial; enableOtp?:boolean }) {
@@ -129,7 +132,7 @@ export function AuthFlow({ initial = "signup", enableOtp=false }: { initial?: In
             <button className="auth-button auth-primary auth-submit" type="submit" disabled={!formValid}>{signin ? "Sign in" : "Sign up"}</button>
           </form>
           {signin && enableOtp && <Link href="/auth/forgot-password" className="auth-forgot-link">Forgot password?</Link>}
-          <SocialButtons signin={signin} onUnavailable={provider => setNotice(provider + " authentication is not connected in this prototype.")} />
+          <SocialButtons signin={signin} enabled={enableOtp} onUnavailable={provider => setNotice(provider + " authentication is not connected in this prototype.")} />
           {notice && <p className="auth-notice" role="status">{notice}</p>}
           <p className="auth-demo-note">Prototype only. Use sample details; no account or SMS will be created.</p>
         </div>

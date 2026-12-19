@@ -19,9 +19,12 @@ for(const [i,s] of entries.entries()){
   if(s.route!=="/auth/reset-password"||s.status!=="implemented-ci-passed"||s.ciRun!==50451719032)throw Error("Reset password registration mismatch");
   await access("app/auth/reset-password/page.tsx");
  }else if(i===27){
-  if(s.route!=="/auth/password-changed"||s.status!=="implemented-ci-pending")throw Error("Password result registration mismatch");
+  if(s.route!=="/auth/password-changed"||s.status!=="implemented-ci-passed"||s.ciRun!==50452144533)throw Error("Password result registration mismatch");
   await access("app/auth/password-changed/page.tsx");
+ }else if(i===28){
+  if(s.route!=="/auth/social/[provider]"||s.status!=="implemented-ci-pending")throw Error("Social login registration mismatch");
+  await access("app/auth/social/[provider]/page.tsx");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–028 routes present, 112 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–029 routes present, 111 planned entries");
