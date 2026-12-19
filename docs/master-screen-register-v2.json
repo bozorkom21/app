@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–038 added, 039–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–039 added, 040–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -809,7 +809,8 @@
       "interactions": "Open native bottom sheet, choose one of five modes, Apply/Reset draft/Cancel, maintain filters and product navigation context",
       "tokenProfile": "catalog",
       "acceptance": "Stable ordering after exact scope/search/filter, default relevance preserved, unknown price last, no input mutation, allowlisted URL mode, native keyboard/focus, no fabricated popularity, ratings, sales or dates",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50459958173
     },
     {
       "id": "039",
@@ -819,12 +820,23 @@
       "route": "/new-arrivals",
       "kind": "page",
       "components": [
-        "ProductGrid"
+        "NewArrivalsModel",
+        "NewArrivalsFlow",
+        "ProductGrid",
+        "ProductCard",
+        "SearchField",
+        "FilterSheet",
+        "SortSheet",
+        "ShopImage",
+        "ShopIcon",
+        "BottomNav",
+        "Shared Demo Favorites",
+        "ProductBackLink"
       ],
-      "interactions": "Browse sample new arrivals",
+      "interactions": "Open from Home or Explore See All; browse deduplicated source collection; submit scoped search, apply filters/sort, toggle favorites; product details roundtrip",
       "tokenProfile": "catalog",
-      "acceptance": "No invented release timestamps",
-      "status": "planned"
+      "acceptance": "Only explicit source New Arrival sections, canonical product IDs, honest source-empty and filtered-empty states, exact counts, no release timestamps, no stock inference, URL context preserved",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "040",

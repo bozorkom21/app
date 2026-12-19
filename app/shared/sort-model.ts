@@ -26,7 +26,7 @@ export function sortProducts(products:readonly Product[],mode:SortMode,priceOf:(
 }
 // Decorate only existing internal result/product paths. Keep all other parameters, including filters.
 export function withSortMode(href:string,raw:unknown){
- if(!/^\/(?:search\/results|categories\/[a-z0-9-]+|product\/[a-z0-9-]+)(?:\?|$)/.test(href))return href;
+ if(!/^\/(?:search\/results|new-arrivals|categories\/[a-z0-9-]+|product\/[a-z0-9-]+)(?:\?|$)/.test(href))return href;
  const [path,query=""]=href.split("?"),params=new URLSearchParams(query);
  params.delete("sort");
  const mode=readSortMode(raw);

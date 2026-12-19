@@ -62,7 +62,7 @@ export function applyFilters(catalog:readonly Product[],f:FilterState,options:Fi
 }
 // Only decorate already-constructed internal result/product links; never navigate to user-provided URLs.
 export function withFilterToken(href:string,raw:unknown){
- if(!/^\/(?:search\/results|categories\/[a-z0-9-]+|product\/[a-z0-9-]+)(?:\?|$)/.test(href))return href;
+ if(!/^\/(?:search\/results|new-arrivals|categories\/[a-z0-9-]+|product\/[a-z0-9-]+)(?:\?|$)/.test(href))return href;
  const [path,query=""]=href.split("?"),params=new URLSearchParams(query);
  params.delete("f");
  if(typeof raw==="string"&&raw.length>0&&raw.length<=1024){

@@ -59,11 +59,16 @@ for(const [i,s] of entries.entries()){
   await access("app/shared/filter-model.ts");
   for(const path of ["app/search/results/search-results-flow.tsx","app/categories/[slug]/category-products-flow.tsx"]){if(!(await readFile(path,"utf8")).includes("<FilterSheet"))throw Error("Filter integration missing "+path);}
  }else if(i===37){
-  if(s.route!=="/search/results?q=Adidas#sort"||s.kind!=="sheet"||s.status!=="implemented-ci-pending")throw Error("Sort sheet registration mismatch");
+  if(s.route!=="/search/results?q=Adidas#sort"||s.kind!=="sheet"||s.status!=="implemented-ci-passed"||s.ciRun!==50459958173)throw Error("Sort sheet registration mismatch");
   await access("app/search/sort-sheet.tsx");
   await access("app/shared/sort-model.ts");
   for(const path of ["app/search/results/search-results-flow.tsx","app/categories/[slug]/category-products-flow.tsx"]){if(!(await readFile(path,"utf8")).includes("<SortSheet"))throw Error("Sort integration missing "+path);}
+ }else if(i===38){
+  if(s.route!=="/new-arrivals"||s.status!=="implemented-ci-pending")throw Error("New arrivals registration mismatch");
+  for(const path of ["app/new-arrivals/page.tsx","app/new-arrivals/data.ts","app/shared/new-arrivals-model.ts"])await access(path);
+  const flow=await readFile("app/new-arrivals/new-arrivals-flow.tsx","utf8");
+  for(const component of ["<CatalogProductGrid","<FilterSheet","<SortSheet"])if(!flow.includes(component))throw Error("New arrivals integration missing "+component);
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets present, 102 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039 route present, 101 planned entries");
