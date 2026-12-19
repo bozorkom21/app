@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–029 added, 030–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–030 added, 031–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -598,7 +598,8 @@
       "interactions": "Open provider from live Sign In or Sign Up, continue local demo or cancel, unsupported provider fallback, return to original auth mode or browse as guest",
       "tokenProfile": "auth",
       "acceptance": "Strict three-provider allowlist; fixed internal return routes, no raw unsupported ID displayed, no provider requests, credentials, consent grant, token or account; local result only",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50452540013
     },
     {
       "id": "030",
@@ -606,14 +607,19 @@
       "module": "Authentication",
       "priority": "P1",
       "route": "/auth/session-expired",
-      "kind": "dialog",
+      "kind": "fixture",
       "components": [
-        "SessionNotice"
+        "SessionNotice",
+        "AuthResult",
+        "UiIcon",
+        "SessionNoticeModel",
+        "Shared Demo Cart",
+        "Shared Demo Favorites"
       ],
-      "interactions": "Return to sign in or browse",
+      "interactions": "Open explicit local fixture from live Profile My account or direct route; return to sign in or continue as guest; read current cart quantity and favorites count",
       "tokenProfile": "auth",
-      "acceptance": "Demo state only and cart remains intact",
-      "status": "planned"
+      "acceptance": "Clearly labeled non-authenticated fixture; fixed internal links with keyboard focus; read-only cart/favorites summary; no session expiry, logout, token, middleware or mutation",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "031",

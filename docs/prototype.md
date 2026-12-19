@@ -132,3 +132,7 @@ Run #18 passed all 71 tests, lint, audits and production build; 026–027 confir
 ## Expansion v2 — SCREEN 029 Social Login
 
 Run #19 passed 78 tests and build. Three source providers Google/Facebook/Apple linked from live Sign In and Sign Up. /auth/social/[provider] with validated mode, generic unsupported state, ProviderConsent, original logos, UiIcon, Auth CSS, local Continue demo state and shared AuthResult. Cancel/back fixed to original auth mode; guest link explicit. No provider login page, OAuth, credential collection, permission, account, token or persistence. Original auth preview behavior retained. Seven tests and audit update; 111 planned entries. No new dependencies or images. Current CI and browser visual QA pending; 030 not implemented.
+
+## Expansion v2 — SCREEN 030 Session Expired / Authentication finale
+
+Run #20 passed 85 tests and build. /auth/session-expired is an opt-in standalone local fixture, linked from live Profile My account. Reuses AuthResult with optional illustration/details (default success preserved), UiIcon, Auth CSS, read-only useDemoCart and useDemoFavorites. Fixed Return to sign in and Continue as guest links; no writes, expiry timer, logout, token, middleware or actual account. Seven tests and register audit; 110 planned entries. See [Authentication module audit](authentication-module-audit-v2.md). New CI and browser QA pending, 031 not implemented.

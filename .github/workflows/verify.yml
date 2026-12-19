@@ -29,6 +29,7 @@ jobs:
       - run: npm run test:reset-password
       - run: npm run test:password-changed
       - run: npm run test:social-login
+      - run: npm run test:session-notice
       - run: npm run audit:expansion
       - run: npm run audit:design
       - run: npm run build

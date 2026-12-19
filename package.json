@@ -33,7 +33,8 @@
     "test:recovery": "node --test tests/demo-recovery.test.mjs",
     "test:reset-password": "node --test tests/demo-reset-password.test.mjs",
     "test:password-changed": "node --test tests/demo-password-changed.test.mjs",
-    "test:social-login": "node --test tests/demo-social-login.test.mjs"
+    "test:social-login": "node --test tests/demo-social-login.test.mjs",
+    "test:session-notice": "node --test tests/demo-session-notice.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
