@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–044 added, 045–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–045 added, 046–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -958,7 +958,8 @@
       "interactions": "Open product hash disclosure; expand catalog, documented variant and technical groups; inspect known source labels and unknown/empty rows; close with focus and query context preserved",
       "tokenProfile": "product",
       "acceptance": "Canonical title and brand, exact existing category membership and size guide, Courtblock selector colors only, explicit missing technical properties, no fabricated values or cart mutations, native keyboard disclosure, reduced motion",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50469329446
     },
     {
       "id": "045",
@@ -968,13 +969,21 @@
       "route": "/product/[id]/reviews",
       "kind": "page",
       "components": [
+        "ProductReviewModel",
+        "RatingSummary",
         "ReviewList",
-        "RatingSummary"
+        "ProductReviewsEntry",
+        "ProductDetails",
+        "ProductBackLink",
+        "ReviewModel",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Filter and browse sample reviews",
+      "interactions": "Open product reviews from actual Product Details; read original aggregate or unknown state separately from available texts; filter only documented text ratings; return with validated product context",
       "tokenProfile": "product",
-      "acceptance": "No verified purchase claim; sample data labeled",
-      "status": "planned"
+      "acceptance": "Static known catalog IDs and unknown-ID notFound, Courtblock 4.7/69 source aggregate only, zero supplied published texts, other aggregate unknown; fictional Add Review draft excluded, no invented review distribution, identity, dates, media or purchase verification",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "046",

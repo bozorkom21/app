@@ -2,6 +2,8 @@ import Link from "next/link";
 import {Suspense} from "react";
 import {DefaultProductBack,ProductBackLink} from "./product-back-link";
 import {GalleryEntry} from "./gallery-entry";
+import {ProductReviewsEntry} from "./product-reviews-entry";
+import {productReviewEvidence} from "./product-review-data";
 import {arrivalProducts} from "../new-arrivals/data";
 import {categoryGroups} from "../shared/category-model";
 import type {Product} from "../home/data";
@@ -15,9 +17,9 @@ import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean}){
+export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean}){
  const isOriginal=product.id===courtId;
- const title=productTitle(product);
+ const title=productTitle(product),aggregate=productReviewEvidence(product.id).aggregate;
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
   <header className="detail-header px-4">
    <Suspense fallback={<DefaultProductBack/>}><ProductBackLink categoryIds={categoryGroups([{...product,name:productTitle(product)}]).map(c=>c.id)} brandId={product.brandId} arrivalMember={arrivalProducts.some(p=>p.id===product.id)}/></Suspense>
@@ -41,8 +43,9 @@ export function ProductDetails({product,recommendations,initialCartOpen=false,ga
    {galleryEnabled&&<div className="px-4"><Suspense fallback={<span className="detail-gallery-entry">View photo gallery</span>}><GalleryEntry id={product.id}/></Suspense></div>}
    <section className="detail-info px-4" aria-labelledby="product-title">
     <div className="detail-info-top"><div><p className="detail-brand">{product.brand}</p><h1 id="product-title">{title}</h1><p className="detail-price">{product.price}</p></div><DetailFavorite product={product}/></div>
-    {isOriginal&&<div className="detail-stats"><span>5 Pair Left</span><span>Sold 50</span><span className="detail-review"><span aria-hidden="true">★</span> 4.7 (69 Reviews)</span></div>}
+    {isOriginal&&<div className="detail-stats"><span>5 Pair Left</span><span>Sold 50</span><span className="detail-review">{reviewsEnabled&&aggregate?<Suspense fallback={<span>Rating: {aggregate.rating.toFixed(1)} ({aggregate.count} Reviews)</span>}><ProductReviewsEntry id={product.id} aggregate={aggregate}/></Suspense>:aggregate?<><span aria-hidden="true">★</span> {aggregate.rating.toFixed(1)} ({aggregate.count} Reviews)</>:null}</span></div>}
     {isOriginal&&<Link href="/review" className="inline-flex min-h-11 items-center gap-1 text-sm text-[#117a42] underline">Try review demo <ShopIcon name="chevron" size={10}/></Link>}
+    {reviewsEnabled&&!aggregate&&<Suspense fallback={<span className="product-reviews-entry">View product reviews</span>}><ProductReviewsEntry id={product.id} aggregate={null}/></Suspense>}
     <p className="detail-note">Demo product · price{isOriginal?", stock and ratings":""} from the supplied design.</p>
    </section>
    {isOriginal&&<section className="detail-seller mx-4" aria-label="Store card from original design">
