@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import type {Product} from "../home/data";
-import {ShopImage} from "../home/components/shop-image";
+import {CartPhoto} from "./cart-photo";
 import {ShopIcon} from "../home/components/shop-icons";
 import {lineKey,isSelected,remainingQuantity,cartQuantity,lineTotalCents,selectedTotalCents,formatMoney,setCartQuantity,setCartSelected,selectAllCart,removeCartLine,type CartState,type CartLine} from "../shared/cart-model";
 import {useDemoCart,changeDemoQuantity,changeDemoSelection,changeDemoSelectAll,deleteDemoCartLine} from "../shared/use-demo-cart";
@@ -14,13 +14,6 @@ const fixture:CartState=[
  {productId:"nb-237",color:"Brown",size:42,quantity:1,selected:false},
  {productId:"vans-knu",color:"Army",size:42,quantity:1,selected:false},
 ];
-const thumb:Partial<Record<CartLine["productId"],number>>={"piero-sneakers":0,spencer:1,"nb-237":2,"vans-knu":3};
-function CartPhoto({line,product,large=false}:{line:CartLine;product:Product;large?:boolean}){
- const index=thumb[line.productId];
- if(large&&line.productId==="nb-237")return <ShopImage group="cart" name="delete-nb" width={270} height={140} variants={[270,540,810]} sizes="270px" alt={product.name} className="cart-delete-photo"/>;
- if(index!==undefined)return <ShopImage group="cart" name={"thumb-"+index} width={100} height={100} variants={[100,200,300]} sizes={large?"100px":"100px"} alt={product.name} className={large?"cart-delete-photo":"cart-thumb"}/>;
- return <ShopImage group={product.assetGroup} name={"product-"+product.asset} width={172} height={164} variants={[172,344,516]} sizes={large?"172px":"100px"} alt={product.name} className={large?"cart-delete-photo":"cart-thumb"}/>;
-}
 function TrashIcon(){return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6M14 10v6"/></svg>;}
 export function CartFlow({products,preview}:{products:readonly Product[];preview?:CartPreview}){
  const saved=useDemoCart();
@@ -71,7 +64,7 @@ export function CartFlow({products,preview}:{products:readonly Product[];preview
     })}</div></>:<section className="cart-empty"><ShopIcon name="bag" size={48}/><h2>Your cart is empty</h2><p>Add a product from the demo catalog.</p><Link href="/explore">Explore shoes</Link></section>}
    <p className="cart-note" role="status">{notice}</p>
   </main>
-  <footer className="cart-footer"><div className="cart-total"><span>Total price</span><strong aria-live="polite">{formatMoney(selectedTotalCents(cart))}</strong></div><button type="button" disabled>Checkout</button><p>Demo only · checkout not connected.</p></footer>
+  <footer className="cart-footer"><div className="cart-total"><span>Total price</span><strong aria-live="polite">{formatMoney(selectedTotalCents(cart))}</strong></div>{!preview&&someSelected?<Link className="cart-checkout-link" href="/checkout">Checkout</Link>:<button type="button" disabled>Checkout</button>}<p>{preview?"Isolated design preview. Open the live cart to continue.":someSelected?"Demo only · no real order or payment.":"Select products to continue."}</p></footer>
   <dialog ref={dialog} className="cart-remove-sheet" aria-labelledby="remove-heading" aria-describedby="remove-description" onClose={()=>{setPending(null);const el=returnFocus.current;if(el?.isConnected)el.focus();else header.current?.focus();}}>
    {pendingLine&&pendingProduct&&<><div className="cart-handle" aria-hidden="true"/><div className="cart-remove-art"><CartPhoto line={pendingLine} product={pendingProduct} large/></div><h2 id="remove-heading">Want to remove this product from your cart?</h2><p id="remove-description">Confirm before removing this item from your cart permanently.</p><div className="cart-remove-actions"><button type="button" onClick={dismiss}>No</button><button type="button" onClick={confirm}>Delete</button></div></>}
   </dialog>

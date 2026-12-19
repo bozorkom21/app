@@ -54,3 +54,5 @@ html:has(.cart-remove-sheet[open]){overflow:hidden}
 .cart-remove-actions button:last-child{background:#c52629;color:white;border-color:#c52629}
 .cart-screen :is(a,button,input):focus-visible{outline:2px solid #169953;outline-offset:2px}
 @media(max-width:360px){.cart-item{grid-template-columns:20px 80px minmax(0,1fr)}.cart-thumb{width:80px;height:80px}.cart-stepper button{min-width:28px}}
+
+.cart-checkout-link{display:grid;place-items:center;width:100%;min-height:48px;border-radius:12px;background:#1b1b1b;color:white;font-size:16px;font-weight:500}

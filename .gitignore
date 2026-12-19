@@ -54,3 +54,5 @@ next-env.d.ts
 /public/generated/wishlist/
 
 /public/generated/cart/
+
+/public/generated/checkout/
