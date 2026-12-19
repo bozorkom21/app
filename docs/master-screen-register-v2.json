@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–042 added, 043–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–043 added, 044–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -910,7 +910,8 @@
       "interactions": "Open full-screen #zoom; continuous pinch, double tap 1x/2x, bounded drag, keyboard arrows and +/-/0, button steps and Reset; Escape/close return with context",
       "tokenProfile": "product",
       "acceptance": "Contained original aspect ratio, 1–3x finite clamp, per-axis pan limits, anchored pinch, pointer cancellation, accessible non-gesture alternatives, hash state and fixed validated context, no inferred image details",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50463353304
     },
     {
       "id": "043",
@@ -920,12 +921,19 @@
       "route": "/product/[id]#size-guide",
       "kind": "sheet",
       "components": [
-        "SizeGuide"
+        "SizeGuideModel",
+        "SizeGuideSheet",
+        "ProductDetails",
+        "PurchaseActions",
+        "CartModel",
+        "FilterModel",
+        "ShopIcon",
+        "DetailIcon"
       ],
-      "interactions": "Read size chart or close",
+      "interactions": "Open read-only guide from actual product or current Add to Cart; view documented size labels, disabled source option or unknown state; read foot measurement steps and close with focus and purchase draft retained",
       "tokenProfile": "product",
-      "acceptance": "Unknown conversions labeled unavailable; no fabricated measurements",
-      "status": "planned"
+      "acceptance": "Exact existing product size evidence, separate selector/cart-example/unknown states, no conversion or fit inference, no cart mutation, native dialog, fixed product hash and query preservation, safe area and reduced motion",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "044",

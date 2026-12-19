@@ -1,0 +1,27 @@
+.size-guide-entry-wrap{margin-top:24px}
+.size-guide-entry{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:1px solid #dedede;border-radius:12px;padding:0 12px;font-size:14px;font-weight:500;text-align:left}
+.size-guide-entry span{flex:1}
+.add-cart-size-guide{display:flex;align-items:center;gap:6px;min-height:44px;color:#117a42;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.size-guide-sheet{max-height:min(90dvh,760px)}
+.size-guide-header{flex:none;padding:10px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));border-bottom:1px solid #f0f0f0}
+.size-guide-handle{width:32px;height:4px;background:#dedede;border-radius:4px;margin:0 auto 8px}
+.size-guide-title{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px}
+.size-guide-title h2{text-align:center;font-size:18px;font-weight:500;line-height:24px}
+.size-guide-back{width:44px;height:44px;display:grid;place-items:center}
+.size-guide-header p{color:#6b6b6b;font-size:13px;line-height:19px;overflow-wrap:anywhere;text-align:center}
+.size-guide-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.size-guide-body section{padding:16px 0;border-bottom:1px solid #f0f0f0}
+.size-guide-body section:last-child{border-bottom:0}
+.size-guide-body h3{font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
+.size-guide-body p,.size-guide-body li,.size-guide-empty span{font-size:14px;line-height:21px;color:#1b1b1b}
+.size-guide-labels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}
+.size-guide-labels li{min-width:44px;min-height:36px;display:grid;place-items:center;border:1px solid #dedede;border-radius:18px;padding:0 8px;font-weight:500}
+.size-guide-body .size-guide-note,.size-guide-body .size-guide-disabled,.size-guide-empty span{font-size:12px;line-height:18px;color:#6b6b6b}
+.size-guide-note{margin-top:8px}
+.size-guide-empty{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;background:#f6f6f6;border-radius:12px;padding:20px 12px}
+.size-guide-empty p{font-weight:500}
+.size-guide-steps{list-style:decimal;padding-inline-start:22px;margin:0;display:grid;gap:8px}
+.size-guide-limit p{color:#6b6b6b}
+.size-guide-footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.size-guide-entry:focus-visible,.add-cart-size-guide:focus-visible,.size-guide-sheet button:focus-visible{outline:2px solid #169953;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.size-guide-sheet,.size-guide-sheet *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

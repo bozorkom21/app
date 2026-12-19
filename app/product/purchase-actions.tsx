@@ -6,7 +6,9 @@ import {ShopImage} from "../home/components/shop-image";
 import {ShopIcon} from "../home/components/shop-icons";
 import {CART_PRODUCT_ID,CART_COLORS,CART_SIZES,DEMO_QUANTITY_LIMIT,cartQuantity,remainingQuantity,formatCartTotal,type CartColor,type CartSize} from "../shared/cart-model";
 import {addDemoCartLine,useDemoCart} from "../shared/use-demo-cart";
-export function PurchaseActions({product,initialOpen=false}:{product:Product;initialOpen?:boolean}){
+import {SizeGuideSheet,type SizeGuideHandle} from "./size-guide-sheet";
+import type {SizeGuide} from "../shared/size-guide-model";
+export function PurchaseActions({product,initialOpen=false,sizeGuide,title}:{product:Product;initialOpen?:boolean;sizeGuide?:SizeGuide;title?:string}){
  const supported=product.id===CART_PRODUCT_ID;
  const cart=useDemoCart(),count=cartQuantity(cart),remaining=remainingQuantity(cart);
  const [color,setColor]=useState<CartColor>("Black");
@@ -14,7 +16,7 @@ export function PurchaseActions({product,initialOpen=false}:{product:Product;ini
  const [requested,setRequested]=useState(initialOpen?3:1);
  const [notice,setNotice]=useState("");
  const [error,setError]=useState("");
- const sheet=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null);
+ const sheet=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),guideRef=useRef<SizeGuideHandle>(null);
  const quantity=Math.min(requested,remaining);
  useEffect(()=>{if(initialOpen&&supported&&sheet.current&&!sheet.current.open)sheet.current.showModal();},[initialOpen,supported]);
  function open(){setColor("Black");setSize(42);setRequested(1);setNotice("");setError("");sheet.current?.showModal();}
@@ -25,6 +27,7 @@ export function PurchaseActions({product,initialOpen=false}:{product:Product;ini
   setNotice("Added "+quantity+" to demo cart. "+(result.persisted?"Saved for this tab session.":"Storage unavailable; saved in memory only."));close();
  }
  return <>
+  {sizeGuide&&<SizeGuideSheet guide={sizeGuide} title={title??product.name} openRef={guideRef}/>}
   <footer className="detail-footer" aria-label="Demo purchase actions">
    <Link href={"/message/context/product/"+product.id} className="detail-chat" aria-label="Open product message demo, seller not verified"><ShopIcon name="message" size={20}/></Link>
    <button ref={trigger} type="button" className="detail-add" disabled={!supported} aria-haspopup={supported?"dialog":undefined} onClick={open}>Add to cart</button>
@@ -38,7 +41,7 @@ export function PurchaseActions({product,initialOpen=false}:{product:Product;ini
     <div className="add-cart-photo"><ShopImage group="product" name="court-hero" width={308} height={132} variants={[308,616,924]} sizes="(max-width:360px) calc(100vw - 64px), 308px" alt="Original Courtblock product photograph" className="add-cart-image"/></div>
     <div className="add-cart-price-row"><strong>{product.price}</strong><span aria-label="Sample stock from design: 5">Stock: 5</span></div>
     <fieldset className="add-cart-field"><legend>Color</legend><div className="add-cart-options">{CART_COLORS.map(c=><label key={c} className="add-cart-option"><input type="radio" name="cart-color" value={c} checked={color===c} onChange={()=>setColor(c)}/><span>{c}</span></label>)}</div></fieldset>
-    <fieldset className="add-cart-field"><legend>Size</legend><div className="add-cart-options add-cart-sizes">{CART_SIZES.map(s=><label key={s} className="add-cart-option"><input type="radio" name="cart-size" value={s} disabled={s===39} checked={size===s} onChange={()=>setSize(s)}/><span>{s}</span></label>)}</div></fieldset>
+    <fieldset className="add-cart-field"><legend>Size</legend>{sizeGuide&&<button type="button" className="add-cart-size-guide" aria-haspopup="dialog" onClick={e=>guideRef.current?.open(e.currentTarget)}>Size guide<ShopIcon name="ruler" size={16}/></button>}<div className="add-cart-options add-cart-sizes">{CART_SIZES.map(s=><label key={s} className="add-cart-option"><input type="radio" name="cart-size" value={s} disabled={s===39} checked={size===s} onChange={()=>setSize(s)}/><span>{s}</span></label>)}</div></fieldset>
     <section className="add-cart-field" aria-labelledby="quantity-label"><h3 id="quantity-label">Quantity</h3><div className="add-cart-stepper">
      <button type="button" aria-label="Decrease quantity" disabled={quantity<=1} onClick={()=>setRequested(quantity-1)}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M3.75 9H14.25"/></svg></button>
      <output aria-live="polite" aria-label="Selected quantity">{quantity}</output>

@@ -7,12 +7,13 @@ import {categoryGroups} from "../shared/category-model";
 import type {Product} from "../home/data";
 import {ShopImage} from "../home/components/shop-image";
 import {PurchaseActions} from "./purchase-actions";
+import {productSizeGuide} from "./size-guide-data";
 import {DetailIcon} from "./icons";
 import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean}){
+export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean}){
  const isOriginal=product.id===courtId;
  const title=productTitle(product);
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
@@ -53,6 +54,6 @@ export function ProductDetails({product,recommendations,initialCartOpen=false,ga
    </section>
    {recommendations.length>0&&<section className="detail-recommendations px-4" aria-labelledby="recommendations-title"><h2 id="recommendations-title">You might like this</h2><DetailRecommendations products={recommendations}/></section>}
   </main>
-  <PurchaseActions key={product.id} product={product} initialOpen={initialCartOpen}/>
+  <PurchaseActions key={product.id} product={product} initialOpen={initialCartOpen} sizeGuide={sizeGuideEnabled?productSizeGuide(product.id):undefined} title={title}/>
  </div>;
 }
