@@ -8,8 +8,9 @@ import {CART_PRODUCT_ID,CART_COLORS,CART_SIZES,DEMO_QUANTITY_LIMIT,cartQuantity,
 import {addDemoCartLine,useDemoCart} from "../shared/use-demo-cart";
 import {SizeGuideSheet,type SizeGuideHandle} from "./size-guide-sheet";
 import type {SizeGuide} from "../shared/size-guide-model";
-export function PurchaseActions({product,initialOpen=false,sizeGuide,title}:{product:Product;initialOpen?:boolean;sizeGuide?:SizeGuide;title?:string}){
- const supported=product.id===CART_PRODUCT_ID;
+import {canDemoPurchase,type AvailabilityState} from "../shared/availability-model";
+export function PurchaseActions({product,initialOpen=false,sizeGuide,title,availability="standard"}:{product:Product;initialOpen?:boolean;sizeGuide?:SizeGuide;title?:string;availability?:AvailabilityState}){
+ const supported=canDemoPurchase(product.id,CART_PRODUCT_ID,availability);
  const cart=useDemoCart(),count=cartQuantity(cart),remaining=remainingQuantity(cart);
  const [color,setColor]=useState<CartColor>("Black");
  const [size,setSize]=useState<CartSize>(42);
@@ -19,20 +20,21 @@ export function PurchaseActions({product,initialOpen=false,sizeGuide,title}:{pro
  const sheet=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),guideRef=useRef<SizeGuideHandle>(null);
  const quantity=Math.min(requested,remaining);
  useEffect(()=>{if(initialOpen&&supported&&sheet.current&&!sheet.current.open)sheet.current.showModal();},[initialOpen,supported]);
- function open(){setColor("Black");setSize(42);setRequested(1);setNotice("");setError("");sheet.current?.showModal();}
+ function open(){if(!supported)return;setColor("Black");setSize(42);setRequested(1);setNotice("");setError("");sheet.current?.showModal();}
  function close(){sheet.current?.close();}
  function confirm(){
+  if(!supported||!sheet.current?.open||quantity<=0)return;
   const result=addDemoCartLine({productId:CART_PRODUCT_ID,color,size,quantity});
   if(!result.ok){setError("Demo quantity limit reached. No item added.");return;}
   setNotice("Added "+quantity+" to demo cart. "+(result.persisted?"Saved for this tab session.":"Storage unavailable; saved in memory only."));close();
  }
  return <>
   {sizeGuide&&<SizeGuideSheet guide={sizeGuide} title={title??product.name} openRef={guideRef}/>}
-  <footer className="detail-footer" aria-label="Demo purchase actions">
+  <footer className="detail-footer" data-availability={availability} aria-label="Demo purchase actions">
    <Link href={"/message/context/product/"+product.id} className="detail-chat" aria-label="Open product message demo, seller not verified"><ShopIcon name="message" size={20}/></Link>
-   <button ref={trigger} type="button" className="detail-add" disabled={!supported} aria-haspopup={supported?"dialog":undefined} onClick={open}>Add to cart</button>
+   <button ref={trigger} type="button" className="detail-add" disabled={!supported} aria-haspopup={supported?"dialog":undefined} onClick={open}>{availability==="unavailable"?"Unavailable":"Add to cart"}</button>
    <button type="button" className="detail-checkout" disabled>Checkout</button>
-   <p role="status">{notice||(supported?"Demo cart · "+count+" items · no real purchase.":"No variant data supplied for this product. Purchasing is disabled.")} {count>0&&<Link href="/cart" className="underline">View cart</Link>}</p>
+   <p role="status">{notice||(availability==="unavailable"?"Demo unavailable state · purchasing disabled · existing cart unchanged.":supported?"Demo cart · "+count+" items · no real purchase.":"No variant data supplied for this product. Purchasing is disabled.")} {count>0&&<Link href="/cart" className="underline">View cart</Link>}</p>
   </footer>
   {supported&&<dialog ref={sheet} className="add-cart-sheet" aria-labelledby="add-cart-heading" aria-describedby="add-cart-note" onClose={()=>trigger.current?.focus()} onClick={e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)close();}}>
    <div className="add-cart-scroll">

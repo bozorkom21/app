@@ -3,6 +3,8 @@ import {Suspense} from "react";
 import {DefaultProductBack,ProductBackLink} from "./product-back-link";
 import {GalleryEntry} from "./gallery-entry";
 import {ShareSheet} from "./share-sheet";
+import {AvailabilityNotice} from "./availability-notice";
+import type {AvailabilityState} from "../shared/availability-model";
 import {productGalleryPath} from "./gallery-context";
 import {galleryImages} from "../shared/product-gallery-model";
 import {ProductReviewsEntry} from "./product-reviews-entry";
@@ -20,8 +22,8 @@ import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
-export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false,shareEnabled=false}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean;shareEnabled?:boolean}){
- const isOriginal=product.id===courtId;
+export function ProductDetails({product,recommendations,initialCartOpen=false,galleryEnabled=false,sizeGuideEnabled=false,specificationsEnabled=false,reviewsEnabled=false,shareEnabled=false,availability="standard",alternatives=[]}:{product:Product;recommendations:readonly Product[];initialCartOpen?:boolean;galleryEnabled?:boolean;sizeGuideEnabled?:boolean;specificationsEnabled?:boolean;reviewsEnabled?:boolean;shareEnabled?:boolean;availability?:AvailabilityState;alternatives?:readonly Product[]}){
+ const isOriginal=product.id===courtId,unavailable=availability==="unavailable";
  const title=productTitle(product),aggregate=productReviewEvidence(product.id).aggregate;
  return <div className="shop-screen detail-screen mx-auto flex w-full flex-col bg-white text-drops-splash">
   <header className="detail-header px-4">
@@ -46,10 +48,10 @@ export function ProductDetails({product,recommendations,initialCartOpen=false,ga
    {galleryEnabled&&<div className="px-4"><Suspense fallback={<span className="detail-gallery-entry">View photo gallery</span>}><GalleryEntry id={product.id}/></Suspense></div>}
    <section className="detail-info px-4" aria-labelledby="product-title">
     <div className="detail-info-top"><div><p className="detail-brand">{product.brand}</p><h1 id="product-title">{title}</h1><p className="detail-price">{product.price}</p></div><DetailFavorite product={product}/></div>
-    {isOriginal&&<div className="detail-stats"><span>5 Pair Left</span><span>Sold 50</span><span className="detail-review">{reviewsEnabled&&aggregate?<Suspense fallback={<span>Rating: {aggregate.rating.toFixed(1)} ({aggregate.count} Reviews)</span>}><ProductReviewsEntry id={product.id} aggregate={aggregate}/></Suspense>:aggregate?<><span aria-hidden="true">★</span> {aggregate.rating.toFixed(1)} ({aggregate.count} Reviews)</>:null}</span></div>}
+    {isOriginal&&<div className="detail-stats">{!unavailable&&<><span>5 Pair Left</span><span>Sold 50</span></>}<span className="detail-review">{reviewsEnabled&&aggregate?<Suspense fallback={<span>Rating: {aggregate.rating.toFixed(1)} ({aggregate.count} Reviews)</span>}><ProductReviewsEntry id={product.id} aggregate={aggregate}/></Suspense>:aggregate?<><span aria-hidden="true">★</span> {aggregate.rating.toFixed(1)} ({aggregate.count} Reviews)</>:null}</span></div>}
     {isOriginal&&<Link href="/review" className="inline-flex min-h-11 items-center gap-1 text-sm text-[#117a42] underline">Try review demo <ShopIcon name="chevron" size={10}/></Link>}
     {reviewsEnabled&&!aggregate&&<Suspense fallback={<span className="product-reviews-entry">View product reviews</span>}><ProductReviewsEntry id={product.id} aggregate={null}/></Suspense>}
-    <p className="detail-note">Demo product · price{isOriginal?", stock and ratings":""} from the supplied design.</p>
+    <p className="detail-note">Demo product · price{isOriginal?(unavailable?", ratings":", stock and ratings"):""} from the supplied design.</p>
    </section>
    {isOriginal&&<section className="detail-seller mx-4" aria-label="Store card from original design">
      <ShopImage name="brand-1" width={48} height={48} variants={[60,120,180]} sizes="48px" className="detail-store-logo"/>
@@ -61,8 +63,9 @@ export function ProductDetails({product,recommendations,initialCartOpen=false,ga
     {isOriginal?<><p className="detail-placeholder-label">Placeholder text from the original design</p><p>{sampleDescription}</p></>:<p>No detailed description or specifications were provided for this product.</p>}
    </section>
    {specificationsEnabled&&<SpecificationList specification={productSpecification(product)}/>}
-   {recommendations.length>0&&<section className="detail-recommendations px-4" aria-labelledby="recommendations-title"><h2 id="recommendations-title">You might like this</h2><DetailRecommendations products={recommendations}/></section>}
+   {unavailable&&<Suspense fallback={<p className="px-4" role="status">Loading related catalog products…</p>}><AvailabilityNotice alternatives={alternatives}/></Suspense>}
+   {!unavailable&&recommendations.length>0&&<section className="detail-recommendations px-4" aria-labelledby="recommendations-title"><h2 id="recommendations-title">You might like this</h2><DetailRecommendations products={recommendations}/></section>}
   </main>
-  <PurchaseActions key={product.id} product={product} initialOpen={initialCartOpen} sizeGuide={sizeGuideEnabled?productSizeGuide(product.id):undefined} title={title}/>
+  <PurchaseActions key={product.id+":"+availability} product={product} availability={availability} initialOpen={initialCartOpen} sizeGuide={sizeGuideEnabled?productSizeGuide(product.id):undefined} title={title}/>
  </div>;
 }

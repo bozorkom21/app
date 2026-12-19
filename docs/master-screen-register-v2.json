@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–048 added, 049–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–049 added, 050–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -1060,7 +1060,8 @@
       "interactions": "Open native hash sheet; copy clean product link or explicitly invoke device sharing; distinguish success/cancel/error/unsupported, manual selection fallback and safe close with context",
       "tokenProfile": "product",
       "acceptance": "Runtime HTTP(S) origin and canonical known product path only, no search/filter/sort/history/tracking or personal parameters, source title only, explicit actions, verified clipboard result, native dialog focus and unchanged local query",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50475243984
     },
     {
       "id": "049",
@@ -1070,12 +1071,25 @@
       "route": "/product/[id]?state=unavailable",
       "kind": "state",
       "components": [
-        "AvailabilityNotice"
+        "AvailabilityModel",
+        "AvailabilityNotice",
+        "ProductDetails",
+        "PurchaseActions",
+        "CartModel",
+        "CatalogProductGrid",
+        "ProductCard",
+        "CategoryModel",
+        "BrandModel",
+        "ProductBackLink",
+        "ShopImage",
+        "ShopIcon",
+        "DetailIcon",
+        "Shared Demo Favorites"
       ],
-      "interactions": "Browse alternatives",
+      "interactions": "Open explicit unavailable fixture; block purchase and modal confirmation; browse related canonical products or empty state; preserve same-product and catalog context",
       "tokenProfile": "product",
-      "acceptance": "Fixture only; purchase action disabled without stock claim",
-      "status": "planned"
+      "acceptance": "URL-only demo, no real inventory or reason claims; existing cart unchanged, no purchase sheet in unavailable state, documented brand/category alternatives scoped to original directory when valid, no inherited fixture on other products or share payload",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "050",

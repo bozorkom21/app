@@ -109,11 +109,16 @@ for(const [i,s] of entries.entries()){
   const page=await readFile("app/product/[id]/reviews/[reviewId]/media/page.tsx","utf8"),data=await readFile("app/product/review-media-data.ts","utf8");
   if(!page.includes("resolveReviewDetail")||page.includes("generateStaticParams")||!data.includes("publishedMedia:readonly ReviewMediaCollection[]=[]"))throw Error("Review media source integrity mismatch");
  }else if(i===47){
-  if(s.route!=="/product/[id]#share"||s.kind!=="sheet"||s.status!=="implemented-ci-pending")throw Error("Product share registration mismatch");
+  if(s.route!=="/product/[id]#share"||s.kind!=="sheet"||s.status!=="implemented-ci-passed"||s.ciRun!==50475243984)throw Error("Product share registration mismatch");
   for(const path of ["app/shared/share-model.ts","app/product/share-sheet.tsx","app/product/share.css"])await access(path);
   const detail=await readFile("app/product/product-details.tsx","utf8");
   if(!detail.includes("<ShareSheet")||!detail.includes("new URLSearchParams()"))throw Error("Product share integration missing");
+ }else if(i===48){
+  if(s.route!=="/product/[id]?state=unavailable"||s.kind!=="state"||s.status!=="implemented-ci-pending")throw Error("Product unavailable registration mismatch");
+  for(const path of ["app/shared/availability-model.ts","app/product/availability-data.ts","app/product/availability-notice.tsx","app/product/availability.css"])await access(path);
+  const page=await readFile("app/product/[id]/page.tsx","utf8"),actions=await readFile("app/product/purchase-actions.tsx","utf8");
+  if(!page.includes("readAvailability(query.state)")||!actions.includes("canDemoPurchase"))throw Error("Availability integration missing");
  }else if(s.status!=="planned")throw Error("Unexpected expansion status "+s.id);
 }
 if(new Set(entries.slice(0,24).map(s=>s.sourceSha)).size!==23)throw Error("Original uniqueness mismatch");
-console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039–041 routes and 042 state, 043 sheet and 044 state and 045–047 routes and 048 sheet present, 92 planned entries");
+console.log("Expansion audit: 140 sequential entries, 24 preserved SVG hashes, 025–032 routes, 033 state and 034–036 routes and 037–038 sheets and 039–041 routes and 042 state, 043 sheet and 044 state and 045–047 routes and 048 sheet and 049 state present, 91 planned entries");

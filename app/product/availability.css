@@ -1,0 +1,17 @@
+.availability-section{margin-top:24px;display:flex;flex-direction:column;gap:20px}
+.availability-notice{display:flex;align-items:flex-start;gap:12px;border:1px solid #dedede;background:#f6f6f6;border-radius:12px;padding:16px}
+.availability-notice>svg{flex:none;margin-top:4px;color:#6b6b6b}
+.availability-notice>div{min-width:0}
+.availability-kicker{font-size:12px;line-height:18px;color:#6b6b6b;font-weight:500}
+.availability-notice h2{font-size:18px;line-height:26px;font-weight:500;margin:4px 0 8px}
+.availability-notice p:not(.availability-kicker),.availability-caption,.availability-empty p{font-size:13px;line-height:19px;color:#6b6b6b;overflow-wrap:anywhere}
+.availability-related{display:flex;flex-direction:column;gap:10px}
+.availability-related h2{font-size:16px;line-height:24px;font-weight:500}
+.availability-count{font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.availability-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#f6f6f6;border-radius:12px;padding:24px 16px}
+.availability-empty h3{font-size:14px;line-height:21px;font-weight:500}
+.availability-browse{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dedede;border-radius:12px;min-height:48px;font-size:14px;font-weight:500}
+.availability-browse:focus-visible,.availability-section button:focus-visible,.availability-section a:focus-visible{outline:2px solid #169953;outline-offset:2px}
+.detail-footer[data-availability=unavailable] button:disabled{background:#f6f6f6;color:#6b6b6b;border:1px solid #dedede;cursor:not-allowed}
+.detail-footer[data-availability=unavailable]{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.availability-section,.availability-section *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

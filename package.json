@@ -52,7 +52,8 @@
     "test:product-reviews": "node --test tests/demo-product-reviews.test.mjs",
     "test:review-details": "node --test tests/demo-review-details.test.mjs",
     "test:review-media": "node --test tests/demo-review-media.test.mjs",
-    "test:product-share": "node --test tests/demo-product-share.test.mjs"
+    "test:product-share": "node --test tests/demo-product-share.test.mjs",
+    "test:product-unavailable": "node --test tests/demo-product-unavailable.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
