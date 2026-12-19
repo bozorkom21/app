@@ -5,7 +5,7 @@
     "width": 393,
     "height": 852
   },
-  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–039 added, 040–140 planned",
+  "scope": "Buyer prototype only; 140 design entries, not 140 URLs; 24 baseline files (23 distinct blobs); 025–040 added, 041–140 planned",
   "tokens": {
     "base": {
       "viewport": "393 x 852 CSS px reference; max-width 430; test 320/360/393/430",
@@ -836,7 +836,8 @@
       "interactions": "Open from Home or Explore See All; browse deduplicated source collection; submit scoped search, apply filters/sort, toggle favorites; product details roundtrip",
       "tokenProfile": "catalog",
       "acceptance": "Only explicit source New Arrival sections, canonical product IDs, honest source-empty and filtered-empty states, exact counts, no release timestamps, no stock inference, URL context preserved",
-      "status": "implemented-ci-pending"
+      "status": "implemented-ci-passed",
+      "ciRun": 50460829394
     },
     {
       "id": "040",
@@ -846,13 +847,24 @@
       "route": "/recently-viewed",
       "kind": "page",
       "components": [
-        "ProductGrid",
-        "EmptyState"
+        "RecentlyViewedModel",
+        "RecentlyViewedFlow",
+        "ProductViewRecorder",
+        "CatalogProductGrid",
+        "ProductCard",
+        "SearchField",
+        "FilterSheet",
+        "SortSheet",
+        "ShopImage",
+        "ShopIcon",
+        "BottomNav",
+        "Shared Demo Favorites",
+        "ProductBackLink"
       ],
-      "interactions": "Inspect and clear history",
+      "interactions": "Record valid actually opened visible Product Details, inspect local history, scoped search/filter/sort, remove single entries, clear all, favorite, return with URL context",
       "tokenProfile": "catalog",
-      "acceptance": "Local deduplicated history and empty state",
-      "status": "planned"
+      "acceptance": "Empty initial history, known IDs only, deduplication and 20-entry cap, isolated sessionStorage key and memory fallback, no timestamps or analytics, exact counts and empty states, no prefetch/preview writes",
+      "status": "implemented-ci-pending"
     },
     {
       "id": "041",

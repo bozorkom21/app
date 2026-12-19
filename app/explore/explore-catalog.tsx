@@ -19,7 +19,7 @@ export function ExploreCatalog(){
   function reset(){setQuery("");setBrand(null);}
   return <>
     <SearchField id="explore-query" className="mx-4" value={query} onChange={setQuery} openHref="/search?from=explore" maxLength={512}/>
-    <div className="category-entry-row px-4"><Link href="/categories?from=explore" className="category-entry-link">Browse categories<ShopIcon name="chevron" size={10}/></Link><Link href="/brands?from=explore" className="category-entry-link">All brands<ShopIcon name="chevron" size={10}/></Link><Link href="/new-arrivals?from=explore" className="category-entry-link">New arrivals<ShopIcon name="chevron" size={10}/></Link></div>
+    <div className="category-entry-row px-4"><Link href="/categories?from=explore" className="category-entry-link">Browse categories<ShopIcon name="chevron" size={10}/></Link><Link href="/brands?from=explore" className="category-entry-link">All brands<ShopIcon name="chevron" size={10}/></Link><Link href="/new-arrivals?from=explore" className="category-entry-link">New arrivals<ShopIcon name="chevron" size={10}/></Link><Link href="/recently-viewed?from=explore" className="category-entry-link">Recently viewed<ShopIcon name="chevron" size={10}/></Link></div>
     <section className="explore-brands" aria-label="Brands">
       {exploreBrands.map(item=>item.id==="adidas"?<Link key={item.id} href="/store" className="home-brand explore-brand" aria-label="Open Adidas store demo">
         <ShopImage group={item.assetGroup} name={"brand-"+item.asset} width={60} height={60} variants={[60,120,180]} sizes="60px" className="home-brand-image"/>

@@ -43,7 +43,8 @@
     "test:brands": "node --test tests/demo-brands.test.mjs",
     "test:filters": "node --test tests/demo-filters.test.mjs",
     "test:sort": "node --test tests/demo-sort.test.mjs",
-    "test:new-arrivals": "node --test tests/demo-new-arrivals.test.mjs"
+    "test:new-arrivals": "node --test tests/demo-new-arrivals.test.mjs",
+    "test:recently-viewed": "node --test tests/demo-recently-viewed.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

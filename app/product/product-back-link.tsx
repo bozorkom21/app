@@ -8,12 +8,13 @@ import {productBrandBack} from "../shared/brand-model";
 import {withFilterToken} from "../shared/filter-model";
 import {withSortMode} from "../shared/sort-model";
 import {productArrivalsBack} from "../shared/new-arrivals-model";
+import {productViewedBack} from "../shared/recently-viewed-model";
 
 export function DefaultProductBack(){
  return <Link href="/explore" aria-label="Back to Explore" className="detail-header-button"><DetailIcon name="back"/></Link>;
 }
 export function ProductBackLink({categoryIds=[],brandId="",arrivalMember=false}:{categoryIds?:readonly CategoryId[];brandId?:string;arrivalMember?:boolean}){
  const params=useSearchParams();
- const back=productArrivalsBack(params.get("via"),arrivalMember,parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")))??productBrandBack(params.get("via"),params.get("brand"),brandId,parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")),readSearchQuery(params.get("bq")))??productCategoryBack(params.get("via"),params.get("category"),parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")),readSearchQuery(params.get("cq")),categoryIds)??productSearchBack(params.get("via"),params.get("q"),params.get("from"));
+ const back=productViewedBack(params.get("via"),parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")))??productArrivalsBack(params.get("via"),arrivalMember,parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")))??productBrandBack(params.get("via"),params.get("brand"),brandId,parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")),readSearchQuery(params.get("bq")))??productCategoryBack(params.get("via"),params.get("category"),parseSearchOrigin(params.get("from")),readSearchQuery(params.get("q")),readSearchQuery(params.get("cq")),categoryIds)??productSearchBack(params.get("via"),params.get("q"),params.get("from"));
  return back?<Link href={withSortMode(withFilterToken(back.href,params.get("f")),params.get("sort"))} aria-label={back.label} className="detail-header-button"><DetailIcon name="back"/></Link>:<DefaultProductBack/>;
 }

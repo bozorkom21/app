@@ -1,0 +1,9 @@
+.viewed-intro{margin-bottom:16px}
+.viewed-heading{align-items:center;flex-wrap:wrap;gap:8px}
+.viewed-heading h2:focus-visible{outline:2px solid #169953;outline-offset:2px}
+.viewed-clear,.viewed-remove{min-height:44px;color:#117a42;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.viewed-grid-item{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.viewed-grid-item .product-card{flex:1}
+.viewed-remove{align-self:flex-start;padding:0 8px 0 0}
+.viewed-screen .search-header h1{text-align:center;min-width:0}
+.viewed-screen .category-empty a{color:#117a42}
