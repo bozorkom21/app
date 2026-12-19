@@ -11,22 +11,26 @@ import {SearchField} from "../../search/search-field";
 import {categoryDirectoryRoute,categoryProductsRoute,type CategoryGroup} from "../../shared/category-model";
 import {catalogMatches,parseSearchOrigin,readSearchQuery,type SearchOrigin} from "../../shared/search-model";
 import {ProductGrid} from "./product-grid";
+import {activeFilterCount,applyFilters,emptyFilters,encodeFilters,readFilters,withFilterToken,type FilterOptions,type FilterState} from "../../shared/filter-model";
+import {FilterSheet} from "../../search/filter-sheet";
 
-type Props={category:CategoryGroup;products:readonly Product[]};
+type Props={category:CategoryGroup;products:readonly Product[];filterOptions:FilterOptions};
 export function CategoryProductsFlow(props:Props){
  const params=useSearchParams(),origin=parseSearchOrigin(params.get("from")),term=readSearchQuery(params.get("q")),directoryQuery=readSearchQuery(params.get("cq"));
- return <CategoryProductsContent key={props.category.id+":"+origin+":"+term+":"+directoryQuery} {...props} origin={origin} term={term} directoryQuery={directoryQuery}/>;
+ return <CategoryProductsContent key={props.category.id+":"+origin+":"+term+":"+directoryQuery} {...props} origin={origin} term={term} directoryQuery={directoryQuery} applied={readFilters(params.get("f"),props.filterOptions)}/>;
 }
-function CategoryProductsContent({category,products,origin,term,directoryQuery}:Props&{origin:SearchOrigin;term:string;directoryQuery:string}){
+function CategoryProductsContent({category,products,filterOptions,origin,term,directoryQuery,applied}:Props&{origin:SearchOrigin;term:string;directoryQuery:string;applied:FilterState}){
  const router=useRouter(),input=useRef<HTMLInputElement>(null),grid=useRef<HTMLDivElement>(null);
  const [draft,setDraft]=useState(term);
  const {favorites,toggle}=useDemoFavorites();
- const visible=term?catalogMatches(products,term):products;
+ const base=term?catalogMatches(products,term):products;
+ const visible=applyFilters(base,applied,filterOptions),token=encodeFilters(applied),active=activeFilterCount(applied);
+ function apply(next:FilterState){router.push(withFilterToken(categoryProductsRoute(category.id,origin,term,directoryQuery),encodeFilters(next)));}
  const backHref=categoryDirectoryRoute(origin,directoryQuery);
  function runSearch(value:string){
   const query=readSearchQuery(value);
   setDraft(query);
-  if(query!==term)router.push(categoryProductsRoute(category.id,origin,query,directoryQuery));
+  if(query!==term)router.push(withFilterToken(categoryProductsRoute(category.id,origin,query,directoryQuery),token));
  }
  function clear(){runSearch("");input.current?.focus();}
  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();runSearch(draft);}
@@ -41,14 +45,16 @@ function CategoryProductsContent({category,products,origin,term,directoryQuery}:
     <SearchField id="category-products-query" label={"Search "+category.label+" products"} placeholder="Search within category" value={draft} onChange={setDraft} onClear={clear} submit inputRef={input} describedBy="category-products-hint" onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();clear();}else if(e.key==="ArrowDown"){e.preventDefault();grid.current?.querySelector<HTMLAnchorElement>("a")?.focus();}}}/>
    </form>
    <p id="category-products-hint" className="search-note category-products-hint">Submit to search only this category. The submitted query is included in the page URL; do not enter personal information.</p>
+   <FilterSheet applied={applied} options={filterOptions} products={base} onApply={apply}/>
    <section className="search-section" aria-labelledby="category-products-heading">
-    <div className="search-section-header category-products-heading"><h2 id="category-products-heading" role="status">{visible.length} {visible.length===1?"product":"products"}{term&&<> of {products.length}</>}</h2></div>
+    <div className="search-section-header category-products-heading"><h2 id="category-products-heading" role="status">{visible.length} {visible.length===1?"product":"products"}{(term||active>0)&&<> of {products.length}</>}</h2></div>
     {term&&<p className="search-note category-query-copy">Results for “{term}” in {category.label}</p>}
     <div ref={grid}>
-     {visible.length?<ProductGrid products={visible} favorites={favorites} onFavorite={toggle} categoryId={category.id} origin={origin} query={term} directoryQuery={directoryQuery}/>:<div className="category-empty">
+     {visible.length?<ProductGrid products={visible} favorites={favorites} onFavorite={toggle} categoryId={category.id} origin={origin} query={term} directoryQuery={directoryQuery} filterToken={token}/>:<div className="category-empty">
       <ShopIcon name="search" size={48}/>
-      <h3>{term?"No matching products":"No confirmed products"}</h3>
+      <h3>{active>0&&base.length?"No products match these filters":term?"No matching products":"No confirmed products"}</h3>
       <p>{term?"Try another product name or brand within this category.":"No confirmed catalog entries are available."}</p>
+      {active>0&&<button type="button" onClick={()=>apply(emptyFilters())}>Clear filters</button>}
       {term&&<button type="button" onClick={clear}>Clear search</button>}
       <Link href={backHref}>Browse categories</Link>
      </div>}

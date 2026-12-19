@@ -40,7 +40,8 @@
     "test:search-empty": "node --test tests/demo-search-empty.test.mjs",
     "test:categories": "node --test tests/demo-categories.test.mjs",
     "test:category-products": "node --test tests/demo-category-products.test.mjs",
-    "test:brands": "node --test tests/demo-brands.test.mjs"
+    "test:brands": "node --test tests/demo-brands.test.mjs",
+    "test:filters": "node --test tests/demo-filters.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

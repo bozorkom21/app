@@ -160,3 +160,7 @@ Run #26 passed 128 tests. /categories/[slug] prebuilds four confirmed groups; un
 ## Expansion v2 — SCREEN 036 All Brands
 
 Run #27 passed 137 tests/lint/audits but failed Turbopack build (dynamicParams incompatible with cacheComponents). Removed segment export, retained static params/notFound and adjusted test. /brands uses ten original logos, five with confirmed products and five logo-only, exact Brand ID counts, alphabetical grouping, local name filter/empty/clear, native keyboard controls, shared components and BottomNav. Home/Explore link to directory. Known brand scope in existing Search Results, no new brand product page; preserves context via ProductBackLink, validates current brand, no general history writes from scoped queries. Ten new tests; 147 authored, 104 planned. Both 035/036 CI pending; no 037 or new dependency/assets. Browser QA pending.
+
+## Expansion v2 — SCREEN 037 Filter Products
+
+Run #28 passed all 147 tests and production build. Shared FilterSheet on search, brand and category results; validated integer-cent price, exact brand/category IDs, documented demo sizes only, draft/reset/cancel/apply, exact preview and group count, URL state including Product Details return. Native dialog, safe area, no new dependencies or persistence, no sort. Twelve tests, 159 total authored, 103 planned. Current CI/browser QA pending.
