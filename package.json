@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "assets:onboarding": "node scripts/prepare-onboarding.mjs",
-    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout",
+    "predev": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout && npm run assets:review",
     "dev": "next dev",
-    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout",
+    "prebuild": "npm run assets:onboarding && npm run assets:home && npm run assets:explore && npm run assets:store && npm run assets:product && npm run assets:wishlist && npm run assets:cart && npm run assets:checkout && npm run assets:review",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -19,7 +19,9 @@
     "test:wishlist": "node --test tests/demo-wishlist.test.mjs",
     "assets:cart": "node scripts/prepare-cart.mjs",
     "assets:checkout": "node scripts/prepare-checkout.mjs",
-    "test:checkout": "node --test tests/demo-checkout.test.mjs"
+    "test:checkout": "node --test tests/demo-checkout.test.mjs",
+    "assets:review": "node scripts/prepare-review.mjs",
+    "test:review": "node --test tests/demo-review.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

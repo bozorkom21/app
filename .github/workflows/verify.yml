@@ -21,4 +21,5 @@ jobs:
       - run: npm run test:cart
       - run: npm run test:wishlist
       - run: npm run test:checkout
+      - run: npm run test:review
       - run: npm run build

@@ -3,6 +3,7 @@ import type {Product} from "../home/data";
 import {ShopImage} from "../home/components/shop-image";
 import {PurchaseActions} from "./purchase-actions";
 import {DetailIcon} from "./icons";
+import {ShopIcon} from "../home/components/shop-icons";
 import {DetailFavorite,DetailRecommendations} from "./favorite-controls";
 import {courtId,productTitle,sampleDescription} from "./data";
 
@@ -32,6 +33,7 @@ export function ProductDetails({product,recommendations,initialCartOpen=false}:{
    <section className="detail-info px-4" aria-labelledby="product-title">
     <div className="detail-info-top"><div><p className="detail-brand">{product.brand}</p><h1 id="product-title">{title}</h1><p className="detail-price">{product.price}</p></div><DetailFavorite product={product}/></div>
     {isOriginal&&<div className="detail-stats"><span>5 Pair Left</span><span>Sold 50</span><span className="detail-review"><span aria-hidden="true">★</span> 4.7 (69 Reviews)</span></div>}
+    {isOriginal&&<Link href="/review" className="inline-flex min-h-11 items-center gap-1 text-sm text-[#117a42] underline">Try review demo <ShopIcon name="chevron" size={10}/></Link>}
     <p className="detail-note">Demo product · price{isOriginal?", stock and ratings":""} from the supplied design.</p>
    </section>
    {isOriginal&&<section className="detail-seller mx-4" aria-label="Store card from original design">

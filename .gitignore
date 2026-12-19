@@ -56,3 +56,5 @@ next-env.d.ts
 /public/generated/cart/
 
 /public/generated/checkout/
+
+/public/generated/review/

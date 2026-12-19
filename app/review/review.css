@@ -1,0 +1,42 @@
+.review-screen{padding-top:max(48px,env(safe-area-inset-top))}
+.review-header{min-height:48px;display:flex;align-items:center;justify-content:space-between}
+.review-header h1{font-size:16px;font-weight:500;line-height:24px}
+.review-back,.review-header-spacer{width:44px;height:44px;display:grid;place-items:center}
+.review-main{padding-top:16px;padding-bottom:16px}
+.review-product{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:center;min-height:100px}
+.review-product-photo,.review-media-photo{width:100px;height:100px;object-fit:cover;border-radius:12px;background:#f0f0f0}
+.review-product h2{font-size:14px;font-weight:500;line-height:21px;margin:4px 0 8px;overflow-wrap:anywhere}
+.review-muted{font-size:12px;line-height:18px;color:#6b6b6b}
+.review-note{font-size:11px;line-height:16px;color:#6b6b6b;margin-top:6px}
+.review-section{margin:24px 0 0;padding:0;border:0;min-width:0}
+.review-section legend,.review-section h2,.review-feedback>label{font-size:16px;line-height:24px;font-weight:500;padding:0}
+.review-stars{display:flex;gap:0;flex-wrap:wrap;margin:4px 0 0 -4px}
+.review-star{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.review-star input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.review-star svg{pointer-events:none}
+.review-star input:focus-visible+svg{outline:2px solid #169953;outline-offset:4px;border-radius:4px}
+.review-media-grid{display:grid;grid-template-columns:repeat(auto-fill,100px);gap:8px;margin-top:12px}
+.review-media-tile{position:relative;width:100px;height:100px}
+.review-remove{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:#1b1b1b;isolation:isolate}
+.review-remove::before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002;z-index:-1}
+.review-add-media{width:100px;height:100px;border:1px dashed #d5d5d5;border-radius:12px;display:grid;place-items:center;background:white}
+.review-add-media span{width:48px;height:48px;border:1px solid #f0f0f0;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.review-add-media:disabled{color:#888}
+.review-tag-section{margin-top:32px}
+.review-tags{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:8px}
+.review-tag{min-height:44px;padding:0 16px;font-size:12px;position:relative;isolation:isolate}
+.review-tag::before{content:"";position:absolute;inset:5px 0;border:1px solid #f0f0f0;border-radius:17px;z-index:-1}
+.review-tag[aria-pressed=true]{color:#a84716}
+.review-tag[aria-pressed=true]::before{background:#ffefe7;border-color:#ffefe7}
+.review-feedback>label{display:block}
+.review-feedback textarea{display:block;width:100%;min-height:120px;border:1px solid #f0f0f0;border-radius:12px;padding:12px;font-size:14px;line-height:21px;resize:vertical;margin-top:12px;background:white}
+.review-counter{text-align:right;font-variant-numeric:tabular-nums}
+.review-footer{padding:16px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #f0f0f0;background:white}
+.review-footer>button{width:100%;min-height:48px;border-radius:12px;background:#1b1b1b;color:white;font-size:16px;font-weight:500}
+.review-footer>button:disabled{background:#f6f6f6;color:#6b6b6b}
+.review-footer>p{text-align:center}
+.review-result:not(:empty){padding:12px;background:#f6f6f6;border-radius:8px;font-size:13px;margin-top:8px}
+.review-error{font-size:12px;color:#b42326;margin-top:8px}
+.review-screen :is(button,a,textarea):focus-visible{outline:2px solid #169953;outline-offset:2px}
+.review-entry{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#117a42;font-size:13px;text-decoration:underline}
+@media(max-width:360px){.review-product{grid-template-columns:80px minmax(0,1fr)}.review-product-photo{width:80px;height:80px}.review-tag{padding:0 12px}.review-media-grid{grid-template-columns:repeat(auto-fill,92px)}.review-media-tile,.review-media-photo,.review-add-media{width:92px;height:92px}}
